@@ -38,7 +38,28 @@ public final class NewTubeNavBar {
     private static final int NAV_COMPACT_TRIGGER_DP = 24;
     private static final long NAV_COMPACT_MS = 240;
 
+    private static final String PREFS_MIGRATION = "newtube_nav_migration";
+    private static final String KEY_MIGRATED_UNIFIED = "unified_liquid_nav_v1";
+
     private NewTubeNavBar() {
+    }
+
+    /**
+     * Runs once on existing installs updating from older builds so stale saved prefs
+     * (labels on, bottom bar locked fixed, old nav styles) match a fresh install identically.
+     * User changes made after this migration are always preserved.
+     */
+    private static void normalizeDefaultsOnce(@NonNull Activity activity) {
+        android.content.SharedPreferences prefs = activity.getApplicationContext()
+                .getSharedPreferences(PREFS_MIGRATION, android.content.Context.MODE_PRIVATE);
+        if (prefs.getBoolean(KEY_MIGRATED_UNIFIED, false)) {
+            return;
+        }
+        com.newtube.mobile.ui.browse.NavTabs.setShowLabels(activity, false);
+        NavHider.setFixed(activity, false, false);
+        NavStyle.setStyle(activity, NavStyle.LIQUID);
+        UiPrefs.setGlassStyle(activity, UiPrefs.GLASS_LIQUID);
+        prefs.edit().putBoolean(KEY_MIGRATED_UNIFIED, true).apply();
     }
 
     /**
@@ -51,6 +72,7 @@ public final class NewTubeNavBar {
             @NonNull BottomNavigationView nav,
             @Nullable View container,
             @Nullable View source) {
+        normalizeDefaultsOnce(activity);
         int pageColor = ContextCompat.getColor(activity, R.color.mobile_color_background);
         int tint = LiquidGlass.tint(activity);
         int heightPx = Pills.px(activity, BAR_HEIGHT_DP);

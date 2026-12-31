@@ -74,10 +74,10 @@ public final class NavHider extends RecyclerView.OnScrollListener {
 
     private static final String PREFS = "meetube_fixed_bars";
 
-    /** Fixed Top Bar / Fixed Nav Bar; locked on by default. */
+    /** Fixed Top Bar (on by default) / Fixed Nav Bar (off by default so scroll-tuck matches NewTube_Plus). */
     public static boolean isFixed(android.content.Context context, boolean top) {
         return context.getApplicationContext().getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
-                .getBoolean(top ? "top" : "nav", true);
+                .getBoolean(top ? "top" : "nav", top);
     }
 
     public static void setFixed(android.content.Context context, boolean top, boolean fixed) {

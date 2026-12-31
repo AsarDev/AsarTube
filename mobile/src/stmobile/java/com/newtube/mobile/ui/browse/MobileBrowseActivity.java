@@ -2288,13 +2288,13 @@ public class MobileBrowseActivity extends MobileActivity
                 || !getLifecycle().getCurrentState().isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
             return;
         }
-        // The bar sliding away (Shorts bar off): the player's start-up took its frames and the slide
-        // stuttered right before the short came. The short waits for the bar to be gone.
-        long navGoneIn = mNavLeftAt + NAV_LEAVE_MS - android.os.SystemClock.uptimeMillis();
-        if (navGoneIn > 0) {
-            mBottomNav.removeCallbacks(mLaunchShortsLater);
-            mBottomNav.postDelayed(mLaunchShortsLater, navGoneIn);
-            return;
+        if (!NavTabs.shortsNav(this)) {
+            long navGoneIn = mNavLeftAt + NAV_LEAVE_MS - android.os.SystemClock.uptimeMillis();
+            if (navGoneIn > 0) {
+                mBottomNav.removeCallbacks(mLaunchShortsLater);
+                mBottomNav.postDelayed(mLaunchShortsLater, navGoneIn);
+                return;
+            }
         }
         if (!hasValidatedNetwork()) {
             launchSavedShorts();
@@ -2366,6 +2366,9 @@ public class MobileBrowseActivity extends MobileActivity
         }
         com.newtube.mobile.ui.playback.MobilePlaybackActivity.sShortsNavLit =
                 mCurrentSectionId == MediaGroup.TYPE_SHORTS ? shortsNavItemId() : mBottomNav.getSelectedItemId();
+        if (mLiquidNav != null) {
+            mLiquidNav.resync();
+        }
         onVideoClicked(video);
         overridePendingTransition(0, R.anim.mobile_stay);
     }

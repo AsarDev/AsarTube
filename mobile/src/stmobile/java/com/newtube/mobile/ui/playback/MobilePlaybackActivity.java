@@ -9948,18 +9948,28 @@ public class MobilePlaybackActivity extends MobileActivity
         });
         bar.setOnItemReselectedListener(item -> onShortsNavTab(bar, item.getItemId(), shorts));
         if (mShortsNav == null) {
+            final android.graphics.Rect at = new android.graphics.Rect();
             mVideoArea.getViewTreeObserver().addOnPreDrawListener(() -> {
                 float scale = mShortLow > 0f ? mVideoArea.getScaleY() : 1f;
                 float y = -mVideoArea.getTranslationY();
+                if (scale == 1f && y == 0f) {
+                    if (pill.getTranslationY() != 0f || pill.getScaleY() != 1f) {
+                        pill.setTranslationY(0f);
+                        pill.setScaleX(1f);
+                        pill.setScaleY(1f);
+                    }
+                    return true;
+                }
                 if (scale != 1f) {
-                    android.graphics.Rect at = new android.graphics.Rect(0, 0, pill.getWidth(), pill.getHeight());
+                    at.set(0, 0, pill.getWidth(), pill.getHeight());
                     mVideoArea.offsetDescendantRectToMyCoords(pill, at);
                     y = (at.exactCenterY() + y) / scale - at.exactCenterY();
                 }
-                if (pill.getTranslationY() != y || pill.getScaleY() != 1f / scale) {
+                float invScale = 1f / scale;
+                if (pill.getTranslationY() != y || pill.getScaleY() != invScale) {
                     pill.setTranslationY(y);
-                    pill.setScaleX(1f / scale);
-                    pill.setScaleY(1f / scale);
+                    pill.setScaleX(invScale);
+                    pill.setScaleY(invScale);
                 }
                 return true;
             });
