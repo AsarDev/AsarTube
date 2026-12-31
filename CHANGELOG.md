@@ -1,8 +1,8 @@
 <div align="center">
 
-# MeeTube Changelog
+# AsarTube Changelog
 
-Every MeeTube release, newest first.<br>
+Every AsarTube release, newest first.<br>
 ✨ New &nbsp;·&nbsp; 🛠️ Changed &nbsp;·&nbsp; 🐛 Fixed
 
 </div>
@@ -10,6 +10,7 @@ Every MeeTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.6** Asar](#396-asar) | 2026-12-31 | Liquid Glass & Atomic Spring |
 | [**3.9.5** Epic](#395-epic) | 2026-12-29 | Make it yours |
 | [**3.9.0** Merry Christmax](#390-merry-christmax) | 2026-12-25 | Better together |
 | [**3.8.5** Bacardi](#385-bacardi) | 2026-12-24 | Off the record |
@@ -66,6 +67,18 @@ Every MeeTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.6 Asar
+
+### ✨ New
+- **OriginOS 7 Liquid Glass & Glow Touch:** New `LiquidGlassContainer`, `LiquidGlassDrawable`, and `GlowTouchTracker` with native API 31+ blur, directional 1dp specular rim, frosted fallback on API < 31, and touch-tracking radial bloom.
+- **Atomic Animation 7.0:** Calibrated `SpringAnimation` physics (`stiffness = 380f`, `dampingRatio = 0.72f`) with deformable press feedback, interruptible bar motion, and staggered spring entrances.
+- **New AsarTube Icon:** Applied across the launcher, adaptive/monochrome icons, top bars, AsarTune Music top bar, playback switcher, and widgets.
+
+### 🛠️ Changed
+- **Locked Top & Nav Bars by Default:** Both bars stay pinned and visible while scrolling.
+- **Cleaner You Tab:** Removed Explore, My Videos, and Subscriptions sections.
+- **Clean Ownership:** Removed all old developer links, donation/UPI prompts, and legacy metadata.
 
 ## 3.9.5 Epic
 
