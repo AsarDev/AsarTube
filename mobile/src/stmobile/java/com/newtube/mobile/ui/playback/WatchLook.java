@@ -91,7 +91,7 @@ public final class WatchLook {
     public static final int MENU_MORE = 1;
     public static final int MENU_HIDDEN = 2;
     public static final int[] VIDEO_MENU = {R.string.mobile_player_quality, R.string.mobile_player_audio_track,
-            R.string.mobile_player_subtitles, R.string.mobile_transcript, R.string.mobile_ask_title,
+            R.string.mobile_player_subtitles, R.string.mobile_transcript,
             R.string.mobile_player_speed, R.string.mobile_player_speed_mode, R.string.mobile_settings_equalizer,
             R.string.video_colors_title, R.string.mobile_settings_volume_boost,
             R.string.mobile_player_autoplay, R.string.mobile_player_sleep_timer, R.string.mobile_player_pip,
@@ -105,7 +105,7 @@ public final class WatchLook {
             R.string.mobile_menu_zoom, R.string.mobile_menu_playlist_add, R.string.dialog_download,
             R.string.mobile_menu_queue, R.string.mobile_menu_stats};
     /** What starts under More: all of MORE_MENU, and these. */
-    private static final int[] STARTS_IN_MORE = {R.string.mobile_ask_title, R.string.mobile_player_speed_mode,
+    private static final int[] STARTS_IN_MORE = {R.string.mobile_player_speed_mode,
             R.string.mobile_player_sleep_timer, R.string.mobile_player_pip};
 
     /** Where a gear menu row is: MENU_MAIN, MENU_MORE or MENU_HIDDEN. */
@@ -142,7 +142,7 @@ public final class WatchLook {
     public static final String KEY_ORDER = "watch_button_order";
     /** Layout id names, in the order they start in; Like stands for its Like / Dislike pill. */
     public static final String[] WATCH_BUTTONS = {"mobile_watch_like", "mobile_watch_save", "mobile_watch_share",
-            "mobile_watch_ask", "mobile_watch_music", "mobile_watch_download"};
+            "mobile_watch_music", "mobile_watch_download"};
 
     public static java.util.List<String> watchOrder(Context context) {
         return order(context, KEY_ORDER, WATCH_BUTTONS);

@@ -1071,11 +1071,6 @@
     <string name="discord_button_watch">Watch on YouTube</string>
     <string name="discord_button_listen">Listen on YouTube Music</string>
     <string name="mobile_settings_widget_glass">Widget transparency</string>
-    <string name="mobile_settings_gemini_key">Gemini API key</string>
-    <string name="mobile_settings_gemini_key_set">Set. Ask about this video uses it</string>
-    <string name="mobile_settings_gemini_key_unset">Not set. Needed for Ask about this video</string>
-    <string name="mobile_settings_gemini_key_save">Save</string>
-    <string name="mobile_settings_gemini_key_clear">Remove</string>
     <string name="mobile_settings_shake_report">Shake to report a bug</string>
     <string name="mobile_settings_shake_report_summary">Shake the phone on any screen to send the diagnostic log</string>
     <string name="mobile_settings_parts">Parts of the app</string>

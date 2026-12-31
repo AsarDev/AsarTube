@@ -1065,11 +1065,6 @@
     <string name="discord_button_watch">Гледане в YouTube</string>
     <string name="discord_button_listen">Слушане в YouTube Music</string>
     <string name="mobile_settings_widget_glass">Прозрачност на приспособленията</string>
-    <string name="mobile_settings_gemini_key">Ключ за Gemini API</string>
-    <string name="mobile_settings_gemini_key_set">Зададен е. Използва се от „Попитайте за този видеоклип“</string>
-    <string name="mobile_settings_gemini_key_unset">Не е зададен. Нужен е за „Попитайте за този видеоклип“</string>
-    <string name="mobile_settings_gemini_key_save">Запазване</string>
-    <string name="mobile_settings_gemini_key_clear">Премахване</string>
     <string name="mobile_settings_shake_report">Разклащане за подаване на сигнал за грешка</string>
     <string name="mobile_settings_shake_report_summary">Разклатете телефона на който и да е екран, за да изпратите диагностичния журнал</string>
     <string name="mobile_settings_parts">Части на приложението</string>

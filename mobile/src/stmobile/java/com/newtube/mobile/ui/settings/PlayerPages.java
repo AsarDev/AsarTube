@@ -1235,32 +1235,6 @@ public final class PlayerPages {
     // Advanced
     // ---------------------------------------------------------------------------------------------
 
-    private static void editGeminiKey(SettingsPageFragment page) {
-        Context context = page.requireContext();
-        android.widget.EditText field = new android.widget.EditText(context);
-        field.setSingleLine(true);
-        field.setHint(R.string.mobile_ask_key_hint);
-        field.setText(com.newtube.mobile.ui.playback.AskSheet.key(context));
-        field.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
-        android.widget.FrameLayout box = new android.widget.FrameLayout(context);
-        int pad = Math.round(20 * context.getResources().getDisplayMetrics().density);
-        box.setPadding(pad, pad / 2, pad, 0);
-        box.addView(field);
-        page.showDialog(new com.google.android.material.dialog.MaterialAlertDialogBuilder(page.requireActivity(), R.style.MobileAlertDialog)
-                .setTitle(R.string.mobile_settings_gemini_key)
-                .setView(box)
-                .setPositiveButton(R.string.mobile_settings_gemini_key_save, (d, w) -> {
-                    com.newtube.mobile.ui.playback.AskSheet.setKey(context, field.getText().toString());
-                    if (page.isAdded()) page.rebuild();
-                })
-                .setNeutralButton(R.string.mobile_settings_gemini_key_clear, (d, w) -> {
-                    com.newtube.mobile.ui.playback.AskSheet.setKey(context, "");
-                    if (page.isAdded()) page.rebuild();
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .show());
-    }
-
     static SettingsPages.Page advanced(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
         PlayerData playerData = PlayerData.instance(context);
@@ -1369,11 +1343,6 @@ public final class PlayerPages {
                 context.getString(R.string.mobile_settings_web_home_summary),
                 () -> webHome(context), on -> setWebHome(context, on)).needsRestart());
 
-        // MEETUBE(ask): the key Ask about this video sends to Gemini.
-        rows.add(SettingsRow.action(0, context.getString(R.string.mobile_settings_gemini_key),
-                () -> context.getString(com.newtube.mobile.ui.playback.AskSheet.key(context).isEmpty()
-                        ? R.string.mobile_settings_gemini_key_unset : R.string.mobile_settings_gemini_key_set),
-                PlayerPages::editGeminiKey));
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_shake_report),
                 context.getString(R.string.mobile_settings_shake_report_summary),
                 () -> com.newtube.mobile.ui.common.ShakeReport.isOn(context),

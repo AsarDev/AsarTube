@@ -383,7 +383,6 @@ final class ButtonsPreview extends View {
         switch (key) {
             case "mobile_watch_save": return R.drawable.ic_player_playlist_add;
             case "mobile_watch_share": return R.drawable.ic_watch_share;
-            case "mobile_watch_ask": return R.drawable.ic_watch_ask;
             case "mobile_watch_music": return R.drawable.ic_watch_lyrics;
             default: return R.drawable.ic_watch_download;
         }
@@ -394,7 +393,6 @@ final class ButtonsPreview extends View {
             case "mobile_watch_like": return R.string.mobile_watch_like;
             case "mobile_watch_save": return R.string.mobile_watch_save;
             case "mobile_watch_share": return R.string.mobile_watch_share;
-            case "mobile_watch_ask": return R.string.mobile_ask;
             case "mobile_watch_music": return R.string.mobile_lyrics;
             default: return R.string.dialog_download;
         }
@@ -455,13 +453,12 @@ final class ButtonsPreview extends View {
         fixed(canvas, R.drawable.ic_player_fullscreen_exit, w - 68, row, 24, 20, "mobile_player_fullscreen");
         seekBar(canvas, 52, w - 59, h - 65);
         String[] actions = {"mobile_player_like", "mobile_player_dislike", "mobile_player_comments",
-                "mobile_player_chat", "mobile_player_download", "mobile_player_share", "mobile_player_ask"};
+                "mobile_player_chat", "mobile_player_download", "mobile_player_share"};
         int[] icons = {R.drawable.ic_watch_thumb_up_outline, R.drawable.ic_watch_thumb_down_outline,
                 R.drawable.ic_watch_comment, R.drawable.ic_watch_chat, R.drawable.ic_watch_download,
-                R.drawable.ic_watch_share, R.drawable.ic_watch_ask};
+                R.drawable.ic_watch_share};
         int[] labels = {R.string.mobile_watch_like, R.string.mobile_watch_dislike, R.string.mobile_comments_entry,
-                R.string.mobile_live_chat_entry, R.string.dialog_download, R.string.mobile_watch_share,
-                R.string.mobile_ask};
+                R.string.mobile_live_chat_entry, R.string.dialog_download, R.string.mobile_watch_share};
         // the actions share one glass pill (the row's), not a circle each
         if (Glass.buttonBubble(getContext(), "mobile_player_actions")) {
             mFill.setColor(0x47000000);

@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.13** Asar](#3913-asar) | 2026-12-31 | Permanently removed Gemini API key and Ask about video feature |
 | [**3.9.12** Asar](#3912-asar) | 2026-12-31 | Removed Party completely; animated Meedot with red circular ring on You tab profile icon |
 | [**3.9.11** Asar](#3911-asar) | 2026-12-31 | Fixed gesture & 3-button nav gap, instant Shorts, edge-to-edge 16:9 thumbs, Recap morph on Search, top bar Liquid Glass |
 | [**3.9.10** Asar](#3910-asar) | 2026-12-31 | Square cards, tab names ON, back nav & Search fixes, mini 80% |
@@ -73,6 +74,12 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.13 Asar
+*2026-12-31*
+
+### Removed
+- **Gemini API key & Ask about video permanently removed:** Deleted `AskSheet.java`, `mobile_ask_panel.xml`, `sheet_mobile_ask.xml`, Ask drawables (keeping `ic_ask_translate.xml` used by MeeTune), watch/fullscreen Ask buttons, player gear row, Settings → Advanced → Gemini API key row, `PlayerMenuPlacesTest` reference, and 208 unused strings across all 8 locales.
 
 ## 3.9.12 Asar
 *2026-12-31*

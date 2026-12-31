@@ -1033,11 +1033,6 @@
     <string name="discord_button_watch">Дивитися на YouTube</string>
     <string name="discord_button_listen">Слухати на YouTube Music</string>
     <string name="mobile_settings_widget_glass">Прозорість віджета</string>
-    <string name="mobile_settings_gemini_key">Ключ API Gemini</string>
-    <string name="mobile_settings_gemini_key_set">Встановлено. Використовується функцією запитань про відео</string>
-    <string name="mobile_settings_gemini_key_unset">Не встановлено. Потрібен для функції запитань про відео</string>
-    <string name="mobile_settings_gemini_key_save">Зберегти</string>
-    <string name="mobile_settings_gemini_key_clear">Видалити</string>
     <string name="mobile_settings_shake_report">Струсити для повідомлення про помилку</string>
     <string name="mobile_settings_shake_report_summary">Струсіть телефон на будь-якому екрані, щоб надіслати діагностичний журнал</string>
     <string name="mobile_settings_parts">Розділи програми</string>

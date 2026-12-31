@@ -870,11 +870,6 @@
     <string name="discord_note">Podczas odtwarzania Twój status na Discordzie pokazuje tytuł, nazwę kanału lub wykonawcę oraz czas odtwarzania. Status znika, gdy wstrzymasz odtwarzanie.</string>
     <string name="discord_button_watch">Obejrzyj na YouTube</string>
     <string name="discord_button_listen">Posłuchaj w YouTube Music</string>
-    <string name="mobile_settings_gemini_key">Klucz API Gemini</string>
-    <string name="mobile_settings_gemini_key_set">Zapisano. Z klucza korzysta funkcja „Zapytaj o ten film”</string>
-    <string name="mobile_settings_gemini_key_unset">Brak klucza. Jest potrzebny do korzystania z funkcji „Zapytaj o ten film”</string>
-    <string name="mobile_settings_gemini_key_save">Zapisz</string>
-    <string name="mobile_settings_gemini_key_clear">Usuń</string>
     <string name="mobile_settings_shake_report">Potrząśnij, aby zgłosić błąd</string>
     <string name="mobile_settings_shake_report_summary">Potrząśnij telefonem na dowolnym ekranie, aby wysłać dziennik diagnostyczny</string>
     <string name="mobile_settings_format_info">Kodek i bitrate</string>

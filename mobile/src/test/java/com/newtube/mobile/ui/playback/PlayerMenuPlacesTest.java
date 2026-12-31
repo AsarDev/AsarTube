@@ -25,7 +25,7 @@ public class PlayerMenuPlacesTest {
         for (boolean shorts : new boolean[] {false, true}) {
             assertEquals(WatchLook.MENU_MAIN, WatchLook.menuPlace(mApp, shorts, R.string.mobile_player_quality));
             for (int label : new int[] {R.string.mobile_player_pip, R.string.mobile_player_sleep_timer,
-                    R.string.mobile_player_speed_mode, R.string.mobile_ask_title, R.string.mobile_menu_stats}) {
+                    R.string.mobile_player_speed_mode, R.string.mobile_menu_stats}) {
                 assertEquals(WatchLook.MENU_MORE, WatchLook.menuPlace(mApp, shorts, label));
             }
         }

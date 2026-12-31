@@ -945,27 +945,6 @@
     <string name="mobile_settings_you_hide_email">E-posta adresini gizle</string>
     <string name="mobile_settings_you_hide_email_summary">Siz sekmesinin üstünde yalnızca adınız görünür</string>
     <!-- MEETUBE(ask): Ask about this video (AskSheet), answered by Gemini with the person's own key. -->
-    <string name="mobile_ask">Sor</string>
-    <string name="mobile_ask_title">Bu video hakkında soru sor</string>
-    <string name="mobile_ask_note">Yapay zekâ hata yapabilir. Yanıtı bir kez daha kontrol edin.</string>
-    <string name="mobile_ask_hint">Bir soru sorun…</string>
-    <string name="mobile_ask_send">Gönder</string>
-    <string name="mobile_ask_summarize">Videoyu özetle</string>
-    <string name="mobile_ask_summarize_prompt">Videoyu özetle.</string>
-    <string name="mobile_ask_points">Öne çıkan noktalar neler?</string>
-    <string name="mobile_ask_summarize_in">Şu dilde özetle: %1$s</string>
-    <string name="mobile_ask_summarize_in_prompt">Videoyu şu dilde özetle: %1$s.</string>
-    <string name="mobile_ask_save">Bu sohbeti videoyla birlikte kaydet</string>
-    <string name="mobile_ask_unsave">Kaydedilen sohbeti kaldır</string>
-    <string name="mobile_ask_saved">Sohbet videoyla birlikte kaydedildi</string>
-    <string name="mobile_ask_unsaved">Kaydedilen sohbet kaldırıldı</string>
-    <string name="mobile_ask_thinking">Düşünüyor…</string>
-    <string name="mobile_ask_failed">Gemini yanıt vermedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
-    <string name="mobile_ask_bad_key">Bu Gemini anahtarı çalışmadı. Ayarlar › Gelişmiş › Gemini API anahtarı bölümüne yeni bir anahtar yapıştırın.</string>
-    <string name="mobile_ask_busy">Gemini’nin ücretsiz kullanım sınırına ulaştınız. Bir dakika sonra tekrar deneyin.</string>
-    <string name="mobile_ask_setup">Yanıtlar kendi ücretsiz API anahtarınızla Gemini’den gelir. Google AI Studio’dan bir anahtar alıp aşağıya yapıştırın.</string>
-    <string name="mobile_ask_get_key">Ücretsiz anahtar al</string>
-    <string name="mobile_ask_key_hint">Gemini API anahtarınızı yapıştırın</string>
     <string name="mobile_notifications_title">Bildirimler</string>
     <string name="mobile_notifications_all">Tümü</string>
     <string name="mobile_notifications_comments">Yorumlar</string>

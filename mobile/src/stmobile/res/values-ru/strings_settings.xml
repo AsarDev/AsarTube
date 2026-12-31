@@ -1117,11 +1117,6 @@
     <string name="discord_note">Пока что-то играет, ваш статус в Discord показывает название, канал или исполнителя и время. Он пропадает, когда вы ставите паузу.</string>
     <string name="discord_button_watch">Смотреть на YouTube</string>
     <string name="discord_button_listen">Слушать в YouTube Music</string>
-    <string name="mobile_settings_gemini_key">Ключ Gemini API</string>
-    <string name="mobile_settings_gemini_key_set">Задан. Используется в «Спросить об этом видео»</string>
-    <string name="mobile_settings_gemini_key_unset">Не задан. Нужен для «Спросить об этом видео»</string>
-    <string name="mobile_settings_gemini_key_save">Сохранить</string>
-    <string name="mobile_settings_gemini_key_clear">Удалить</string>
     <string name="mobile_settings_parts">Части приложения</string>
     <string name="mobile_settings_meetune_on_summary">Если выкл., в AsarTube нет входа в AsarTune: ни переключателя в верхней панели, ни «Открыть в AsarTune» в плеере, ни ярлыка, а ссылки music.youtube.com открываются здесь</string>
     <string name="mobile_settings_music_videos">Музыкальные клипы</string>

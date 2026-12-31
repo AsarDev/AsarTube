@@ -379,7 +379,6 @@ public class MobilePlaybackActivity extends MobileActivity
     private BottomSheetDialog mLyricsSheet;
     /** MEETUBE(transcript): the open transcript, and the open video's caption links it is made from. */
     private BottomSheetDialog mTranscriptSheet;
-    private BottomSheetDialog mAskSheet;
     @Nullable
     private MediaItemFormatInfo mCaptionInfo;
     @Nullable private String mMusicPillVideoId;
@@ -455,7 +454,6 @@ public class MobilePlaybackActivity extends MobileActivity
     private CommentsPanelLayout mLyricsPanel;
     private CommentsPanelLayout mTranscriptPanel;
     private CommentsPanelLayout mChaptersPanel; // MEETUBE(issue #238)
-    private CommentsPanelLayout mAskPanel; // MEETUBE(ask-panel)
     private CommentsPanelLayout[] mSidePanels = new CommentsPanelLayout[0]; // the inflated ones only
     private float mSidePanelAlpha = 1f; // the morph's content alpha, for a panel inflated mid-morph
     private final Map<CommentsPanelLayout, Runnable> mSidePanelBindings = new LinkedHashMap<>();
@@ -2302,7 +2300,6 @@ public class MobilePlaybackActivity extends MobileActivity
         mWatchSubscribe.setOnClickListener(v -> onSubscribeTapped());
         mWatchShare.setOnClickListener(v -> shareCurrentVideo(false));
         mWatchShare.setOnLongClickListener(v -> shareCurrentVideo(true)); // from this second (#68)
-        findViewById(R.id.mobile_watch_ask).setOnClickListener(v -> showAskSheet()); // MEETUBE(ask)
         // Save opens the same add/remove-from-playlist sheet as gear -> More -> Save to playlist.
         mWatchSave.setOnClickListener(v -> {
             if (!WatchActionFeedback.blockIfSignedOut(this, R.string.msg_sign_in_to_save)) {
@@ -2322,7 +2319,6 @@ public class MobilePlaybackActivity extends MobileActivity
         View playerShare = findViewById(R.id.mobile_player_share);
         playerShare.setOnClickListener(v -> shareCurrentVideo(false));
         playerShare.setOnLongClickListener(v -> shareCurrentVideo(true));
-        findViewById(R.id.mobile_player_ask).setOnClickListener(v -> showAskSheet()); // MEETUBE(ask)
         mPlayerComments.setOnClickListener(v -> {
             if (isLandscape()) { // beside the video, YouTube's
                 hideControls();
@@ -7170,7 +7166,6 @@ public class MobilePlaybackActivity extends MobileActivity
                     null, true, this::showTranscriptSheet);
         }
         // MEETUBE(ask): Ask about this video, here for Shorts too (their ⋮ opens this sheet).
-        addGearRow(content, sheet, R.drawable.ic_watch_ask, R.string.mobile_ask_title, null, true, this::showAskSheet);
         // Speed: the native preset sheet; the exhaustive TV dialog nests behind its "More speeds".
         addGearRow(content, sheet, R.drawable.ic_player_speed, R.string.mobile_player_speed,
                 currentSpeedLabel(), true, this::showSpeedSheet);
@@ -14480,18 +14475,6 @@ public class MobilePlaybackActivity extends MobileActivity
         }
     }
 
-    /** MEETUBE(ask-panel): Ask has no fullscreen button; it comes back when Ask closes. */
-    private void hideFabForAsk(boolean open) {
-        if (mWatchFab == null) {
-            return;
-        }
-        if (open && mWatchFab.getVisibility() == View.VISIBLE) {
-            mWatchFab.setVisibility(View.INVISIBLE);
-        } else if (!open && mWatchFab.getVisibility() == View.INVISIBLE) {
-            mWatchFab.setVisibility(View.VISIBLE);
-        }
-    }
-
     private void onChatEntryClicked() {
         // If the reused ChatController already pushed a receiver (live chat auto-enabled in settings),
         // messages already flow through setChatReceiver(); just open the panel. Otherwise open our own
@@ -14746,11 +14729,6 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     private void resetWatchHeader() {
-        AskSheet.forget(); // MEETUBE(ask): a new video; the last one's unsaved chat goes
-        if (mAskSheet != null) {
-            mAskSheet.dismiss();
-            mAskSheet = null;
-        }
         mWatchDescription.setText(null);
         mDescriptionViews = null;
         mDescriptionDate = null;
@@ -14784,7 +14762,6 @@ public class MobilePlaybackActivity extends MobileActivity
         }
         clearTopComments();
         closeSidePanelImmediately(mTranscriptPanel);
-        closeSidePanelImmediately(mAskPanel); // the last video's chat
         if (mTranscriptSheet != null) {
             mTranscriptSheet.dismiss(); // the last video's words
             mTranscriptSheet = null;
@@ -15163,22 +15140,15 @@ public class MobilePlaybackActivity extends MobileActivity
         return mChaptersPanel;
     }
 
-    private CommentsPanelLayout askPanel() {
-        if (mAskPanel == null) {
-            mAskPanel = sidePanel(R.id.mobile_ask_panel_stub, R.string.mobile_ask_title);
-        }
-        return mAskPanel;
-    }
-
     /**
-     * A side panel's first open inflates it: built with the page, the five hidden sheets cost every
+     * A side panel's first open inflates it: built with the page, the hidden sheets cost every
      * video open their inflation. Until then its field is null, which every close path takes.
      */
     private CommentsPanelLayout sidePanel(int stubId, int titleRes) {
         CommentsPanelLayout panel = (CommentsPanelLayout) ((android.view.ViewStub) findViewById(stubId)).inflate();
-        // The side layout moves these with the comments panel (a tablet's Up next column); Ask stays.
+        // The side layout moves these with the comments panel (a tablet's Up next column).
         View comments = findViewById(R.id.mobile_comments_panel);
-        if (stubId != R.id.mobile_ask_panel_stub && comments != null && comments.getParent() != panel.getParent()) {
+        if (comments != null && comments.getParent() != panel.getParent()) {
             ((ViewGroup) panel.getParent()).removeView(panel);
             ((ViewGroup) comments.getParent()).addView(panel);
         }
@@ -15194,7 +15164,6 @@ public class MobilePlaybackActivity extends MobileActivity
 
             @Override
             public void onPanelClosing(long durationMs) {
-                if (panel == mAskPanel) hideFabForAsk(false);
                 mSidePanelBackCallback.setEnabled(false);
                 releaseSidePanelBinding(panel);
             }
@@ -15289,7 +15258,6 @@ public class MobilePlaybackActivity extends MobileActivity
             mFullAfterDescription = false; // closed for another panel, video or minimize: no fullscreen back
             mFullAfterChapters &= panel != mChaptersPanel;
             releaseSidePanelBinding(panel);
-            if (panel == mAskPanel) hideFabForAsk(false);
             panel.closeImmediately();
             updateSidePanelsShown();
         }
@@ -15371,29 +15339,6 @@ public class MobilePlaybackActivity extends MobileActivity
                 isLandscape() ? null : mVideoArea, transcriptPlayback(), noLyrics);
         showPlayerSheet(mTranscriptSheet);
         return true;
-    }
-
-    /** MEETUBE(ask): Ask about this video, under the video like the transcript (in fullscreen, a plain sheet). */
-    private void showAskSheet() {
-        Video video = getVideo();
-        if (video == null || TextUtils.isEmpty(video.videoId) || isFinishing()) {
-            return;
-        }
-        // MEETUBE(ask-panel): portrait, under the video like the comments: same drag, minimize and Back.
-        if (canShowSidePanel() && !(mShorts != null && mShorts.isActive())) {
-            if (prepareSidePanel(askPanel())) {
-                mSidePanelBindings.put(mAskPanel, AskSheet.bindPanel(this, mAskPanel, video.videoId,
-                        mWatchTitle.getText(), mWatchDescription.getText(), transcriptTrack(), transcriptPlayback()));
-                mAskPanel.open();
-                hideFabForAsk(true);
-            }
-            return;
-        }
-        mAskSheet = AskSheet.create(this, video.videoId, mWatchTitle.getText(), mWatchDescription.getText(),
-                // A short fills the screen: a plain sheet over it, as its description.
-                transcriptTrack(), isLandscape() || (mShorts != null && mShorts.isActive()) ? null : mVideoArea,
-                transcriptPlayback());
-        showPlayerSheet(mAskSheet, !(mShorts != null && mShorts.isActive())); // sideways, beside the video, as Description
     }
 
     /** MEETUBE(watch-look): Subscribe's label color, kept faded while it shows as the mark. */

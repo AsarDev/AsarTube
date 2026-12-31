@@ -953,27 +953,6 @@
     <string name="mobile_settings_you_hide_email">Скриване на имейла</string>
     <string name="mobile_settings_you_hide_email_summary">Най-горе във „Вие“ се показва само името ви</string>
     <!-- MEETUBE(ask): Ask about this video (AskSheet), answered by Gemini with the person's own key. -->
-    <string name="mobile_ask">Въпрос</string>
-    <string name="mobile_ask_title">Попитайте за този видеоклип</string>
-    <string name="mobile_ask_note">AI може да греши, затова проверявайте отговорите.</string>
-    <string name="mobile_ask_hint">Задайте въпрос…</string>
-    <string name="mobile_ask_send">Изпращане</string>
-    <string name="mobile_ask_summarize">Обобщаване на видеоклипа</string>
-    <string name="mobile_ask_summarize_prompt">Обобщи видеоклипа.</string>
-    <string name="mobile_ask_points">Кои са основните моменти?</string>
-    <string name="mobile_ask_summarize_in">Обобщаване на %1$s</string>
-    <string name="mobile_ask_summarize_in_prompt">Обобщи видеоклипа на %1$s.</string>
-    <string name="mobile_ask_save">Запазване на този чат с видеоклипа</string>
-    <string name="mobile_ask_unsave">Премахване на запазения чат</string>
-    <string name="mobile_ask_saved">Чатът е запазен с този видеоклип</string>
-    <string name="mobile_ask_unsaved">Запазеният чат е премахнат</string>
-    <string name="mobile_ask_thinking">Мисля…</string>
-    <string name="mobile_ask_failed">Gemini не отговори. Проверете връзката си и опитайте отново.</string>
-    <string name="mobile_ask_bad_key">Този ключ за Gemini не работи. Поставете нов в Настройки, Разширени, Ключ за Gemini API.</string>
-    <string name="mobile_ask_busy">Безплатният лимит на Gemini засега е изчерпан. Опитайте отново след минута.</string>
-    <string name="mobile_ask_setup">Отговорите идват от Gemini с ваш собствен безплатен API ключ. Вземете го от Google AI Studio и го поставете по-долу.</string>
-    <string name="mobile_ask_get_key">Вземане на безплатен ключ</string>
-    <string name="mobile_ask_key_hint">Поставете своя ключ за Gemini API</string>
     <string name="mobile_notifications_title">Известия</string>
     <string name="mobile_notifications_all">Всички</string>
     <string name="mobile_notifications_comments">Коментари</string>

@@ -898,11 +898,6 @@
     <string name="mobile_settings_notify_channels_master_summary">关闭：没有频道会通知你。每个频道自己的铃铛设置会保留，重新打开后继续生效</string>
     <string name="mobile_settings_notify_select_all">全选</string>
     <string name="mobile_settings_widget_glass">小组件透明度</string>
-    <string name="mobile_settings_gemini_key">Gemini API 密钥</string>
-    <string name="mobile_settings_gemini_key_set">已设置。「询问此视频」会使用它</string>
-    <string name="mobile_settings_gemini_key_unset">未设置。「询问此视频」需要它</string>
-    <string name="mobile_settings_gemini_key_save">保存</string>
-    <string name="mobile_settings_gemini_key_clear">移除</string>
     <string name="mobile_settings_shake_report">摇一摇反馈问题</string>
     <string name="mobile_settings_shake_report_summary">在任意界面摇晃手机，发送诊断日志</string>
     <string name="mobile_settings_parts">应用的各个部分</string>

@@ -1074,11 +1074,6 @@
     <string name="discord_note">Oynatma sırasında Discord durumunuzda başlık, kanal veya sanatçı adı ve oynatma süresi görünür. Duraklattığınızda durum kaldırılır.</string>
     <string name="discord_button_watch">YouTube\'da izle</string>
     <string name="discord_button_listen">YouTube Music\'te dinle</string>
-    <string name="mobile_settings_gemini_key">Gemini API anahtarı</string>
-    <string name="mobile_settings_gemini_key_set">Anahtar kayıtlı. \"Bu video hakkında soru sor\" özelliği bu anahtarı kullanır</string>
-    <string name="mobile_settings_gemini_key_unset">Anahtar ayarlanmadı. \"Bu video hakkında soru sor\" özelliği için gereklidir</string>
-    <string name="mobile_settings_gemini_key_save">Kaydet</string>
-    <string name="mobile_settings_gemini_key_clear">Kaldır</string>
     <string name="mobile_settings_parts">Uygulama bölümleri</string>
     <string name="mobile_settings_meetune_on_summary">Kapalıyken AsarTube\'da AsarTune\'a geçiş seçenekleri gizlenir: üst çubuktaki düğme, oynatıcıdaki \"AsarTune\'da aç\" seçeneği ve AsarTune kısayolu. music.youtube.com bağlantıları AsarTube\'da oynatılır</string>
     <string name="mobile_settings_music_videos">Müzik videoları</string>
