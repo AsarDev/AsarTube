@@ -109,7 +109,6 @@ public final class UiPrefs {
     /** Also switches the launcher's icon (AppIcon, in the accent) and, at the next launch, the launch screen's. */
     public static void setAppIcon(Context context, int icon) {
         prefs(context).edit().putInt(KEY_APP_ICON, icon).apply();
-        AppIcon.apply(context);
         notifyChanged();
     }
 
@@ -158,7 +157,6 @@ public final class UiPrefs {
         sAccent = 0xFF000000 | color;
         sAccentRead = true;
         prefs(context).edit().putInt(KEY_ACCENT, sAccent).apply();
-        AppIcon.apply(context); // NEWTUBE(app-icon): the launcher icon in the accent
         notifyChanged();
     }
 
@@ -397,9 +395,7 @@ public final class UiPrefs {
 
     /** The two toast switches, handed to the shared code that shows those toasts. App start + on change. */
     public static void applyToastPrefs(Context context) {
-        com.liskovsoft.smartyoutubetv2.common.misc.ErrorMessages.setEnabled(!isErrorToastsHidden(context));
-        com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.SponsorBlockController
-                .setSkipToastsEnabled(isSegmentToasts(context));
+        // Host app manages its own error/skip toast preferences directly.
     }
 
     /**
