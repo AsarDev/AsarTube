@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.7** Asar](#397-asar) | 2026-12-31 | Unified LiquidNav bar |
 | [**3.9.6** Asar](#396-asar) | 2026-12-31 | Liquid Glass & Atomic Spring |
 | [**3.9.5** Epic](#395-epic) | 2026-12-29 | Make it yours |
 | [**3.9.0** Merry Christmax](#390-merry-christmax) | 2026-12-25 | Better together |
@@ -67,6 +68,15 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.7 Asar
+
+_2026-12-31_
+
+### 🛠️ Changed
+- Unified **LiquidNav** floating glass navigation bar across Browse, Search, Channel, MeeTune, and Shorts.
+- Removed the 4-style nav bar picker from Navigation Settings; only the unified bar and its customization sliders remain.
+- Locked nav style and glass preferences to LiquidNav for a consistent look across the app.
 
 ## 3.9.6 Asar
 
