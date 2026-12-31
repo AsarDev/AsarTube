@@ -424,59 +424,11 @@ public final class AppPages {
             previewParams.topMargin = Math.round(10 * dp);
             root.addView(preview, previewParams);
 
-            // The styles as pills, two to a row; the picked one is filled.
-            android.widget.LinearLayout styles = new android.widget.LinearLayout(ui);
-            styles.setOrientation(android.widget.LinearLayout.VERTICAL);
+            // Single unified LiquidNav bar: no multi-style picker is shown.
             android.widget.LinearLayout lensSection = new android.widget.LinearLayout(ui);
             lensSection.setOrientation(android.widget.LinearLayout.VERTICAL);
-            int[] names = {R.string.mobile_settings_nav_style_meetube, R.string.mobile_settings_nav_style_glassy,
-                    R.string.mobile_settings_nav_style_jelly, R.string.mobile_settings_nav_style_liquid};
-            int[] values = {NavStyle.MEETUBE, NavStyle.GLASSY, NavStyle.JELLY, NavStyle.LIQUID};
-            boolean liquidOk = com.newtube.mobile.ui.common.NavLens.liquidCapable(context);
-            android.widget.TextView[] pills = new android.widget.TextView[names.length];
-            int accent = ContextCompat.getColor(ui, R.color.mobile_color_primary);
-            int onSurface = ContextCompat.getColor(ui, R.color.mobile_color_on_surface);
-            Runnable light = () -> {
-                int picked = NavStyle.pickedStyle(context);
-                lensSection.setVisibility(picked == NavStyle.JELLY || picked == NavStyle.LIQUID ? android.view.View.GONE : android.view.View.VISIBLE);
-                for (int i = 0; i < pills.length; i++) {
-                    boolean on = values[i] == picked;
-                    android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
-                    bg.setCornerRadius(999 * dp);
-                    bg.setColor(on ? accent : 0);
-                    bg.setStroke(Math.round(dp), on ? accent : (onSurface & 0x00FFFFFF) | 0x40000000);
-                    pills[i].setBackground(bg);
-                    pills[i].setTextColor(on ? 0xFFFFFFFF : onSurface);
-                    pills[i].setSelected(on);
-                }
-            };
-            android.widget.LinearLayout pillRow = null;
-            for (int i = 0; i < names.length; i++) {
-                android.widget.TextView pill = new android.widget.TextView(ui);
-                pill.setText(names[i]);
-                pill.setGravity(android.view.Gravity.CENTER);
-                pill.setTextSize(13);
-                pill.setSingleLine(true);
-                pill.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                pill.setPadding(Math.round(8 * dp), 0, Math.round(8 * dp), 0);
-                android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(0, Math.round(40 * dp), 1f);
-                if (i % 2 == 0) {
-                    pillRow = new android.widget.LinearLayout(ui);
-                    android.widget.LinearLayout.LayoutParams rowParams = new android.widget.LinearLayout.LayoutParams(
-                            android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
-                    if (i > 0) rowParams.topMargin = Math.round(8 * dp);
-                    styles.addView(pillRow, rowParams);
-                } else {
-                    lp.setMarginStart(Math.round(8 * dp));
-                }
-                pillRow.addView(pill, lp);
-                pills[i] = pill;
-            }
-            light.run();
-            android.widget.LinearLayout.LayoutParams stylesParams = new android.widget.LinearLayout.LayoutParams(
-                    android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
-            stylesParams.topMargin = Math.round(12 * dp);
-            root.addView(styles, stylesParams);
+            lensSection.setVisibility(android.view.View.GONE);
+            NavStyle.setStyle(context, NavStyle.LIQUID);
 
             navSlider(root, context.getString(R.string.mobile_settings_nav_size),
                     NavStyle.SIZE_MIN, NavStyle.SIZE_MAX, NavStyle.size(context), "%d%%", value -> {
@@ -499,66 +451,6 @@ public final class AppPages {
                         preview.sync();
                     });
 
-            root.addView(lensSection);
-            android.widget.TextView lensTitle = new android.widget.TextView(ui);
-            lensTitle.setText(R.string.mobile_settings_nav_lens);
-            lensTitle.setTextColor(onSurface);
-            lensTitle.setTextSize(14);
-            lensTitle.setTypeface(lensTitle.getTypeface(), android.graphics.Typeface.BOLD);
-            android.widget.LinearLayout.LayoutParams lensTitleParams = new android.widget.LinearLayout.LayoutParams(
-                    android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
-            lensTitleParams.topMargin = Math.round(20 * dp);
-            lensSection.addView(lensTitle, lensTitleParams);
-            IntConsumer lensSizeShown = navSlider(lensSection, context.getString(R.string.mobile_settings_nav_lens_size),
-                    NavStyle.LENS_SIZE_MIN, NavStyle.LENS_SIZE_MAX, NavStyle.lensSize(context), "%d%%",
-                    value -> { NavStyle.setLensSize(context, value); preview.showLens(); });
-            IntConsumer lensZoomShown = navSlider(lensSection, context.getString(R.string.mobile_settings_nav_lens_zoom),
-                    NavStyle.LENS_ZOOM_MIN, NavStyle.LENS_ZOOM_MAX, NavStyle.lensZoom(context), "%d%%",
-                    value -> { NavStyle.setLensZoom(context, value); preview.showLens(); });
-            IntConsumer lensRefractionShown = navSlider(lensSection, context.getString(R.string.mobile_settings_nav_lens_refraction),
-                    0, NavStyle.LENS_REFRACTION_MAX, NavStyle.lensRefraction(context), "%d dp",
-                    value -> { NavStyle.setLensRefraction(context, value); preview.showLens(); });
-            IntConsumer lensFrostShown = navSlider(lensSection, context.getString(R.string.mobile_settings_nav_lens_frost),
-                    0, NavStyle.LENS_FROST_MAX, NavStyle.lensFrost(context), "%d%%",
-                    value -> { NavStyle.setLensFrost(context, value); preview.showLens(); });
-            IntConsumer lensClearShown = navSlider(lensSection, context.getString(R.string.mobile_settings_nav_lens_clear),
-                    0, NavStyle.CLEAR_MAX, NavStyle.lensClear(context), "%d%%",
-                    value -> { NavStyle.setLensClear(context, value); preview.showLens(); });
-
-            for (int i = 0; i < pills.length; i++) {
-                int value = values[i];
-                Runnable pick = () -> {
-                    NavStyle.setStyle(context, value);
-                    light.run();
-                    preview.sync();
-                    clearShown.accept(NavStyle.clear(context));
-                    blurShown.accept(NavStyle.blur(context));
-                    lensSizeShown.accept(NavStyle.lensSize(context));
-                    lensZoomShown.accept(NavStyle.lensZoom(context));
-                    lensRefractionShown.accept(NavStyle.lensRefraction(context));
-                    lensFrostShown.accept(NavStyle.lensFrost(context));
-                    lensClearShown.accept(NavStyle.lensClear(context));
-                };
-                pills[i].setOnClickListener(v -> {
-                    // MEETUBE(liquid nav): any phone, but never without saying what it costs.
-                    if (value != NavStyle.LIQUID || NavStyle.pickedStyle(context) == NavStyle.LIQUID) {
-                        pick.run();
-                        return;
-                    }
-                    String warning = context.getString(R.string.mobile_settings_nav_liquid_warning);
-                    if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU) {
-                        warning = context.getString(R.string.mobile_settings_nav_liquid_old_android);
-                    } else if (!liquidOk) {
-                        warning = context.getString(R.string.mobile_settings_nav_liquid_weak) + "\n\n" + warning;
-                    }
-                    com.newtube.mobile.ui.common.Haptics.watch(new MaterialAlertDialogBuilder(ui, R.style.MobileAlertDialog)
-                            .setTitle(R.string.mobile_settings_nav_style_liquid)
-                            .setMessage(warning)
-                            .setPositiveButton(R.string.mobile_settings_nav_liquid_use, (dialog, which) -> pick.run())
-                            .setNegativeButton(android.R.string.cancel, null)
-                            .show());
-                });
-            }
             return root;
         });
     }

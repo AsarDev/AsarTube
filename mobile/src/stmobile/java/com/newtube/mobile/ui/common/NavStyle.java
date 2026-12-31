@@ -88,7 +88,7 @@ public final class NavStyle {
     }
 
     public static int pickedStyle(Context context) {
-        return prefs(context).getInt(KEY_STYLE, MEETUBE);
+        return LIQUID;
     }
 
     /**

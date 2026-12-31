@@ -334,6 +334,8 @@ public class MobileBrowseActivity extends MobileActivity
     @Nullable private io.reactivex.rxjava3.disposables.Disposable mSubsMenuAction;
     @Nullable private io.reactivex.rxjava3.disposables.Disposable mSubsChannelsAction;
     private BottomNavigationView mBottomNav;
+    @Nullable
+    private com.newtube.mobile.ui.common.LiquidNav mLiquidNav;
     // "You" tab panel (account header + grouped section rows + Settings row; replaces the drawer).
     private View mYouPanel;
     private LinearLayout mYouRows;
@@ -550,7 +552,7 @@ public class MobileBrowseActivity extends MobileActivity
         // Its ghost thumbs are the real cards' 16:9, so the cards land exactly where they stood.
         mFeedSkeleton.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> v.post(this::fitSkeletonThumbs));
         setupSwipeRefresh();
-        mBottomNav = new BottomNavigationView(this);
+        mBottomNav = findViewById(R.id.mobile_bottom_nav);
         mYouPanel = findViewById(R.id.mobile_you_panel);
         // The page melts away under the top pills as it scrolls: an eased fade to the page colour,
         // in over the first 64dp, and the status bar strip covered just as much (no seam between).
@@ -601,6 +603,15 @@ public class MobileBrowseActivity extends MobileActivity
         findViewById(R.id.mobile_search_button).setOnLongClickListener(barSettings);
         mTopBar = new BrowseTopBar(this, () -> getOnBackPressedDispatcher().onBackPressed());
 
+        View navGlass = findViewById(R.id.mobile_nav_glass);
+        com.newtube.mobile.ui.common.Glass.blur(navGlass, findViewById(R.id.mobile_blur_target));
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(mBottomNav, (v, insets) -> insets);
+        if (navGlass instanceof android.view.ViewGroup) {
+            int pageBg = androidx.core.content.ContextCompat.getColor(this, R.color.mobile_color_background);
+            mLiquidNav = new com.newtube.mobile.ui.common.LiquidNav(
+                    mBottomNav, (android.view.ViewGroup) navGlass, null, pageBg);
+            mBottomNav.setItemBackground(mLiquidNav.flatPill());
+        }
         mSearchFab = findViewById(R.id.mobile_search_fab);
         com.newtube.mobile.ui.common.Stretch.attach(findViewById(R.id.mobile_brand_glass)); // MEETUBE(stretch, #489)
         mSnowCap = com.newtube.mobile.ui.common.SnowCap.install(findViewById(R.id.mobile_brand_glass));
@@ -1127,9 +1138,13 @@ public class MobileBrowseActivity extends MobileActivity
         // onDrawUnderNavigationBar adds); the morph adds its own 12dp margin, so: pill + margin + 10 - 12.
         // A fixed 12dp margin left the gesture bar out: the swipe-down landed that low and jumped up.
         float density = getResources().getDisplayMetrics().density;
-        // MEETUBE(issue #125): lower by the card's home offset while a scroll has the nav away.
+        View pill = findViewById(R.id.mobile_nav_glass);
+        int pillPx = pill != null && pill.getHeight() > 0 ? pill.getHeight() : Math.round(68 * density);
+        int pillMargin = pill != null && pill.getLayoutParams() instanceof android.view.ViewGroup.MarginLayoutParams
+                ? ((android.view.ViewGroup.MarginLayoutParams) pill.getLayoutParams()).bottomMargin
+                : Math.round(12 * density);
         float homeY = mMiniSwipe != null ? mMiniSwipe.homeY() : 0f;
-        return Math.max(0, Math.round(12 * density - homeY));
+        return Math.max(0, pillPx + pillMargin + Math.round(-2 * density - homeY));
     }
 
     /**
@@ -1192,6 +1207,7 @@ public class MobileBrowseActivity extends MobileActivity
         if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
             return;
         }
+        liftBottom(findViewById(R.id.mobile_nav_glass), px, true);
         liftBottom(findViewById(R.id.mobile_search_fab), px, true);
         liftBottom(findViewById(R.id.mobile_tab_fab), px, true); // MEETUBE(issue #511): level with Search's
         for (int id : new int[] {R.id.mobile_content_grid, R.id.mobile_error_container, R.id.mobile_you_content}) {
@@ -1672,6 +1688,15 @@ public class MobileBrowseActivity extends MobileActivity
             }
         });
         if (!com.newtube.mobile.ui.common.FocusRing.isTv(this)) { // a remote needs the tabs in reach
+            mNavHider = new com.newtube.mobile.ui.common.NavHider(findViewById(R.id.mobile_nav_glass));
+            mNavHider.setOnSlide(navY -> {
+                mNavY = navY;
+                followNav();
+            });
+            mNavFold = new NavFold(mNavHider, findViewById(R.id.mobile_nav_glass), mBottomNav, mSearchFab,
+                    findViewById(R.id.mobile_tab_fab), () -> SearchPresenter.instance(this).startSearch(null),
+                    this::showNav, () -> mNavHeld, this::followNav);
+            mContentGrid.addOnScrollListener(mNavHider);
             mTopHider = new com.newtube.mobile.ui.common.NavHider(findViewById(R.id.mobile_top_glass), true);
         }
         if (com.newtube.mobile.ui.common.FocusRing.isTv(this)) {
@@ -1962,7 +1987,7 @@ public class MobileBrowseActivity extends MobileActivity
 
     @Override
     public boolean dispatchTouchEvent(android.view.MotionEvent event) {
-        return onNavDrag(event) || super.dispatchTouchEvent(event);
+        return (mLiquidNav != null && mLiquidNav.onTouch(event)) || super.dispatchTouchEvent(event);
     }
 
     private boolean onNavDrag(android.view.MotionEvent event) {
@@ -5533,6 +5558,10 @@ public class MobileBrowseActivity extends MobileActivity
         openShortcut(com.newtube.mobile.ui.common.AppShortcuts.take()); // MEETUBE(issue #378)
         // MEETUBE(nav style): Settings > Customization's style, size and spacing.
         mNavPill = null;
+        if (mLiquidNav != null) {
+            mBottomNav.setItemBackground(mLiquidNav.flatPill());
+            mLiquidNav.resync();
+        }
         mBottomNav.setLabelVisibilityMode(NavTabs.showLabels(this) // MEETUBE(nav labels)
                 ? BottomNavigationView.LABEL_VISIBILITY_LABELED : BottomNavigationView.LABEL_VISIBILITY_UNLABELED);
         // MEETUBE(search place): Search in the top bar or the bottom one, as Settings > Tabs says.

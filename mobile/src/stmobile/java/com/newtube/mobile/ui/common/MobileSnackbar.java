@@ -300,8 +300,11 @@ public final class MobileSnackbar {
         // Above what sits at the bottom rather than over it: the docked mini-player card (its
         // pause button was covered for the whole message), else Browse's bottom nav.
         View mini = activity.findViewById(R.id.mobile_mini_player);
+        View nav = activity.findViewById(R.id.mobile_bottom_nav);
         if (mini != null && mini.getVisibility() == View.VISIBLE) {
             snackbar.setAnchorView(mini);
+        } else if (nav != null && nav.getVisibility() == View.VISIBLE) {
+            snackbar.setAnchorView(nav);
         }
         snackbar.show();
     }
