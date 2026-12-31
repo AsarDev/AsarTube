@@ -896,8 +896,8 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             int inner = Math.round(3 * dp);
             ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) itemView.getLayoutParams();
             // left/right, not start/end: RecyclerView lays out with the resolved margins.
-            int left = !shortCard ? edge : column == 0 ? edge : inner;
-            int right = !shortCard ? edge : column == 1 ? edge : inner; // 2: in a sideways strip
+            int left = !shortCard ? 0 : column == 0 ? edge : inner;
+            int right = !shortCard ? 0 : column == 1 ? edge : inner; // 2: in a sideways strip
             int vertical = shortCard ? Math.round(4 * dp) : edge;
             if (lp.leftMargin != left || lp.rightMargin != right || lp.topMargin != vertical) {
                 lp.setMargins(left, vertical, right, vertical);

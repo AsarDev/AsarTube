@@ -618,8 +618,10 @@ public class MobileBrowseActivity extends MobileActivity
         if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
             setUpYouTubeTopBar();
         } else {
-            com.newtube.mobile.ui.common.Glass.blur(findViewById(R.id.mobile_brand_glass), findViewById(R.id.mobile_blur_target));
-            com.newtube.mobile.ui.common.Glass.blur(findViewById(R.id.mobile_actions_glass), findViewById(R.id.mobile_blur_target));
+            com.newtube.mobile.ui.common.NewTubeNavBar.applyGlassPill(
+                    this, findViewById(R.id.mobile_brand_glass), findViewById(R.id.mobile_blur_target));
+            com.newtube.mobile.ui.common.NewTubeNavBar.applyGlassPill(
+                    this, findViewById(R.id.mobile_actions_glass), findViewById(R.id.mobile_blur_target));
         }
         topGlass.addOnLayoutChangeListener((v, l, t, r, bottom, ol, ot, or, oldBottom) -> {
             if (bottom - t != oldBottom - ot) {
@@ -1711,7 +1713,11 @@ public class MobileBrowseActivity extends MobileActivity
      * touch Search view. Passing {@code null} opens an empty search field (no pre-filled query).
      */
     private void setupSearchButton() {
-        mSearchButton.setOnClickListener(v -> SearchPresenter.instance(this).startSearch(null));
+        mSearchButton.setOnClickListener(v -> {
+            com.newtube.mobile.ui.common.MorphOrigin.setPendingBounds(v);
+            SearchPresenter.instance(this).startSearch(null);
+            overridePendingTransition(0, 0);
+        });
     }
 
     // ---------------------------------------------------------------------------------
@@ -1820,7 +1826,9 @@ public class MobileBrowseActivity extends MobileActivity
             if (item.getItemId() == SEARCH_ITEM_ID) {
                 if (!mSuppressNavCallback) {
                     com.newtube.mobile.ui.common.Haptics.nav(mBottomNav, 40, 255);
+                    com.newtube.mobile.ui.common.MorphOrigin.setPendingBounds(mBottomNav.findViewById(SEARCH_ITEM_ID));
                     SearchPresenter.instance(this).startSearch(null);
+                    overridePendingTransition(0, 0);
                 }
                 return false; // a button, not a place: the tab you were on stays lit
             }
@@ -2080,7 +2088,9 @@ public class MobileBrowseActivity extends MobileActivity
         int target = action == android.view.MotionEvent.ACTION_UP ? over : mBottomNav.getSelectedItemId();
         if (target == SEARCH_ITEM_ID) {
             // Search is a button, not a place: it opens, and the lens goes back to the lit tab.
+            com.newtube.mobile.ui.common.MorphOrigin.setPendingBounds(mBottomNav.findViewById(SEARCH_ITEM_ID));
             SearchPresenter.instance(this).startSearch(null);
+            overridePendingTransition(0, 0);
             target = mBottomNav.getSelectedItemId();
         } else if (isPlaylistButton(target)) {
             onNavItemChosen(target);
@@ -2296,12 +2306,6 @@ public class MobileBrowseActivity extends MobileActivity
                 mBottomNav.postDelayed(mLaunchShortsLater, navGoneIn);
                 return;
             }
-        } else if (!mShortsGlideDone) {
-            // Let LiquidNav's travelling/lifting lens glide smoothly to Shorts before opening the player.
-            mShortsGlideDone = true;
-            mBottomNav.removeCallbacks(mLaunchShortsLater);
-            mBottomNav.postDelayed(mLaunchShortsLater, 180L);
-            return;
         }
         mShortsGlideDone = false;
         if (!hasValidatedNetwork()) {

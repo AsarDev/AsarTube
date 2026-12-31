@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.11** Asar](#3911-asar) | 2026-12-31 | Fixed gesture & 3-button nav gap, instant Shorts, edge-to-edge 16:9 thumbs, Recap morph on Search, top bar Liquid Glass |
 | [**3.9.10** Asar](#3910-asar) | 2026-12-31 | Square cards, tab names ON, back nav & Search fixes, mini 80% |
 | [**3.9.9** Asar](#399-asar) | 2026-12-31 | LiquidNav scroll-tuck, smooth Shorts, square cards & Recap morph |
 | [**3.9.8** Asar](#398-asar) | 2026-12-31 | Exact NewTube_Plus LiquidNav bar everywhere |
@@ -71,6 +72,18 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.11 Asar
+*2026-12-31*
+
+### Fixed
+- **Bottom nav position (Gesture & 3-Button phones):** Removed the duplicate `navigationBars().bottom` inset applied by `Pills.applyMargins` on the inner `BottomNavigationView`, so the floating `LiquidNav` pill sits cleanly with a tight 6dp gap right above both gesture bars and 3-button bars on all 5 screens.
+- **Instant Shorts tab:** Removed the artificial 180ms launch delay so tapping Shorts opens the Shorts feed instantly and smoothly without stalling.
+- **Edge-to-edge 16:9 thumbnails:** Removed horizontal margins from video cards, `VideoCardAdapter`, and Browse/Search grids for pure full-width edge-to-edge 16:9 YouTube thumbnails.
+- **Exact Recap 2026 morph animation:** Matched `MorphOrigin` timing/curves (`560ms` open / `500ms` close) to `MobileRecapActivity` and wired Search launches (`setPendingBounds` + `overridePendingTransition(0, 0)`) so Settings, Notifications, and Search all morph in and out identically.
+
+### Changed
+- **Top bar Liquid Glass:** Applied the exact same AGSL `LiquidGlass` + `BackdropBlurDrawable` pill effect from the bottom nav bar to the Home top bar pills (`mobile_brand_glass` and `mobile_actions_glass`).
 
 ## 3.9.10 Asar
 

@@ -51,7 +51,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:paddingHorizontal="@dimen/mobile_card_spacing"
+                android:paddingHorizontal="0dp"
                 android:paddingBottom="@dimen/meetube_nav_clearance"
                 android:scrollbars="none"
                 tools:listitem="@layout/item_video_card" />
@@ -797,7 +797,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="12dp"
-        android:layout_marginBottom="8dp"
+        android:layout_marginBottom="6dp"
         android:clipChildren="false"
         android:clipToPadding="false"
         android:elevation="0dp"

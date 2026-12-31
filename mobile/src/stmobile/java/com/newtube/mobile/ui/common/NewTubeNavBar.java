@@ -30,6 +30,8 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 public final class NewTubeNavBar {
     /** Fixed bar height matching NewTube_Plus's stock M2 BottomNavigationView row (56dp). */
     public static final int BAR_HEIGHT_DP = 56;
+    /** Tight, balanced bottom gap above both gesture bars and 3-button navigation bars. */
+    public static final int NAV_GAP_DP = 6;
 
     // Exact shteeeb/NewTube_Plus scroll-tuck constants.
     private static final float NAV_COMPACT_WIDTH = 0.62f;
@@ -79,7 +81,7 @@ public final class NewTubeNavBar {
         int tint = LiquidGlass.tint(activity);
         int heightPx = Pills.px(activity, BAR_HEIGHT_DP);
         int sidePx = Pills.px(activity, Pills.SIDE_DP);
-        int gapPx = Pills.px(activity, Pills.GAP_DP);
+        int gapPx = Pills.px(activity, NAV_GAP_DP);
 
         // Keep wrapper container transparent, zero-padded, and consistently sized on all 5 screens.
         if (container != null) {
@@ -107,8 +109,6 @@ public final class NewTubeNavBar {
             }
         }
 
-        // Prevent Material from adding duplicate system-bar bottom inset padding.
-        ViewCompat.setOnApplyWindowInsetsListener(nav, (v, insets) -> insets);
         nav.setPadding(0, 0, 0, 0);
         nav.setElevation(0f);
         nav.setMinimumHeight(heightPx);
@@ -151,16 +151,57 @@ public final class NewTubeNavBar {
         // Exact shteeeb/NewTube_Plus call: capsule outline, rim, tints, and no competing item pill.
         Pills.applyToNav(nav, surface, true);
 
-        // Keep margins on the wrapper container when present so margins are never doubled.
+        // CRITICAL: Pills.applyToNav() installs an inset listener on `nav` that adds
+        // navigationBars().bottom + GAP_DP to the INNER bar. Override it AFTER Pills.applyToNav()
+        // so system-bar inset is applied ONLY ONCE on the outer wrapper container (never doubled
+        // on 3-button or gesture navigation phones).
+        ViewCompat.setOnApplyWindowInsetsListener(nav, (v, insets) -> insets);
+        nav.setPadding(0, 0, 0, 0);
         if (container != null && nav.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
             ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) nav.getLayoutParams();
             mlp.leftMargin = 0;
             mlp.rightMargin = 0;
             mlp.bottomMargin = 0;
+            mlp.setMarginStart(0);
+            mlp.setMarginEnd(0);
             nav.setLayoutParams(mlp);
         }
 
         return liquidNav;
+    }
+
+    /**
+     * Applies the exact same AGSL {@link LiquidGlass} + {@link BackdropBlurDrawable} + capsule rim
+     * surface used by the bottom navigation bar to any floating top-bar pill.
+     */
+    public static void applyGlassPill(
+            @NonNull Activity activity,
+            @Nullable View pill,
+            @Nullable View source) {
+        if (pill == null) {
+            return;
+        }
+        if (pill instanceof GlassView) {
+            GlassView glassView = (GlassView) pill;
+            glassView.setPlain();
+            glassView.setTint(0x00000000);
+            glassView.setBlur(0f);
+        }
+        int pageColor = ContextCompat.getColor(activity, R.color.mobile_color_background);
+        int tint = LiquidGlass.tint(activity);
+        Drawable surface = null;
+        if (source != null) {
+            BackdropBlurDrawable.Layers layers = out -> {
+                if (source.isShown() && source.getWidth() > 0 && source.getHeight() > 0) {
+                    out.add(source);
+                }
+            };
+            BackdropBlurDrawable glass = new BackdropBlurDrawable(source, pill, pageColor, tint);
+            glass.setLayers(layers);
+            glass.setLiquid(LiquidGlass.isSupported());
+            surface = glass;
+        }
+        Pills.shape(pill, surface, true);
     }
 
     /**

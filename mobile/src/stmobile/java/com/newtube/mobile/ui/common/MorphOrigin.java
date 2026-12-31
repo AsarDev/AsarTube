@@ -28,10 +28,11 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
  */
 public final class MorphOrigin {
     public static final String EXTRA_FROM = "asartube:morph_from";
-    private static final long OPEN_MS = 460L;
-    private static final long CLOSE_MS = 340L;
+    private static final long OPEN_MS = 560L;
+    private static final long CLOSE_MS = 500L;
     private static final Interpolator OPEN_CURVE = new PathInterpolator(0.2f, 0f, 0f, 1f);
-    private static final Interpolator CLOSE_CURVE = new PathInterpolator(0.2f, 0f, 0f, 1f);
+    private static final Interpolator CLOSE_CURVE = new PathInterpolator(0.4f, 0f, 0.2f, 1f);
+    @Nullable private static int[] sPendingBounds;
 
     private final View mRoot;
     private final Rect mFrom = new Rect();
@@ -46,14 +47,30 @@ public final class MorphOrigin {
 
     /** Stores the tapped button's screen bounds into {@code intent}. */
     public static void putBounds(@NonNull Intent intent, @Nullable View from) {
+        int[] bounds = captureBounds(from);
+        if (bounds != null) {
+            intent.putExtra(EXTRA_FROM, bounds);
+        }
+    }
+
+    /**
+     * Captures the tapped button's screen bounds for presenter-driven launches (such as Search)
+     * that construct their own {@link Intent} internally. Consumed once by {@link #attach}.
+     */
+    public static void setPendingBounds(@Nullable View from) {
+        sPendingBounds = captureBounds(from);
+    }
+
+    @Nullable
+    private static int[] captureBounds(@Nullable View from) {
         if (from == null || from.getWidth() == 0 || from.getHeight() == 0) {
-            return;
+            return null;
         }
         int[] at = new int[2];
         from.getLocationOnScreen(at);
-        intent.putExtra(EXTRA_FROM, new int[] {
+        return new int[] {
                 at[0], at[1], at[0] + from.getWidth(), at[1] + from.getHeight()
-        });
+        };
     }
 
     /**
@@ -67,14 +84,20 @@ public final class MorphOrigin {
 
     /**
      * Attaches the capsule morph opening animation to {@code root} if {@code intent} carries
-     * {@link #EXTRA_FROM}. Returns the controller (stored as a tag on {@code root}) or {@code null}.
+     * {@link #EXTRA_FROM} or {@link #setPendingBounds} was set before launch. Returns the
+     * controller (stored as a tag on {@code root}) or {@code null}.
      */
     @Nullable
     public static MorphOrigin attach(@NonNull View root, @Nullable Intent intent, boolean isFreshCreate) {
-        if (!isFreshCreate || intent == null) {
+        if (!isFreshCreate) {
+            sPendingBounds = null;
             return null;
         }
-        int[] raw = intent.getIntArrayExtra(EXTRA_FROM);
+        int[] raw = intent != null ? intent.getIntArrayExtra(EXTRA_FROM) : null;
+        if (raw == null || raw.length != 4) {
+            raw = sPendingBounds;
+        }
+        sPendingBounds = null;
         if (raw == null || raw.length != 4) {
             return null;
         }
