@@ -1343,6 +1343,10 @@ public final class PlayerPages {
                 context.getString(R.string.mobile_settings_web_home_summary),
                 () -> webHome(context), on -> setWebHome(context, on)).needsRestart());
 
+        rows.add(SettingsRow.toggle("Auto-rotate long videos",
+                "Rotate automatically when tilting phone sideways and back upright (long videos only)",
+                () -> com.newtube.mobile.ui.playback.MobilePlaybackActivity.isAutoRotateLongVideo(context),
+                on -> com.newtube.mobile.ui.playback.MobilePlaybackActivity.setAutoRotateLongVideo(context, on)));
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_shake_report),
                 context.getString(R.string.mobile_settings_shake_report_summary),
                 () -> com.newtube.mobile.ui.common.ShakeReport.isOn(context),

@@ -231,7 +231,7 @@
                         android:contentDescription="@string/mobile_player_open_meetune"
                         android:padding="13dp"
                         android:scaleType="fitCenter"
-                        android:src="@drawable/ic_meetube_mark_default"
+                        android:src="@drawable/ic_asartune_mark"
                         android:visibility="gone" />
 
                     <!-- Speed: hidden unless Settings > Player buttons > Speed button puts it in place of
@@ -257,7 +257,7 @@
                         android:contentDescription="@string/mobile_cast_button"
                         android:padding="12dp"
                         android:scaleType="fitCenter"
-                        android:src="@drawable/ic_mobile_cast"
+                        android:src="@drawable/ic_player_resize"
                         android:tint="@color/mobile_player_on_video" />
 
                     <com.newtube.mobile.ui.playback.PlayerButton

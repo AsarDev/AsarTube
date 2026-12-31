@@ -192,7 +192,7 @@
                         android:layout_width="96dp"
                         android:layout_height="96dp"
                         app:glassCornerRadius="48dp"
-                        app:glassTint="@color/meetube_glass_button">
+                        app:glassTint="@android:color/transparent">
 
                         <com.newtube.mobile.ui.common.Meedot
                             android:id="@+id/mobile_you_meedot"

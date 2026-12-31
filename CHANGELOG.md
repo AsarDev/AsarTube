@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.15** Asar](#3915-asar) | 2026-12-31 | Fixed logos, music icon, skeleton 0dp, Subscribe logo, About logo, You Meedot, HighRefresh default, YouTube links, Resize button, Auto-rotate, iOS glass switch, removed Discord/Contributors/Profiles |
 | [**3.9.14** Asar](#3914-asar) | 2026-12-31 | New official AsarTube and AsarTune logos everywhere |
 | [**3.9.13** Asar](#3913-asar) | 2026-12-31 | Permanently removed Gemini API key and Ask about video feature |
 | [**3.9.12** Asar](#3912-asar) | 2026-12-31 | Removed Party completely; animated Meedot with red circular ring on You tab profile icon |
@@ -75,6 +76,29 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.15 Asar
+*2026-12-31*
+
+### Fixed
+- **App logo scaling:** Rescaled adaptive foreground, monochrome, and legacy launcher icons so the AsarTube and AsarTune logos sit cleanly inside squircle/circle masks with balanced `#0F0F0F` padding.
+- **Music icon in video player:** Switched the Watch top-bar AsarTune button from the AsarTube logo to the new AsarTune music-note logo (`ic_asartune_mark`).
+- **Feed skeleton thumbnails:** Made loading skeleton cards edge-to-edge (`0dp` horizontal padding, `0dp` corners) matching real 16:9 thumbnails.
+- **Collapsed Subscribe logo:** Replaced the old heart icon inside the shrunk Subscribe button with the new AsarTube logo in its original colors.
+- **About AsarTube logo:** Replaced the old creator photo in About with the new AsarTube logo.
+- **Shorts nav bar glass:** Added a subtle translucent sheen on the Shorts LiquidNav bar so all 4 tabs stay uniformly glassy.
+- **You tab Meedot:** Removed background disc behind Meedot and used a transparent background-free Meedot icon on the bottom nav You tab.
+
+### Changed
+- **High Performance (120Hz) enabled by default** (`HighRefresh.isEnabled()` defaults to `true`) and doubled RecyclerView view cache (`8` → `16`) across Browse, Search, Channel, and ChannelUploads for buttery smooth scrolling.
+- **Smoother LiquidNav transitions** across all 5 screens (`HANDOVER_TAU = 0.11`, `FOLLOW_TAU = 0.065`).
+- **Video player Resize button:** Replaced the top-bar Cast button with a smooth animated Fit/Zoom Resize toggle (`ic_player_resize`).
+- **Auto-rotate long videos setting:** Added Playback setting using `OrientationEventListener` to rotate automatically when tilting sideways/upright on long videos only.
+- **iOS-style frosted glass switch toggles:** Upgraded switch thumb & track drawables with soft shadow and translucent glass rim.
+- **More YouTube links:** Added `studio`, `gaming`, `kids`, `tv`, `live`, `shorts`, `youtube-nocookie`, and wildcard `*.youtube.com` hosts to `AndroidManifest.xml`.
+
+### Removed
+- **Discord, Contributors/Issue reporters, and Profiles UI** permanently removed from the app, Settings, About, Accounts sheet, and Manifest.
 
 ## 3.9.14 Asar
 *2026-12-31*

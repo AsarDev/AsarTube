@@ -12,7 +12,6 @@ import androidx.annotation.Nullable;
 
 import com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity;
 import com.newtube.mobile.ui.common.MobileActivity;
-import com.newtube.mobile.ui.profiles.ProfilePickerActivity;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -94,7 +93,7 @@ public final class ProfileLock implements Application.ActivityLifecycleCallbacks
             uncover(activity);
             return;
         }
-        if (activity instanceof ProfilePickerActivity || activity instanceof SplashActivity || activity.isFinishing()
+        if (activity instanceof SplashActivity || activity.isFinishing()
                 || activity.isDestroyed() || activity.isInPictureInPictureMode()) {
             return;
         }
@@ -130,13 +129,8 @@ public final class ProfileLock implements Application.ActivityLifecycleCallbacks
         }
     }
 
-    /** No PIN, no way in: someone else can take over, or the app goes away. */
     private static void leave(Activity activity) {
-        if (Profiles.isUsed(activity)) {
-            ProfilePickerActivity.open(activity);
-        } else {
-            activity.moveTaskToBack(true);
-        }
+        activity.moveTaskToBack(true);
     }
 
     @Override

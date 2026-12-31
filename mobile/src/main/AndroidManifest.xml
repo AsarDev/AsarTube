@@ -100,6 +100,16 @@
                 <data android:host="m.youtube.com"/>
                 <data android:host="youtu.be"/>
                 <data android:host="music.youtube.com"/>
+                <data android:host="studio.youtube.com"/>
+                <data android:host="gaming.youtube.com"/>
+                <data android:host="kids.youtube.com"/>
+                <data android:host="tv.youtube.com"/>
+                <data android:host="live.youtube.com"/>
+                <data android:host="shorts.youtube.com"/>
+                <data android:host="youtube-nocookie.com"/>
+                <data android:host="www.youtube-nocookie.com"/>
+                <data android:host="m.youtube-nocookie.com"/>
+                <data android:host="*.youtube.com"/>
                 <data android:pathPattern=".*"/>
                 <data android:host="search" android:scheme="youtube"/>
                 <data android:host="play" android:scheme="youtube"/>

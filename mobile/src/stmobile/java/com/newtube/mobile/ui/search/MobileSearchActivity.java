@@ -537,7 +537,7 @@ public class MobileSearchActivity extends MobileActivity
         });
 
         mGrid.setHasFixedSize(true);
-        mGrid.setItemViewCacheSize(8);
+        mGrid.setItemViewCacheSize(16);
         mGrid.setLayoutManager(mLayoutManager);
         mGrid.setAdapter(mAdapter);
         View mini = findViewById(R.id.mobile_mini_player);

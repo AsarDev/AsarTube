@@ -2154,7 +2154,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // Cast picker (Route B). The button stays visible even while the sender implementation is
         // pending in the submodule - the picker degrades to browse-only with a toast on connect.
         if (mCastButton != null) {
-            mCastButton.setOnClickListener(v -> openCastPicker());
+            mCastButton.setOnClickListener(this::toggleVideoResizeSmooth);
         }
         setupCastOverlay();
         // CC tap toggles captions like the official app (last-used track <-> off; first use falls
@@ -2768,6 +2768,69 @@ public class MobilePlaybackActivity extends MobileActivity
         });
     }
 
+    /** Smoothly toggles video Fit vs Zoom/Fill when tapping the top-bar Resize button. */
+    private void toggleVideoResizeSmooth(@Nullable View button) {
+        if (button != null) {
+            com.newtube.mobile.ui.common.Haptics.click(button);
+            button.animate().scaleX(0.84f).scaleY(0.84f).setDuration(90)
+                    .withEndAction(() -> button.animate().scaleX(1f).scaleY(1f).setDuration(140).start()).start();
+        }
+        PlayerData playerData = PlayerData.instance(this);
+        int next = playerData.getResizeMode() == RESIZE_MODE_FIT_BOTH
+                ? RESIZE_MODE_DEFAULT : RESIZE_MODE_FIT_BOTH;
+        playerData.setResizeMode(next);
+        animateResizeMode(next);
+    }
+
+    /** Whether long-video auto-rotate on phone tilt is enabled in Playback settings. */
+    public static boolean isAutoRotateLongVideo(Context context) {
+        return context.getSharedPreferences(PLAYER_UI_PREFS, MODE_PRIVATE)
+                .getBoolean("auto_rotate_long_video", false);
+    }
+
+    public static void setAutoRotateLongVideo(Context context, boolean on) {
+        context.getSharedPreferences(PLAYER_UI_PREFS, MODE_PRIVATE)
+                .edit().putBoolean("auto_rotate_long_video", on).apply();
+    }
+
+    @Nullable
+    private android.view.OrientationEventListener mLongVideoTilt;
+    private int mLastAutoOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
+
+    private void updateLongVideoAutoRotate(boolean enable) {
+        if (!enable || !isAutoRotateLongVideo(this)) {
+            if (mLongVideoTilt != null) {
+                mLongVideoTilt.disable();
+            }
+            return;
+        }
+        if (mLongVideoTilt == null) {
+            mLongVideoTilt = new android.view.OrientationEventListener(this) {
+                @Override
+                public void onOrientationChanged(int orientation) {
+                    if (orientation == ORIENTATION_UNKNOWN || isShortsMode() || !isAutoRotateLongVideo(MobilePlaybackActivity.this)) {
+                        return;
+                    }
+                    int desired = mLastAutoOrientation;
+                    if (orientation >= 65 && orientation <= 115) {
+                        desired = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE;
+                    } else if (orientation >= 245 && orientation <= 295) {
+                        desired = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE;
+                    } else if (orientation <= 25 || orientation >= 335) {
+                        desired = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT;
+                    }
+                    if (desired != mLastAutoOrientation && desired != android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED) {
+                        mLastAutoOrientation = desired;
+                        setRequestedOrientation(desired);
+                    }
+                }
+            };
+        }
+        if (mLongVideoTilt.canDetectOrientation()) {
+            mLongVideoTilt.enable();
+        }
+    }
+
     private final Runnable mHideZoomHint = new Runnable() {
         @Override
         public void run() {
@@ -3149,6 +3212,7 @@ public class MobilePlaybackActivity extends MobileActivity
     @Override
     protected void onResume() {
         super.onResume();
+        updateLongVideoAutoRotate(true);
         if (mHdrOutput && com.newtube.mobile.player.VideoColors.isOn(this)) {
             updateHdrOutput(); // colours picked in Settings meanwhile
         }
@@ -3389,6 +3453,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     @Override
     protected void onPause() {
+        updateLongVideoAutoRotate(false);
         if (mVideoArea != null) {
             mVideoArea.removeCallbacks(mShortsSingleTap); // MEETUBE(issue #172): no tap after leaving.
         }
@@ -15397,7 +15462,7 @@ public class MobilePlaybackActivity extends MobileActivity
             return;
         }
         float mark = Math.max(0f, 2f * t - 1f);
-        mSubscribeIcon.setColorFilter(mSubscribeTextColor);
+        mSubscribeIcon.clearColorFilter();
         mSubscribeIcon.setAlpha(mark);
         mSubscribeIcon.setScaleX(0.6f + 0.4f * mark);
         mSubscribeIcon.setScaleY(0.6f + 0.4f * mark);

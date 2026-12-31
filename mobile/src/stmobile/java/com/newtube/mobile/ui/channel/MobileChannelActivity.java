@@ -863,7 +863,7 @@ public class MobileChannelActivity extends MobileActivity
         });
 
         mGrid.setHasFixedSize(true);
-        mGrid.setItemViewCacheSize(8);
+        mGrid.setItemViewCacheSize(16);
         mGrid.setLayoutManager(mLayoutManager);
         // Cards first, so grid positions below the footer are card positions.
         mGrid.setAdapter(new ConcatAdapter(mAdapter, mLoadMoreFooter));

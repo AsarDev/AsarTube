@@ -566,9 +566,9 @@ public final class LiquidNav {
     private static final double MATERIAL_STIFFNESS = 1000.0;
     private static final double MATERIAL_DAMPING = 63.3;
     private static final double HANDOVER_START = 0.92;
-    private static final double HANDOVER_TAU = 0.09;
-    private static final double GLASS_RETURN_TAU = 0.05;
-    private static final double FOLLOW_TAU = 0.05;
+    private static final double HANDOVER_TAU = 0.11;
+    private static final double GLASS_RETURN_TAU = 0.06;
+    private static final double FOLLOW_TAU = 0.065;
     private static final double SIGN_TAU = 0.25;
 
     private final class Motion implements Choreographer.FrameCallback {

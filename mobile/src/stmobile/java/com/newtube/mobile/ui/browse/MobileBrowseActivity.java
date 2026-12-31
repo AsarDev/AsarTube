@@ -503,14 +503,7 @@ public class MobileBrowseActivity extends MobileActivity
         // The presenter just reported every section; build the bar ONCE, now, so the first
         // measure already has its tabs (see rebuildNavigation).
         flushNavRebuild();
-        if (asksWho) {
-            mAskedWho = ASKING;
-            mRestoringMeeTune = true; // onResume, under the picker, leaves the last session as it is
-            com.newtube.mobile.ui.profiles.ProfilePickerActivity.open(this);
-            overridePendingTransition(0, 0);
-        } else {
-            restoreLastSession(savedInstanceState);
-        }
+        restoreLastSession(savedInstanceState);
 
         // NEWTUBE(downloads): keep the Downloads grid live (progress badges, finished files)
         // while it is the section on screen; see onDownloadsChanged.
@@ -1603,7 +1596,7 @@ public class MobileBrowseActivity extends MobileActivity
         // more offscreen holders around (default 2) so a fling-back rebinds/redecodes far fewer cards.
         //noinspection InvalidSetHasFixedSize - match_parent in the layout; lint mixes it up with the chip row
         mContentGrid.setHasFixedSize(true);
-        mContentGrid.setItemViewCacheSize(8);
+        mContentGrid.setItemViewCacheSize(16);
         // MEETUBE(#71): on History a card swiped sideways leaves the watch history, as on a playlist page.
         new androidx.recyclerview.widget.ItemTouchHelper(new androidx.recyclerview.widget.ItemTouchHelper.SimpleCallback(
                 0, androidx.recyclerview.widget.ItemTouchHelper.START | androidx.recyclerview.widget.ItemTouchHelper.END) {
@@ -2144,10 +2137,6 @@ public class MobileBrowseActivity extends MobileActivity
     private final Runnable mHideNavHint = this::hideNavHint;
 
     private boolean showNavHint(View tab, int itemId) {
-        if (itemId == YOU_ITEM_ID && com.newtube.mobile.Profiles.isUsed(this)) { // MEETUBE(profiles): hold You to switch
-            com.newtube.mobile.ui.profiles.ProfilePickerActivity.open(this);
-            return true;
-        }
         View hint = findViewById(R.id.mobile_nav_hint);
         View bar = null;
         if (hint == null || bar == null) {
@@ -2730,7 +2719,12 @@ public class MobileBrowseActivity extends MobileActivity
                 com.newtube.mobile.ui.signin.MobileRecapActivity.open(this, v));
         findViewById(R.id.mobile_you_actions).setBackground(new com.newtube.mobile.ui.common.AccentCard(this,
                 com.newtube.mobile.ui.common.AccentCard.YOU_GLASS));
-        com.newtube.mobile.ui.common.Glass.blur(findViewById(R.id.mobile_you_avatar_glass), findViewById(R.id.mobile_you_glow_source));
+        com.newtube.mobile.ui.common.GlassView youGlass = findViewById(R.id.mobile_you_avatar_glass);
+        if (youGlass != null) {
+            youGlass.setPlain();
+            youGlass.setTint(0x00000000);
+            youGlass.setBlur(0f);
+        }
         findViewById(R.id.mobile_you_history_title).setOnClickListener(v -> openFromYou(MediaGroup.TYPE_HISTORY));
         // MEETUBE(you page): the avatar leans with the phone, as the About photo does.
         com.newtube.mobile.ui.settings.TiltParallax.attach((ViewGroup) findViewById(R.id.mobile_you_avatar_glass), 0.4f,
@@ -5733,40 +5727,8 @@ public class MobileBrowseActivity extends MobileActivity
             you.setIcon(R.drawable.ic_mobile_incognito);
             return;
         }
-        if (!com.newtube.mobile.Profiles.isMain() && isYouAvatarShown(this)) { // MEETUBE(profiles): told apart from every tab
-            mNavAvatarUrl = null;
-            you.setIcon(new com.newtube.mobile.ui.common.AvatarIcon(getResources(), com.newtube.mobile.ui.profiles.ProfileAvatar
-                    .bitmap(this, com.newtube.mobile.Profiles.active(this), Math.round(48 * getResources().getDisplayMetrics().density))));
-            return;
-        }
-        Account account = MediaServiceManager.instance().getSelectedAccount();
-        String url = account != null && isYouAvatarShown(this) ? account.getAvatarImageUrl() : null;
-        if (url == null || url.isEmpty()) {
-            mNavAvatarUrl = null;
-            you.setIcon(R.drawable.ic_nav_you);
-            return;
-        }
-        if (url.equals(mNavAvatarUrl) && mNavAvatar != null) {
-            you.setIcon(new com.newtube.mobile.ui.common.AvatarIcon(getResources(), mNavAvatar));
-            return;
-        }
-        mNavAvatarUrl = url;
-        int px = Math.round(48 * getResources().getDisplayMetrics().density);
-        com.bumptech.glide.Glide.with(this).asBitmap().load(url).circleCrop()
-                .into(new com.bumptech.glide.request.target.CustomTarget<android.graphics.Bitmap>(px, px) {
-                    @Override
-                    public void onResourceReady(@androidx.annotation.NonNull android.graphics.Bitmap bitmap,
-                                                @Nullable com.bumptech.glide.request.transition.Transition<? super android.graphics.Bitmap> t) {
-                        if (!url.equals(mNavAvatarUrl)) return;
-                        mNavAvatar = bitmap;
-                        android.view.MenuItem item = mBottomNav.getMenu().findItem(YOU_ITEM_ID);
-                        if (item != null) item.setIcon(new com.newtube.mobile.ui.common.AvatarIcon(getResources(), bitmap));
-                    }
-
-                    @Override
-                    public void onLoadCleared(@Nullable android.graphics.drawable.Drawable placeholder) {
-                    }
-                });
+        mNavAvatarUrl = null;
+        you.setIcon(com.newtube.mobile.ui.common.Meedot.navIcon(this));
     }
 
     private void updateAccountRow() {

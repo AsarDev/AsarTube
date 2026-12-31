@@ -95,6 +95,41 @@ public final class Meedot extends View {
         invalidate();
     }
 
+    /** Crisp 24dp transparent Meedot pearl icon with no background for the bottom nav You tab. */
+    public static android.graphics.drawable.Drawable navIcon(Context context) {
+        int px = Math.max(48, Math.round(28 * context.getResources().getDisplayMetrics().density));
+        android.graphics.Bitmap bmp = android.graphics.Bitmap.createBitmap(px, px, android.graphics.Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(bmp);
+        float r = px * 0.34f;
+        float cx = px * 0.5f;
+        float cy = px * 0.52f;
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        // Slim headphones band + cups in app accent
+        int accent = Accent.START[Accent.index(context)];
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(px * 0.065f);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        p.setColor(accent);
+        RectF band = new RectF(cx - r * 1.12f, cy - r * 1.12f, cx + r * 1.12f, cy + r * 1.12f);
+        c.drawArc(band, 190f, 160f, false, p);
+        p.setStyle(Paint.Style.FILL);
+        c.drawOval(cx - r * 1.24f, cy - r * 0.35f, cx - r * 0.88f, cy + r * 0.35f, p);
+        c.drawOval(cx + r * 0.88f, cy - r * 0.35f, cx + r * 1.24f, cy + r * 0.35f, p);
+        // Pearl sphere
+        p.setShader(new RadialGradient(cx - r * 0.35f, cy - r * 0.45f, r * 1.55f,
+                new int[]{0xFFFFFFFF, 0xFFF4F1F7, 0xFFAFA6BC}, new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
+        c.drawCircle(cx, cy, r, p);
+        p.setShader(null);
+        // Two eyes with tiny shine
+        p.setColor(INK);
+        c.drawRoundRect(cx - r * 0.36f, cy - r * 0.14f, cx - r * 0.16f, cy + r * 0.24f, r * 0.1f, r * 0.1f, p);
+        c.drawRoundRect(cx + r * 0.16f, cy - r * 0.14f, cx + r * 0.36f, cy + r * 0.24f, r * 0.1f, r * 0.1f, p);
+        p.setColor(0xFFFFFFFF);
+        c.drawCircle(cx - r * 0.28f, cy - r * 0.04f, r * 0.055f, p);
+        c.drawCircle(cx + r * 0.24f, cy - r * 0.04f, r * 0.055f, p);
+        return new android.graphics.drawable.BitmapDrawable(context.getResources(), bmp);
+    }
+
     private static long now() {
         return SystemClock.uptimeMillis();
     }

@@ -400,7 +400,7 @@ public class MobileChannelUploadsActivity extends MobileActivity
             }
         });
 
-        mGrid.setItemViewCacheSize(8);
+        mGrid.setItemViewCacheSize(16);
         mGrid.setLayoutManager(mLayoutManager);
         // NOT setHasFixedSize: the header row makes the content height change with the data.
         mGrid.setAdapter(new ConcatAdapter(mHeaderAdapter, mAdapter, mLoadMoreFooter));

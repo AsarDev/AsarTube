@@ -143,7 +143,14 @@ public final class NewTubeNavBar {
             BackdropBlurDrawable glass = new BackdropBlurDrawable(source, nav, pageColor, tint);
             glass.setLayers(layers);
             glass.setLiquid(LiquidGlass.isSupported());
-            surface = new LayerDrawable(new Drawable[] { glass, liquidNav.flatPill() });
+            if (nav.getId() == R.id.mobile_shorts_bottom_nav) {
+                android.graphics.drawable.GradientDrawable sheen = new android.graphics.drawable.GradientDrawable();
+                sheen.setCornerRadius(Pills.px(activity, 999));
+                sheen.setColor(0x1EFFFFFF);
+                surface = new LayerDrawable(new Drawable[] { glass, sheen, liquidNav.flatPill() });
+            } else {
+                surface = new LayerDrawable(new Drawable[] { glass, liquidNav.flatPill() });
+            }
         } else {
             surface = liquidNav.flatPill();
         }
