@@ -60,6 +60,9 @@ public final class MeeTunePlayerSkin {
 
         boolean playing();
 
+        /** Really sounding: not while it loads. */
+        boolean sounding();
+
         /** A live stream (a 24/7 station): its seekable window grows while it plays, so no fixed length. */
         boolean live();
 
@@ -505,6 +508,7 @@ public final class MeeTunePlayerSkin {
         bounce(mRoot.findViewById(R.id.meetune_player_lyrics_options), this::openLyricsOptions);
         mLyricsScroll.setOnTouchListener((v, event) -> {
             mTouchedAt = android.os.SystemClock.uptimeMillis(); // reading ahead: the sung line waits
+            if (mLyricsGlide != null) mLyricsGlide.cancel();
             return false;
         });
         bounce(mRoot.findViewById(R.id.meetune_player_cast), mControls::cast);
@@ -2312,7 +2316,8 @@ public final class MeeTunePlayerSkin {
             mLyricLines.addView(text);
         } else {
             for (int i = 0; i < mLyrics.lines.size(); i++) {
-                TextView line = lyricLine(mLyrics.text(i, mRomanized, mTranslation), 30, 0x59FFFFFF);
+                com.newtube.mobile.ui.meetune.SungLine line = lyricLine(mLyrics.text(i, mRomanized, mTranslation), 30, 0x59FFFFFF);
+                if (mWordLyrics) line.setWords(MeeTuneLockScreen.words(mLyrics, i, 0));
                 line.setPadding(0, 0, 0, Math.round(20 * density));
                 long at = Math.max(0, mLyrics.times[i] - mLyricsOffset);
                 line.setOnClickListener(v -> { // like Spotify: a tapped line plays from there
@@ -2658,8 +2663,8 @@ public final class MeeTunePlayerSkin {
         return mode != NORMAL ? View.GONE : timed() || lyricsLoading() || mPlainHint ? View.VISIBLE : View.INVISIBLE;
     }
 
-    private TextView lyricLine(CharSequence text, int sp, int color) {
-        TextView line = new TextView(mRoot.getContext());
+    private com.newtube.mobile.ui.meetune.SungLine lyricLine(CharSequence text, int sp, int color) {
+        com.newtube.mobile.ui.meetune.SungLine line = new com.newtube.mobile.ui.meetune.SungLine(mRoot.getContext());
         line.setText(text);
         line.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, sp);
         line.setTextColor(color);
@@ -2743,6 +2748,8 @@ public final class MeeTunePlayerSkin {
 
     /** Lights the sung line, keeps it a third of the way down, and puts it over the bar. */
     private boolean mLyricsHeld;
+    /** The lines on their way to the sung one's place. */
+    @Nullable private android.animation.ObjectAnimator mLyricsGlide;
     private long mLyricsHeldAt;
 
     private void followLyrics(long position) {
@@ -2756,11 +2763,9 @@ public final class MeeTunePlayerSkin {
         long at = now + LEAD_MS;
         int sung = -1;
         while (sung + 1 < times.length && times[sung + 1] <= at) sung++;
-        // The next line, or word, lights on its own time, not up to a tick late.
+        // The next line lights on its own time, not up to a tick late.
         mRoot.removeCallbacks(mFollowNow);
         long next = sung + 1 < times.length ? times[sung + 1] - at : -1;
-        long word = mWordLyrics ? mLyrics.nextWordIn(sung, now) : -1;
-        if (word >= 0 && (next < 0 || word < next)) next = word;
         if (next >= 0 && mControls.playing() && next <= TICK_MS) {
             mRoot.postDelayed(mFollowNow, Math.max(0, next));
         }
@@ -2774,8 +2779,8 @@ public final class MeeTunePlayerSkin {
             mSung = sung;
             return;
         }
-        CharSequence karaoke = mWordLyrics && sung < mLyricLines.getChildCount() ? mLyrics.sung(sung, now, 0xFFFFFFFF, mRomanized, mTranslation) : null;
-        if (karaoke != null) ((TextView) mLyricLines.getChildAt(sung)).setText(karaoke);
+        boolean karaoke = sung >= 0 && sung < mLyricLines.getChildCount()
+                && ((com.newtube.mobile.ui.meetune.SungLine) mLyricLines.getChildAt(sung)).sing(now, mControls.sounding());
         if (sung == mSung && !mInBreak) return;
         lyricsLook();
         mInBreak = false;
@@ -2784,10 +2789,15 @@ public final class MeeTunePlayerSkin {
         showLine(sung < 0 ? "" : mLyrics.lines.get(sung).replace("\u266A", "").trim());
         if (sung < 0 || sung >= mLyricLines.getChildCount()) return;
         View line = mLyricLines.getChildAt(sung);
-        lightLine(sung, karaoke == null); // without word timing the whole line lights, else its words one by one
+        lightLine(sung, !karaoke); // without word timing the whole line lights, else its words one by one
         if ((mMode == LYRICS || mMode == FULL) && android.os.SystemClock.uptimeMillis() - mTouchedAt > HANDS_OFF_MS) {
-            mLyricsScroll.post(() -> mLyricsScroll.smoothScrollTo(0,
-                    Math.max(0, mLyricLines.getTop() + line.getTop() - ((LyricsScroll) mLyricsScroll).room() / 3)));
+            mLyricsScroll.post(() -> {
+                if (mLyricsGlide != null) mLyricsGlide.cancel();
+                mLyricsGlide = android.animation.ObjectAnimator.ofInt(mLyricsScroll, "scrollY",
+                        Math.max(0, mLyricLines.getTop() + line.getTop() - ((LyricsScroll) mLyricsScroll).room() / 3)).setDuration(450);
+                mLyricsGlide.setInterpolator(com.newtube.mobile.ui.common.Motion.STANDARD);
+                mLyricsGlide.start();
+            });
         }
     }
 
@@ -2803,7 +2813,7 @@ public final class MeeTunePlayerSkin {
         }
         if (line.getScaleX() != 1f) line.animate().scaleX(1f).scaleY(1f).setDuration(320).start();
         if (line.getShadowRadius() > 0f) line.setShadowLayer(0f, 0f, 0f, 0);
-        if (mLyrics != null && mLyrics.words != null && index < mLyrics.lines.size()) line.setText(mLyrics.text(index, mRomanized, mTranslation));
+        ((com.newtube.mobile.ui.meetune.SungLine) line).rest();
     }
 
     private boolean mInBreak;
