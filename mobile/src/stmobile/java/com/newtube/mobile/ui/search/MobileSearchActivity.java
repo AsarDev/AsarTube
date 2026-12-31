@@ -1610,20 +1610,28 @@ public class MobileSearchActivity extends MobileActivity
         runOnUiThread(this::launchVoiceRecognition);
     }
 
-    /** Issue #637: hum to search, in app (HumSearch). The mic is asked for on the first tap only. */
+    /** Intent extra used by {@link com.newtube.mobile.ui.common.HumSearchWidget} to open Hum to search directly. */
+    public static final String EXTRA_START_HUM = "asartube:start_hum";
+
+    /** Hum to search lives in its home-screen widget now; keep the in-bar icon hidden. */
     private void setupHumButton() {
         View hum = findViewById(R.id.mobile_search_hum);
-        if (!HumSearch.isEnabled(this)) {
-            hum.setVisibility(View.GONE); // Settings > General > Hum to search
-            return;
+        if (hum != null) {
+            hum.setVisibility(View.GONE);
         }
-        hum.setOnClickListener(v -> {
-            if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                startHumSearch();
-            } else {
-                requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO}, REQUEST_HUM);
-            }
-        });
+        if (getIntent() != null && getIntent().getBooleanExtra(EXTRA_START_HUM, false)) {
+            getIntent().removeExtra(EXTRA_START_HUM);
+            getWindow().getDecorView().post(() -> {
+                if (!HumSearch.isEnabled(this)) {
+                    HumSearch.setEnabled(this, true);
+                }
+                if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                    startHumSearch();
+                } else {
+                    requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO}, REQUEST_HUM);
+                }
+            });
+        }
     }
 
     private void startHumSearch() {

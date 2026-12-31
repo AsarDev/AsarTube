@@ -4381,8 +4381,8 @@ public class MobileBrowseActivity extends MobileActivity
             Video channel = (Video) item.data;
             if (mCurrentSectionId == MediaGroup.TYPE_SUBSCRIPTIONS && channel.hasChannel()) {
                 com.newtube.mobile.ui.common.NewUploads.markSeen(this, channel.channelId);
-                com.liskovsoft.smartyoutubetv2.common.app.presenters.ChannelUploadsPresenter.instance(this)
-                        .openChannel(channel);
+                com.liskovsoft.smartyoutubetv2.common.app.presenters.ChannelPresenter.instance(this)
+                        .openChannel(channel.channelId);
                 return;
             }
             // MEETUBE(issue #87): tapping the picked channel widens to All, like Back.
@@ -5729,6 +5729,7 @@ public class MobileBrowseActivity extends MobileActivity
         }
         mNavAvatarUrl = null;
         you.setIcon(com.newtube.mobile.ui.common.Meedot.navIcon(this));
+        com.newtube.mobile.ui.common.NewTubeNavBar.clearItemTint(mBottomNav, YOU_ITEM_ID);
     }
 
     private void updateAccountRow() {

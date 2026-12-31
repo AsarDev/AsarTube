@@ -32,14 +32,14 @@ public final class FrostTransition extends Visibility {
     @Override
     public Animator onAppear(@NonNull ViewGroup sceneRoot, @NonNull View view,
             @Nullable TransitionValues startValues, @Nullable TransitionValues endValues) {
-        return (mBack && BackPeek.sSwiping) ? backAnimator(view, true) : animator(view, true);
+        return animator(view, true);
     }
 
     @Nullable
     @Override
     public Animator onDisappear(@NonNull ViewGroup sceneRoot, @NonNull View view,
             @Nullable TransitionValues startValues, @Nullable TransitionValues endValues) {
-        return (mBack && BackPeek.sSwiping) ? backAnimator(view, false) : animator(view, false);
+        return animator(view, false);
     }
 
     /** Linear under a swipe, whose progress is the animation's; eased after a tap on the arrow. */

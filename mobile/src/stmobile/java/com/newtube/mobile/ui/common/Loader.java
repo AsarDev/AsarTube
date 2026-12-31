@@ -31,7 +31,7 @@ public final class Loader {
     }
 
     public static String current(Context context) {
-        return prefs(context).getString(KEY, NEON);
+        return prefs(context).getString(KEY, COOKIE);
     }
 
     public static void set(Context context, String loader) {

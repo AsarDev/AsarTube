@@ -700,6 +700,18 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_quick_actions_info" />
         </receiver>
+        <!-- Hum to search home-screen widget -->
+        <receiver
+            android:name="com.newtube.mobile.ui.common.HumSearchWidget"
+            android:label="@string/mobile_search_hum"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_hum_search_info" />
+        </receiver>
         <!-- MEETUBE(widget): the home screen's Now playing (NowPlayingWidget). -->
         <receiver
             android:name="com.newtube.mobile.ui.playback.NowPlayingWidget"

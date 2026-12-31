@@ -257,7 +257,7 @@
                         android:contentDescription="@string/mobile_cast_button"
                         android:padding="12dp"
                         android:scaleType="fitCenter"
-                        android:src="@drawable/ic_player_resize"
+                        android:src="@drawable/ic_player_zoom"
                         android:tint="@color/mobile_player_on_video" />
 
                     <com.newtube.mobile.ui.playback.PlayerButton

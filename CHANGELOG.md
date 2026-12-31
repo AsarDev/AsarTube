@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.16** Asar](#3916-asar) | 2026-12-31 | Real Meedot nav icon, player Zoom picker button, Download/AsarTube path, full Subs channel open, Cookie default spinner, pure frost back, Hum to search widget |
 | [**3.9.15** Asar](#3915-asar) | 2026-12-31 | Fixed logos, music icon, skeleton 0dp, Subscribe logo, About logo, You Meedot, HighRefresh default, YouTube links, Resize button, Auto-rotate, iOS glass switch, removed Discord/Contributors/Profiles |
 | [**3.9.14** Asar](#3914-asar) | 2026-12-31 | New official AsarTube and AsarTune logos everywhere |
 | [**3.9.13** Asar](#3913-asar) | 2026-12-31 | Permanently removed Gemini API key and Ask about video feature |
@@ -76,6 +77,20 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.16 Asar
+*2026-12-31*
+
+### Fixed
+- **Video player Resize button:** Now uses the exact same `ic_player_zoom` icon and opens the exact same player settings Zoom picker (`action_video_zoom`).
+- **Real Meedot on bottom nav You tab:** Cleared Material's solid white icon tint on the You item so Meedot renders in his real 3D pearl, headphones, and eyes colors with no background.
+- **No sideways slide-left back transition:** `FrostTransition` now uses pure frost fade instead of horizontal slide during back navigation.
+- **All downloads in `Download/AsarTube`:** Both music and video downloads (and MeeTune add-on downloads) now save directly inside `Download/AsarTube`.
+- **Full channel interface from Subs tab:** Tapping a channel icon in the Subs strip now calls `ChannelPresenter.openChannel(channelId)` matching the Home feed.
+- **Loading spinner default = Cookie:** Changed `Loader.current()` default from `NEON` to `COOKIE`.
+
+### Added
+- **Hum to search home-screen widget:** Added `HumSearchWidget` (`widget_hum_search`) launching Search directly into Hum to search, and removed the in-bar Hum icon from Search.
 
 ## 3.9.15 Asar
 *2026-12-31*

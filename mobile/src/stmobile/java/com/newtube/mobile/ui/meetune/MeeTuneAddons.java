@@ -1052,7 +1052,7 @@ public final class MeeTuneAddons {
                 .setMimeType("m4a".equals(type) ? "audio/mp4" : "mp3".equals(type) ? "audio/mpeg" : "audio/" + type)
                 .addRequestHeader("User-Agent", "MeeTune")
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                .setDestinationInExternalPublicDir(Environment.DIRECTORY_MUSIC, "MeeTune/" + name + '.' + type);
+                .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "AsarTube/" + name + '.' + type);
         request.allowScanningByMediaScanner(); // Android 9 and older; newer ones list it by themselves
         ((DownloadManager) context.getSystemService(Context.DOWNLOAD_SERVICE)).enqueue(request);
     }

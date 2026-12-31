@@ -247,7 +247,8 @@
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/mobile_search_hum"
                     android:padding="9dp"
-                    android:src="@drawable/ic_mobile_hum" />
+                    android:src="@drawable/ic_mobile_hum"
+                    android:visibility="gone" />
 
                 <ImageButton
                     android:id="@+id/mobile_search_mic"

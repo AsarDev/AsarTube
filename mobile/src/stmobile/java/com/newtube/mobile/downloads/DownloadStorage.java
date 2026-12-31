@@ -83,12 +83,10 @@ final class DownloadStorage {
             values.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
             values.put(MediaStore.MediaColumns.MIME_TYPE, mime);
             values.put(MediaStore.MediaColumns.RELATIVE_PATH,
-                    (audioOnly ? "Music" : "Movies") + File.separator + FOLDER);
+                    Environment.DIRECTORY_DOWNLOADS + File.separator + FOLDER);
             values.put(MediaStore.MediaColumns.IS_PENDING, 1);
 
-            Uri collection = audioOnly
-                    ? MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
-                    : MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
+            Uri collection = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
             Uri uri = resolver.insert(collection, values);
             if (uri == null) {
                 throw new IOException("media store refused the file");
@@ -331,9 +329,9 @@ final class DownloadStorage {
     /** Android/data/<package>/files/Movies (or Music)/MeeTube: no gallery or file manager lists it. */
     @Nullable
     private File privateDir(boolean audioOnly) {
-        File base = mContext.getExternalFilesDir(audioOnly ? Environment.DIRECTORY_MUSIC : Environment.DIRECTORY_MOVIES);
+        File base = mContext.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
         if (base == null) {
-            base = new File(mContext.getFilesDir(), audioOnly ? "Music" : "Movies");
+            base = new File(mContext.getFilesDir(), "Download");
         }
         File dir = new File(base, FOLDER);
         //noinspection ResultOfMethodCallIgnored

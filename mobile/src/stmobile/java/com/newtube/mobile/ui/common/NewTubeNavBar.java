@@ -177,6 +177,21 @@ public final class NewTubeNavBar {
         return liquidNav;
     }
 
+    /** Clears Material's monochrome icon tint on a single nav item (e.g. Meedot on the You tab). */
+    public static void clearItemTint(@NonNull BottomNavigationView nav, int itemId) {
+        nav.post(() -> {
+            View item = nav.findViewById(itemId);
+            if (item instanceof ViewGroup) {
+                View icon = firstImage((ViewGroup) item);
+                if (icon instanceof ImageView) {
+                    ImageView iv = (ImageView) icon;
+                    iv.setImageTintList(null);
+                    iv.clearColorFilter();
+                }
+            }
+        });
+    }
+
     /**
      * Applies the exact same AGSL {@link LiquidGlass} + {@link BackdropBlurDrawable} + capsule rim
      * surface used by the bottom navigation bar to any floating top-bar pill.
