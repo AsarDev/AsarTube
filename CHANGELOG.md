@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.18** Asar](#3918-asar) | 2026-12-31 | Smoother downward nav scroll-tuck, lag-free Settings scrolling, true 144Hz display mode support |
 | [**3.9.17** Asar](#3917-asar) | 2026-12-31 | Scroll-tuck nav bar, uniform edge-to-edge thumbs, no slide-left back, Trace launch default, removed OG Mode, 4 new spinners, keep Short on tab switch, direct Zoom toggle |
 | [**3.9.16** Asar](#3916-asar) | 2026-12-31 | Real Meedot nav icon, player Zoom picker button, Download/AsarTube path, full Subs channel open, Cookie default spinner, pure frost back, Hum to search widget |
 | [**3.9.15** Asar](#3915-asar) | 2026-12-31 | Fixed logos, music icon, skeleton 0dp, Subscribe logo, About logo, You Meedot, HighRefresh default, YouTube links, Resize button, Auto-rotate, iOS glass switch, removed Discord/Contributors/Profiles |
@@ -78,6 +79,16 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.18 Asar
+<sub>2026-12-31</sub>
+
+### 🛠️ Changed
+- **Smooth downward nav bar scroll-tuck:** Tuned `NewTubeNavBar` scroll-tuck (`14dp` trigger, `10dp` downward drop, `220ms` duration) so the floating pill gently tucks lower when scrolling down and rises cleanly back up on scroll up.
+- **Lag-free Settings scrolling:** Cached `ViewOutlineProvider` instances in `SettingsCards`, attached `AtomicSpring` press physics once per ViewHolder in `SettingsAdapter`, avoided per-bind `LayoutParams` churn, and enabled `LinearLayoutManager` prefetching with a `24`-item view cache in `SettingsPageFragment`.
+- **True 144Hz display mode support:** Updated `HighRefresh` to select the highest refresh-rate `Display.Mode` at current resolution and apply `preferredDisplayModeId` alongside `preferredRefreshRate`, unlocking 90Hz / 120Hz / 144Hz+ on supported devices.
+
+---
 
 ## 3.9.17 Asar
 *2026-12-31*

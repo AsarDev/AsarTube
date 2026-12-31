@@ -25,6 +25,9 @@ final class SettingsCards extends RecyclerView.ItemDecoration {
     private final int mMargin;
     private final int mPad;
     private final float mRowCorner;
+    private final ViewOutlineProvider mFirstOutline;
+    private final ViewOutlineProvider mLastOutline;
+    private final ViewOutlineProvider mSingleOutline;
     private final Rect mBox = new Rect();
     private final Rect mFade = new Rect();
 
@@ -36,6 +39,25 @@ final class SettingsCards extends RecyclerView.ItemDecoration {
         mMargin = Math.round(14 * density);
         mPad = Math.round(6 * density);
         mRowCorner = 20 * density;
+        final int r = Math.round(mRowCorner);
+        mFirstOutline = new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View v, Outline outline) {
+                outline.setRoundRect(0, 0, v.getWidth(), v.getHeight() + r, mRowCorner);
+            }
+        };
+        mLastOutline = new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View v, Outline outline) {
+                outline.setRoundRect(0, -r, v.getWidth(), v.getHeight(), mRowCorner);
+            }
+        };
+        mSingleOutline = new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View v, Outline outline) {
+                outline.setRoundRect(0, 0, v.getWidth(), v.getHeight(), mRowCorner);
+            }
+        };
     }
 
     private static boolean carded(RecyclerView.Adapter<?> adapter, int position) {
@@ -56,23 +78,23 @@ final class SettingsCards extends RecyclerView.ItemDecoration {
         RecyclerView.Adapter<?> adapter = parent.getAdapter();
         int position = parent.getChildAdapterPosition(view);
         if (adapter == null || !carded(adapter, position)) {
-            view.setClipToOutline(false);
+            if (view.getClipToOutline()) {
+                view.setClipToOutline(false);
+            }
             return;
         }
         boolean first = !carded(adapter, position - 1);
         boolean last = !carded(adapter, position + 1);
         out.set(mMargin, first ? mPad : 0, mMargin, last ? mPad : 0);
         if (first || last) {
-            view.setOutlineProvider(new ViewOutlineProvider() {
-                @Override
-                public void getOutline(View v, Outline outline) {
-                    int r = Math.round(mRowCorner);
-                    // a rounded rect past the open edge rounds only the card's own corners
-                    outline.setRoundRect(0, first ? 0 : -r, v.getWidth(), v.getHeight() + (last ? 0 : r), mRowCorner);
-                }
-            });
-            view.setClipToOutline(true);
-        } else {
+            ViewOutlineProvider target = first && last ? mSingleOutline : (first ? mFirstOutline : mLastOutline);
+            if (view.getOutlineProvider() != target) {
+                view.setOutlineProvider(target);
+            }
+            if (!view.getClipToOutline()) {
+                view.setClipToOutline(true);
+            }
+        } else if (view.getClipToOutline()) {
             view.setClipToOutline(false);
         }
     }

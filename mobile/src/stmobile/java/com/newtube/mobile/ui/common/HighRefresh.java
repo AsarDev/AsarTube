@@ -30,22 +30,29 @@ public final class HighRefresh {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY, on).apply();
     }
 
-    /** The display's highest refresh rate at its current resolution (no mode switch), in Hz. */
-    public static int topRate(Context context) {
+    /** The display's highest refresh-rate mode at its current resolution (no mode switch). */
+    private static Display.Mode topMode(Context context) {
         Display display = ((DisplayManager) context.getSystemService(Context.DISPLAY_SERVICE))
                 .getDisplay(Display.DEFAULT_DISPLAY);
         if (display == null) {
-            return 60;
+            return null;
         }
         Display.Mode current = display.getMode();
-        float top = current.getRefreshRate();
+        Display.Mode best = current;
         for (Display.Mode mode : display.getSupportedModes()) {
             if (mode.getPhysicalWidth() == current.getPhysicalWidth()
-                    && mode.getPhysicalHeight() == current.getPhysicalHeight()) {
-                top = Math.max(top, mode.getRefreshRate());
+                    && mode.getPhysicalHeight() == current.getPhysicalHeight()
+                    && mode.getRefreshRate() > best.getRefreshRate()) {
+                best = mode;
             }
         }
-        return Math.round(top);
+        return best;
+    }
+
+    /** The display's highest refresh rate at its current resolution (no mode switch), in Hz. */
+    public static int topRate(Context context) {
+        Display.Mode best = topMode(context);
+        return best != null ? Math.round(best.getRefreshRate()) : 60;
     }
 
     /** Applies the setting to this screen's window; cheap, so every resume calls it. */
@@ -53,9 +60,12 @@ public final class HighRefresh {
         boolean on = isEnabled(activity);
         Window window = activity.getWindow();
         WindowManager.LayoutParams lp = window.getAttributes();
-        float rate = on ? topRate(activity) : 0f; // 0 = Android's own choice
-        if (lp.preferredRefreshRate != rate) {
+        Display.Mode best = on ? topMode(activity) : null;
+        float rate = best != null ? best.getRefreshRate() : 0f; // 0 = Android's own choice
+        int modeId = best != null ? best.getModeId() : 0;
+        if (lp.preferredRefreshRate != rate || lp.preferredDisplayModeId != modeId) {
             lp.preferredRefreshRate = rate;
+            lp.preferredDisplayModeId = modeId;
             window.setAttributes(lp);
         }
         if (Build.VERSION.SDK_INT >= 35) {

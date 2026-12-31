@@ -96,7 +96,11 @@ public final class SettingsPageFragment extends Fragment implements SettingsAdap
         }, 140));
 
         mAdapter = new SettingsAdapter(this);
-        mList.setLayoutManager(new LinearLayoutManager(requireContext()));
+        LinearLayoutManager lm = new LinearLayoutManager(requireContext());
+        lm.setItemPrefetchEnabled(true);
+        lm.setInitialPrefetchItemCount(8);
+        mList.setLayoutManager(lm);
+        mList.setItemViewCacheSize(24);
         mList.addItemDecoration(new SettingsCards(requireContext())); // MEETUBE(settings cards)
         mList.setAdapter(mAdapter);
         // Rows are rebound in place when a value changes: no cross-fade on every tap. Rows a pick

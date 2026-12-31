@@ -37,8 +37,9 @@ public final class NewTubeNavBar {
     private static final float NAV_COMPACT_WIDTH = 0.62f;
     private static final float NAV_COMPACT_HEIGHT = 0.74f;
     private static final float NAV_COMPACT_ICON = 0.86f;
-    private static final int NAV_COMPACT_TRIGGER_DP = 18;
-    private static final long NAV_COMPACT_MS = 240;
+    private static final int NAV_COMPACT_TRIGGER_DP = 14;
+    private static final int NAV_COMPACT_DROP_DP = 10;
+    private static final long NAV_COMPACT_MS = 220;
 
     private static final String PREFS_MIGRATION = "newtube_nav_migration";
     private static final String KEY_MIGRATED_UNIFIED = "unified_liquid_nav_v3";
@@ -309,8 +310,8 @@ public final class NewTubeNavBar {
                         target.requestLayout();
                     }
                 }
-                // Subtle downward tuck matching NewTube_Plus while shrinking.
-                target.setTranslationY(Pills.px(nav.getContext(), 4) * value);
+                // Subtle downward tuck while shrinking so the bar settles lower on scroll.
+                target.setTranslationY(Pills.px(nav.getContext(), NAV_COMPACT_DROP_DP) * value);
                 ViewGroup.LayoutParams nlp = nav.getLayoutParams();
                 if (nlp != null && nlp.height != height) {
                     nlp.height = height;

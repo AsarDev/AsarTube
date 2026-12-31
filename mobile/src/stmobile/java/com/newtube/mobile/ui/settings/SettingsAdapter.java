@@ -166,8 +166,10 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             host.setAlpha(enabled ? 1f : 0.38f);
             host.setImportantForAccessibility(enabled ? View.IMPORTANT_FOR_ACCESSIBILITY_AUTO
                     : View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-            host.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT));
+            if (!(host.getLayoutParams() instanceof RecyclerView.LayoutParams)) {
+                host.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT));
+            }
             // MEETUBE(tv install): an interactive factory can keep its view across onResume.
             View content = row.custom.create(host, mListener);
             if (host.getChildCount() != 1 || host.getChildAt(0) != content) {
@@ -233,6 +235,8 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             info = SettingsHint.attach(title);
         }
 
+        private boolean mSpringAttached;
+
         void bind(SettingsRow row, Listener listener) {
             if (row.icon != 0) {
                 icon.setImageResource(row.icon);
@@ -279,9 +283,13 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             } : null);
             itemView.setClickable(enabled);
             if (enabled) {
-                com.newtube.mobile.ui.common.AtomicSpring.attachPressPhysics(itemView);
+                if (!mSpringAttached) {
+                    com.newtube.mobile.ui.common.AtomicSpring.attachPressPhysics(itemView);
+                    mSpringAttached = true;
+                }
             } else {
                 itemView.setOnTouchListener(null);
+                mSpringAttached = false;
                 itemView.setScaleX(1f);
                 itemView.setScaleY(1f);
             }
