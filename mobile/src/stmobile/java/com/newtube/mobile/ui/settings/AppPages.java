@@ -198,11 +198,6 @@ public final class AppPages {
         List<SettingsRow> rows = new ArrayList<>();
         MainUIData mainUIData = MainUIData.instance(context);
 
-        // MEETUBE(youtube mode): square video cards and the bottom bar docked flat, frosted.
-        rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_youtube_mode),
-                context.getString(R.string.mobile_settings_youtube_mode_summary),
-                () -> com.newtube.mobile.ui.common.YouTubeMode.isOn(context),
-                on -> com.newtube.mobile.ui.common.YouTubeMode.setOn(context, on)).needsRestart(), Tiles.YOUTUBE_MODE));
         // MEETUBE(issue #740): every bar, button and sheet opaque, with OG Mode or without it.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_solid),
                 context.getString(R.string.mobile_settings_solid_summary),
@@ -268,8 +263,13 @@ public final class AppPages {
                         Loader.MORPHING_BLOB)
                 .option(context.getString(R.string.mobile_loader_glass_orbit), Loader.drawable(Loader.GLASS_ORBIT),
                         Loader.GLASS_ORBIT)
+                .option("Pulse Dots", Loader.drawable(Loader.PULSE_DOTS), Loader.PULSE_DOTS)
+                .option("Wave Bars", Loader.drawable(Loader.WAVE_BARS), Loader.WAVE_BARS)
+                .option("Dual Arc", Loader.drawable(Loader.DUAL_ARC), Loader.DUAL_ARC)
+                .option("Aurora Glow", Loader.drawable(Loader.AURORA_GLOW), Loader.AURORA_GLOW)
                 .bind(() -> Loader.current(context), loader -> Loader.set(context, loader)),
                 80, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER,
+                Tiles.LOADER, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER,
                 Tiles.LOADER, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER));
 
         // MEETUBE(font): every screen's text, MeeTube's and MeeTune's (AppFont; Android 8+).

@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.17** Asar](#3917-asar) | 2026-12-31 | Scroll-tuck nav bar, uniform edge-to-edge thumbs, no slide-left back, Trace launch default, removed OG Mode, 4 new spinners, keep Short on tab switch, direct Zoom toggle |
 | [**3.9.16** Asar](#3916-asar) | 2026-12-31 | Real Meedot nav icon, player Zoom picker button, Download/AsarTube path, full Subs channel open, Cookie default spinner, pure frost back, Hum to search widget |
 | [**3.9.15** Asar](#3915-asar) | 2026-12-31 | Fixed logos, music icon, skeleton 0dp, Subscribe logo, About logo, You Meedot, HighRefresh default, YouTube links, Resize button, Auto-rotate, iOS glass switch, removed Discord/Contributors/Profiles |
 | [**3.9.14** Asar](#3914-asar) | 2026-12-31 | New official AsarTube and AsarTune logos everywhere |
@@ -77,6 +78,25 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.17 Asar
+*2026-12-31*
+
+### Fixed
+- **Scroll-tuck nav bar:** Added subtle downward `translationY` alongside the width/height shrink in `NewTubeNavBar.attachScrollTuck()` so the Home/Search/Channel floating pill visibly tucks smoothly while scrolling.
+- **Uniform edge-to-edge 16:9 thumbnails everywhere:** Removed horizontal padding/margins on `activity_mobile_channel.xml`, `activity_mobile_channel_uploads.xml`, and `item_video_row.xml` to match the Home feed.
+- **No sideways slide-left back transition anywhere:** Disabled horizontal card slide in `BackPeek` so Channel, Notifications, Search, Settings, and all sub-screens return cleanly without sliding left.
+- **Shorts tab keeps last video:** Returning to the Shorts tab after switching tabs now reopens the same Short instead of refreshing the feed.
+- **Direct smooth video Zoom toggle:** Tapping the video player Zoom button now smoothly animates between Fit and Zoom/Fill directly without opening a menu.
+
+### Changed
+- **Launch animation default = Trace** (`LaunchSplash.style()` defaults to `TRACE`).
+
+### Added
+- **4 new animated loading spinners:** `Pulse Dots`, `Wave Bars`, `Dual Arc`, and `Aurora Glow` added to `Loader`, `styles_mobile.xml`, and Customization Settings.
+
+### Removed
+- **OG Mode permanently removed:** Disabled `YouTubeMode` in code and removed its toggles from Appearance settings and first-run Setup.
 
 ## 3.9.16 Asar
 *2026-12-31*

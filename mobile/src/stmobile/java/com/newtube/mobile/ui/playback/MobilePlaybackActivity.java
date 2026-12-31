@@ -2154,7 +2154,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // Cast picker (Route B). The button stays visible even while the sender implementation is
         // pending in the submodule - the picker degrades to browse-only with a toast on connect.
         if (mCastButton != null) {
-            mCastButton.setOnClickListener(v -> openPlayerOption(R.id.action_video_zoom, false));
+            mCastButton.setOnClickListener(this::toggleVideoResizeSmooth);
         }
         setupCastOverlay();
         // CC tap toggles captions like the official app (last-used track <-> off; first use falls

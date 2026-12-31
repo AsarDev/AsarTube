@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="48dp"
+            android:height="48dp"
+            android:viewportWidth="48"
+            android:viewportHeight="48">
+            <group android:name="ring" android:pivotX="24" android:pivotY="24">
+                <path
+                    android:strokeColor="#33FFFFFF"
+                    android:strokeWidth="4"
+                    android:pathData="M24,6 A18,18 0,1 1,23.9 6 Z" />
+                <path
+                    android:strokeColor="#FFFF2D55"
+                    android:strokeWidth="4"
+                    android:strokeLineCap="round"
+                    android:pathData="M24,6 A18,18 0,0 1,41 18" />
+                <path
+                    android:strokeColor="#FFFF7A00"
+                    android:strokeWidth="4"
+                    android:strokeLineCap="round"
+                    android:pathData="M41,18 A18,18 0,0 1,35 38" />
+                <path
+                    android:strokeColor="#FF8A2BE2"
+                    android:strokeWidth="4"
+                    android:strokeLineCap="round"
+                    android:pathData="M35,38 A18,18 0,0 1,13 38" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="ring">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="rotation" android:duration="900" android:repeatCount="infinite" android:valueFrom="0" android:valueTo="360" android:valueType="floatType" android:interpolator="@android:interpolator/linear" />
+        </aapt:attr>
+    </target>
+</animated-vector>

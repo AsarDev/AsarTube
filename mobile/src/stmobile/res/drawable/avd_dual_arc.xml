@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="48dp"
+            android:height="48dp"
+            android:viewportWidth="48"
+            android:viewportHeight="48">
+            <group android:name="outer" android:pivotX="24" android:pivotY="24">
+                <path
+                    android:strokeColor="?attr/colorPrimary"
+                    android:strokeWidth="4"
+                    android:strokeLineCap="round"
+                    android:pathData="M24,6 A18,18 0,0 1,42 24" />
+                <path
+                    android:strokeColor="?attr/colorPrimary"
+                    android:strokeWidth="4"
+                    android:strokeLineCap="round"
+                    android:pathData="M24,42 A18,18 0,0 1,6 24" />
+            </group>
+            <group android:name="inner" android:pivotX="24" android:pivotY="24">
+                <path
+                    android:strokeColor="#AAFFFFFF"
+                    android:strokeWidth="3"
+                    android:strokeLineCap="round"
+                    android:pathData="M14,24 A10,10 0,0 1,24 14" />
+                <path
+                    android:strokeColor="#AAFFFFFF"
+                    android:strokeWidth="3"
+                    android:strokeLineCap="round"
+                    android:pathData="M34,24 A10,10 0,0 1,24 34" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="outer">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="rotation" android:duration="1100" android:repeatCount="infinite" android:valueFrom="0" android:valueTo="360" android:valueType="floatType" android:interpolator="@android:interpolator/linear" />
+        </aapt:attr>
+    </target>
+    <target android:name="inner">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="rotation" android:duration="750" android:repeatCount="infinite" android:valueFrom="360" android:valueTo="0" android:valueType="floatType" android:interpolator="@android:interpolator/linear" />
+        </aapt:attr>
+    </target>
+</animated-vector>

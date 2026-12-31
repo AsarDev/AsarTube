@@ -773,6 +773,18 @@
     <style name="ThemeOverlay.MeeTube.Loader.GlassOrbit" parent="">
         <item name="meetubeLoader">@drawable/avd_glass_orbit</item>
     </style>
+    <style name="ThemeOverlay.MeeTube.Loader.PulseDots" parent="">
+        <item name="meetubeLoader">@drawable/avd_pulse_dots</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Loader.WaveBars" parent="">
+        <item name="meetubeLoader">@drawable/avd_wave_bars</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Loader.DualArc" parent="">
+        <item name="meetubeLoader">@drawable/avd_dual_arc</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Loader.AuroraGlow" parent="">
+        <item name="meetubeLoader">@drawable/avd_aurora_glow</item>
+    </style>
 
     <style name="Widget.MeeTube.Loader" parent="android:Widget.Material.ProgressBar">
         <item name="android:indeterminateDrawable">?attr/meetubeLoader</item>

@@ -25,13 +25,10 @@ public final class YouTubeMode {
     }
 
     public static boolean isOn(Context context) {
-        return context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .getBoolean("on", false);
+        return false;
     }
 
     public static void setOn(Context context, boolean on) {
-        context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .edit().putBoolean("on", on).apply();
     }
 
     /** MEETUBE(issue #477): Customization > Video / Shorts corners, in dp; video cards default to 0 (square YouTube style). */

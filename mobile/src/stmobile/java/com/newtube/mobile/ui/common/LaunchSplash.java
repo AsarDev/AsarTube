@@ -34,7 +34,7 @@ public final class LaunchSplash {
     }
 
     public static int style(Context context) {
-        return prefs(context).getInt(STYLE, GLASS_TILE);
+        return prefs(context).getInt(STYLE, TRACE);
     }
 
     public static void setStyle(Context context, int style) {

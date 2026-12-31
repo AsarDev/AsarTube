@@ -77,47 +77,22 @@ public abstract class BackPeek extends OnBackPressedCallback {
     @Override
     public final void handleOnBackStarted(@NonNull BackEventCompat event) {
         if (mTop != null) {
-            done(); // the last swipe is still settling
+            done();
         }
         mLeaving = false;
         mFinger = 0f;
-        if (!canPeek()) {
-            return;
-        }
-        mWaiting = true;
-        int gesture = ++mGesture;
-        prepare(() -> {
-            if (!mWaiting || gesture != mGesture) {
-                return; // already let go
-            }
-            mWaiting = false;
-            View[] pages = open();
-            if (pages == null) {
-                return;
-            }
-            mTop = pages[0];
-            mUnder = pages[1];
-            draw(mFinger);
-        });
+        mWaiting = false;
     }
 
     @Override
     public final void handleOnBackProgressed(@NonNull BackEventCompat event) {
         mFinger = event.getProgress();
-        if (mTop != null && mSettle == null) {
-            draw(mFinger);
-        }
     }
 
     @Override
     public final void handleOnBackPressed() {
         mWaiting = false;
-        if (mTop == null) {
-            back();
-        } else {
-            mLeaving = true;
-            settle();
-        }
+        back();
     }
 
     @Override

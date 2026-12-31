@@ -24,6 +24,10 @@ public final class Loader {
     public static final String GLASS_ORB = "glass_orb";
     public static final String MORPHING_BLOB = "morphing_blob";
     public static final String GLASS_ORBIT = "glass_orbit";
+    public static final String PULSE_DOTS = "pulse_dots";
+    public static final String WAVE_BARS = "wave_bars";
+    public static final String DUAL_ARC = "dual_arc";
+    public static final String AURORA_GLOW = "aurora_glow";
     private static final String PREFS = "meetube_loader";
     private static final String KEY = "loader";
 
@@ -47,7 +51,11 @@ public final class Loader {
                 : LIQUID_RING.equals(loader) ? R.drawable.avd_liquid_ring
                 : GLASS_ORB.equals(loader) ? R.drawable.avd_glass_orb
                 : MORPHING_BLOB.equals(loader) ? R.drawable.avd_morphing_blob
-                : GLASS_ORBIT.equals(loader) ? R.drawable.avd_glass_orbit : R.drawable.avd_neon_ring;
+                : GLASS_ORBIT.equals(loader) ? R.drawable.avd_glass_orbit
+                : PULSE_DOTS.equals(loader) ? R.drawable.avd_pulse_dots
+                : WAVE_BARS.equals(loader) ? R.drawable.avd_wave_bars
+                : DUAL_ARC.equals(loader) ? R.drawable.avd_dual_arc
+                : AURORA_GLOW.equals(loader) ? R.drawable.avd_aurora_glow : R.drawable.avd_neon_ring;
     }
 
     /** Puts the picked loader into {@code theme}; the neon ring is the base theme's own. */
@@ -59,7 +67,11 @@ public final class Loader {
                 : LIQUID_RING.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_LiquidRing
                 : GLASS_ORB.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_GlassOrb
                 : MORPHING_BLOB.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_MorphingBlob
-                : GLASS_ORBIT.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_GlassOrbit : 0;
+                : GLASS_ORBIT.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_GlassOrbit
+                : PULSE_DOTS.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_PulseDots
+                : WAVE_BARS.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_WaveBars
+                : DUAL_ARC.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_DualArc
+                : AURORA_GLOW.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_AuroraGlow : 0;
         if (overlay != 0) {
             theme.applyStyle(overlay, true);
         }

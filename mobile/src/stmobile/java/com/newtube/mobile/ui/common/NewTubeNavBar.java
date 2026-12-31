@@ -309,6 +309,8 @@ public final class NewTubeNavBar {
                         target.requestLayout();
                     }
                 }
+                // Subtle downward tuck matching NewTube_Plus while shrinking.
+                target.setTranslationY(Pills.px(nav.getContext(), 4) * value);
                 ViewGroup.LayoutParams nlp = nav.getLayoutParams();
                 if (nlp != null && nlp.height != height) {
                     nlp.height = height;

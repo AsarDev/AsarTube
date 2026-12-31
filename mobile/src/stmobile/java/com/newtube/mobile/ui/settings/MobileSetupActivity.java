@@ -530,9 +530,6 @@ public class MobileSetupActivity extends MobileActivity {
         inner.addView(swatches, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         accents.addView(inner);
 
-        settingsRow(column, Tiles.toggle(SettingsRow.toggle(getString(R.string.mobile_settings_youtube_mode),
-                getString(R.string.mobile_settings_youtube_mode_summary),
-                () -> YouTubeMode.isOn(this), on -> YouTubeMode.setOn(this, on)), Tiles.YOUTUBE_MODE));
         return R.string.setup_look_title;
     }
 
