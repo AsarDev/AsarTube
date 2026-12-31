@@ -172,7 +172,7 @@ public class MobileSearchActivity extends MobileActivity
 
         setContentView(R.layout.activity_mobile_search);
 
-        registerBackHandler(this::handleBack, () -> !coversResults());
+        registerBackHandler(this::handleBack);
         com.newtube.mobile.ui.common.MorphOrigin.attach(findViewById(android.R.id.content), getIntent(), savedInstanceState == null);
 
         bindViews();
@@ -191,9 +191,7 @@ public class MobileSearchActivity extends MobileActivity
                     syncChips();
                 }));
         setupChips();
-        if (savedInstanceState == null) {
-            getWindow().getDecorView().post(() -> SiriGlow.play(this, mVideos.isEmpty())); // MEETUBE(search glow)
-        }
+        // Search glow permanently disabled.
         // Clear the query, keep editing: focus stays, history rows replace the suggestions.
         mClearButton.setOnClickListener(v -> {
             sKeptQuery = null; // cleared by hand: the next Search opens empty
@@ -634,13 +632,20 @@ public class MobileSearchActivity extends MobileActivity
         // typed query → live suggestions (magnifier rows). The Tag model has no origin flag,
         // so the mode is decided by what we asked for.
         final boolean historyMode = TextUtils.isEmpty(query);
+        if (historyMode) {
+            mSuggestGeneration++;
+            mTagAdapter.setHistoryMode(true);
+            mTagAdapter.setTags(null);
+            mSuggestions.setVisibility(View.GONE);
+            return;
+        }
         final int generation = ++mSuggestGeneration;
 
         mTagsProvider.search(query, results -> runOnUiThread(() -> {
             if (generation != mSuggestGeneration) {
                 return; // a newer request is in flight/rendered - this response is stale
             }
-            mTagAdapter.setHistoryMode(historyMode);
+            mTagAdapter.setHistoryMode(false);
             mTagAdapter.setTags(results);
             // Only surface the overlay while the user is actually editing the query — a slow
             // suggest response must not cover results that were submitted in the meantime.
@@ -1079,10 +1084,15 @@ public class MobileSearchActivity extends MobileActivity
         if (mPresenter != null && mPresenter.getView() == this) {
             mPresenter.onViewDestroyed();
         }
-        sKeptPage = sKeptQuery != null && sKeptQuery.equals(mSubmittedQuery) && !mVideos.isEmpty()
-                ? new Object[] {sKeptQuery, new ArrayList<>(mVideos), new ArrayList<>(mResultGroups),
-                        new java.util.LinkedHashMap<>(mSearchShorts), mLayoutManager.onSaveInstanceState()}
-                : null;
+        if (isFinishing()) {
+            sKeptQuery = null;
+            sKeptPage = null;
+        } else {
+            sKeptPage = sKeptQuery != null && sKeptQuery.equals(mSubmittedQuery) && !mVideos.isEmpty()
+                    ? new Object[] {sKeptQuery, new ArrayList<>(mVideos), new ArrayList<>(mResultGroups),
+                            new java.util.LinkedHashMap<>(mSearchShorts), mLayoutManager.onSaveInstanceState()}
+                    : null;
+        }
 
         super.onDestroy();
     }

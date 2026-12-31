@@ -61,7 +61,7 @@ public class MobileSettingsActivity extends MobileActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         // Before super: the fragments' own back callback is added there and goes first while there are
         // pages to go back to, moving them with the swipe (BackPeek's look, FrostTransition).
-        registerBackHandler(this::finish, () -> true);
+        registerBackHandler(this::finish);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mobile_settings);
         com.newtube.mobile.ui.common.MorphOrigin.attach(findViewById(android.R.id.content), getIntent(), savedInstanceState == null);

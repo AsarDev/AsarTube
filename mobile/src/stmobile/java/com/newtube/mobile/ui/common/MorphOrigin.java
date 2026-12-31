@@ -125,11 +125,23 @@ public final class MorphOrigin {
         }
         MorphOrigin controller = (MorphOrigin) tag;
         if (controller.mClosing) {
-            return true;
+            return false; // second back press exits immediately instead of hanging
         }
         controller.mClosing = true;
+        final boolean[] ran = {false};
+        Runnable finishOnce = () -> {
+            if (!ran[0]) {
+                ran[0] = true;
+                onDone.run();
+            }
+        };
+        if (!root.isAttachedToWindow()) {
+            finishOnce.run();
+            return true;
+        }
         root.setClipToOutline(true);
-        controller.animateTo(0f, CLOSE_MS, CLOSE_CURVE, onDone);
+        root.postDelayed(finishOnce, CLOSE_MS + 120L);
+        controller.animateTo(0f, CLOSE_MS, CLOSE_CURVE, finishOnce);
         return true;
     }
 
@@ -147,16 +159,9 @@ public final class MorphOrigin {
             mRoot.invalidateOutline();
         });
         mAnimator.addListener(new AnimatorListenerAdapter() {
-            private boolean cancelled;
-
-            @Override
-            public void onAnimationCancel(Animator animation) {
-                cancelled = true;
-            }
-
             @Override
             public void onAnimationEnd(Animator animation) {
-                if (!cancelled && onEnd != null) {
+                if (onEnd != null) {
                     onEnd.run();
                 }
             }

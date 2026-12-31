@@ -2300,7 +2300,7 @@ public class MobileBrowseActivity extends MobileActivity
             // Let LiquidNav's travelling/lifting lens glide smoothly to Shorts before opening the player.
             mShortsGlideDone = true;
             mBottomNav.removeCallbacks(mLaunchShortsLater);
-            mBottomNav.postDelayed(mLaunchShortsLater, 240L);
+            mBottomNav.postDelayed(mLaunchShortsLater, 180L);
             return;
         }
         mShortsGlideDone = false;
@@ -5825,6 +5825,8 @@ public class MobileBrowseActivity extends MobileActivity
         mPreview.stop();
         ((com.newtube.mobile.ui.common.HomeEffect) findViewById(R.id.mobile_home_effect)).setPaused(true); // the player opens smoothly over a still field
         mBottomNav.removeCallbacks(mLeaveShortsTab);
+        mBottomNav.removeCallbacks(mLaunchShortsLater);
+        mShortsGlideDone = false;
 
         if (mPresenter != null) {
             mPresenter.onViewPaused();

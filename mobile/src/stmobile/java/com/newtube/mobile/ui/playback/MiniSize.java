@@ -108,7 +108,7 @@ public final class MiniSize {
     }
 
     public static int percent(Context context) {
-        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(KEY, 100);
+        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(KEY, 80);
     }
 
     public static void setPercent(Context context, int percent) {

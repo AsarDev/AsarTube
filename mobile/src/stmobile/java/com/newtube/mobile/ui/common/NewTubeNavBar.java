@@ -39,14 +39,14 @@ public final class NewTubeNavBar {
     private static final long NAV_COMPACT_MS = 240;
 
     private static final String PREFS_MIGRATION = "newtube_nav_migration";
-    private static final String KEY_MIGRATED_UNIFIED = "unified_liquid_nav_v2";
+    private static final String KEY_MIGRATED_UNIFIED = "unified_liquid_nav_v3";
 
     private NewTubeNavBar() {
     }
 
     /**
-     * Runs once on existing installs updating from older builds so stale saved prefs
-     * (labels on, bottom bar locked fixed, old nav styles) match a fresh install identically.
+     * Runs once on existing installs updating from older builds so stale saved prefs match
+     * a fresh install identically (Tab names ON, scroll-tuck ON, mini player 80%, search glow OFF).
      * User changes made after this migration are always preserved.
      */
     private static void normalizeDefaultsOnce(@NonNull Activity activity) {
@@ -55,8 +55,10 @@ public final class NewTubeNavBar {
         if (prefs.getBoolean(KEY_MIGRATED_UNIFIED, false)) {
             return;
         }
-        com.newtube.mobile.ui.browse.NavTabs.setShowLabels(activity, false);
+        com.newtube.mobile.ui.browse.NavTabs.setShowLabels(activity, true);
         NavHider.setFixed(activity, false, false);
+        com.newtube.mobile.ui.playback.MiniSize.setPercent(activity, 80);
+        com.newtube.mobile.ui.search.GlowEditText.setEnabled(activity, false);
         NavStyle.setStyle(activity, NavStyle.LIQUID);
         UiPrefs.setGlassStyle(activity, UiPrefs.GLASS_LIQUID);
         prefs.edit().putBoolean(KEY_MIGRATED_UNIFIED, true).apply();

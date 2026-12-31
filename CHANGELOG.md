@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.10** Asar](#3910-asar) | 2026-12-31 | Square cards, tab names ON, back nav & Search fixes, mini 80% |
 | [**3.9.9** Asar](#399-asar) | 2026-12-31 | LiquidNav scroll-tuck, smooth Shorts, square cards & Recap morph |
 | [**3.9.8** Asar](#398-asar) | 2026-12-31 | Exact NewTube_Plus LiquidNav bar everywhere |
 | [**3.9.7** Asar](#397-asar) | 2026-12-31 | Unified LiquidNav bar |
@@ -70,6 +71,18 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.10 Asar
+
+_2026-12-31_
+
+### 🛠️ Fixed
+- Set full-size square YouTube-style thumbnail corners (`0dp`) globally in the base theme so both fresh installs and updates match.
+- Defaulted **Tab names ON** (`NavTabs.showLabels` = `true`), **scroll-tuck ON**, and **Mini player size 80%** via one-time migration (`unified_liquid_nav_v3`).
+- Fixed system/gesture Back navigation getting stuck in `MorphOrigin.close` (added single-run guard + safety timeout, and removed conflicting `BackPeek` wrapper in Search & Settings).
+- Permanently disabled **Search glow** (`SiriGlow` removed and `GlowEditText.enabled()` locked `false`).
+- Stopped Search from showing auto/stale queries when empty or reopening after close.
+- Fixed **Shorts** tab stall/jerk (`180ms` glide delay, state reset in `onPause()`).
 
 ## 3.9.9 Asar
 

@@ -176,7 +176,7 @@ public final class NavTabs {
 
     /** MEETUBE(nav labels): Settings > Customization > Tab names - the names under the bar's icons. */
     public static boolean showLabels(Context context) {
-        return prefs(context).getBoolean(KEY_LABELS, false);
+        return prefs(context).getBoolean(KEY_LABELS, true);
     }
 
     public static void setShowLabels(Context context, boolean show) {
