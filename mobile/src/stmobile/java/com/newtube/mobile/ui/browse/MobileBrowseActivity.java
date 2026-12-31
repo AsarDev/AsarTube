@@ -204,6 +204,7 @@ public class MobileBrowseActivity extends MobileActivity
     private ChipBar mChipBar;
     // MEETUBE(nav hide, issue #37): the floating nav pill slides away while a feed scrolls down.
     private com.newtube.mobile.ui.common.NavHider mNavHider;
+    private com.newtube.mobile.ui.common.NewTubeNavBar.ScrollTuck mNavScrollTuck;
     // MEETUBE(issue #181): the top pills slide away with it, unless Settings > Customization keeps them.
     private com.newtube.mobile.ui.common.NavHider mTopHider;
     private boolean mTopBarPinned;
@@ -567,6 +568,9 @@ public class MobileBrowseActivity extends MobileActivity
             if (mNavHider != null && v.getVisibility() == View.VISIBLE) { // MEETUBE(issue #511): as the feeds' bar
                 mNavHider.onScroll(y - oy, y <= 0);
             }
+            if (mNavScrollTuck != null && v.getVisibility() == View.VISIBLE) {
+                mNavScrollTuck.onScroll(y - oy, y > 0);
+            }
         });
         mYouRows = findViewById(R.id.mobile_you_rows);
         mYouAccountText = findViewById(R.id.mobile_you_account_text);
@@ -803,6 +807,7 @@ public class MobileBrowseActivity extends MobileActivity
             mFeedSkeleton.setVisibility(View.GONE);
             mFeedSkeleton.setAlpha(1f);
             showGridUnderSkeleton();
+            com.newtube.mobile.ui.common.LaunchSplash.markContentReady();
             return;
         }
         // Issue #20: each page of a loading feed says "hide" again (3-8 times a page), and each call
@@ -825,6 +830,7 @@ public class MobileBrowseActivity extends MobileActivity
         holdReveal(shows, () -> {
             com.newtube.mobile.ui.common.SkeletonReveal.trace("hold over, grid shown children=" + mContentGrid.getChildCount());
             showGridUnderSkeleton();
+            com.newtube.mobile.ui.common.LaunchSplash.markContentReady();
             SkeletonReveal.fadeOverCards(mFeedSkeleton, mContentGrid, () -> shows == mSkeletonShows, () -> {
                 mFeedSkeleton.setVisibility(View.GONE);
                 mFeedSkeleton.setAlpha(1f);
@@ -1678,7 +1684,7 @@ public class MobileBrowseActivity extends MobileActivity
             }
         });
         if (!com.newtube.mobile.ui.common.FocusRing.isTv(this)) { // a remote needs the tabs in reach
-            com.newtube.mobile.ui.common.NewTubeNavBar.attachScrollTuck(
+            mNavScrollTuck = com.newtube.mobile.ui.common.NewTubeNavBar.attachScrollTuck(
                     mContentGrid, mBottomNav, findViewById(R.id.mobile_nav_glass));
             mTopHider = new com.newtube.mobile.ui.common.NavHider(findViewById(R.id.mobile_top_glass), true);
         }

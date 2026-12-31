@@ -289,6 +289,9 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
             View navGlass = findViewById(R.id.meetune_nav_glass);
             mLiquidNav = com.newtube.mobile.ui.common.NewTubeNavBar.attach(
                     this, mNav, navGlass, findViewById(R.id.meetune_blur));
+            if (mList != null) {
+                com.newtube.mobile.ui.common.NewTubeNavBar.attachScrollTuck(mList, mNav, navGlass);
+            }
             if (navGlass != null) {
                 navGlass.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> placeMiniCard());
             }

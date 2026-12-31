@@ -37,9 +37,8 @@ public final class NewTubeNavBar {
     private static final float NAV_COMPACT_WIDTH = 0.62f;
     private static final float NAV_COMPACT_HEIGHT = 0.74f;
     private static final float NAV_COMPACT_ICON = 0.86f;
-    private static final int NAV_COMPACT_TRIGGER_DP = 14;
-    private static final int NAV_COMPACT_DROP_DP = 10;
-    private static final long NAV_COMPACT_MS = 220;
+    private static final int NAV_COMPACT_TRIGGER_DP = 24;
+    private static final long NAV_COMPACT_MS = 240;
 
     private static final String PREFS_MIGRATION = "newtube_nav_migration";
     private static final String KEY_MIGRATED_UNIFIED = "unified_liquid_nav_v3";
@@ -228,128 +227,165 @@ public final class NewTubeNavBar {
     }
 
     /**
-     * Exact shteeeb/NewTube_Plus scroll-tuck behavior: scrolling down gently shrinks/tucks the
-     * floating nav pill (62% width, 74% height, 86% icon, labels hidden), and scrolling up brings
-     * it smoothly back to full 56dp size.
+     * Exact shteeeb/NewTube_Plus scroll-tuck controller: scrolling down smoothly narrows and
+     * shortens the floating nav pill (62% width, 74% height, 86% vertically centered icons, labels
+     * hidden), and scrolling up brings it smoothly back to full 56dp size.
      */
-    public static void attachScrollTuck(
+    public static final class ScrollTuck {
+        private final BottomNavigationView mNav;
+        private final View mTarget;
+        private final int mBaseSide;
+        private final int mFullHeight;
+        private final int mTrigger;
+        private float mCompact = 0f;
+        private boolean mTargetCompact = false;
+        private int mScrollRun = 0;
+        private boolean mIconsWatched = false;
+        @Nullable
+        private ValueAnimator mAnimator;
+
+        private ScrollTuck(@NonNull BottomNavigationView nav, @Nullable View container) {
+            mNav = nav;
+            mTarget = container != null ? container : nav;
+            mBaseSide = Pills.px(nav.getContext(), Pills.SIDE_DP);
+            mFullHeight = Pills.px(nav.getContext(), BAR_HEIGHT_DP);
+            mTrigger = Pills.px(nav.getContext(), NAV_COMPACT_TRIGGER_DP);
+        }
+
+        public void onScroll(int dy, boolean canScrollUp) {
+            if (dy == 0) {
+                return;
+            }
+            if (NavHider.isFixed(mNav.getContext(), false) || !canScrollUp) {
+                setCompact(false);
+                return;
+            }
+            mScrollRun = (dy > 0) == (mScrollRun > 0) ? mScrollRun + dy : dy;
+            if (mScrollRun > mTrigger) {
+                setCompact(true);
+            } else if (mScrollRun < -mTrigger / 2) {
+                setCompact(false);
+            }
+        }
+
+        public void expand() {
+            mScrollRun = 0;
+            setCompact(false);
+        }
+
+        private void setCompact(boolean on) {
+            if (on == mTargetCompact) {
+                return;
+            }
+            mTargetCompact = on;
+            if (mAnimator != null) {
+                mAnimator.cancel();
+            }
+            if (on) {
+                mNav.setLabelVisibilityMode(NavigationBarView.LABEL_VISIBILITY_UNLABELED);
+            } else {
+                mNav.setLabelVisibilityMode(UiPrefs.isNavLabels(mNav.getContext())
+                        ? NavigationBarView.LABEL_VISIBILITY_LABELED
+                        : NavigationBarView.LABEL_VISIBILITY_UNLABELED);
+            }
+            ValueAnimator anim = ValueAnimator.ofFloat(mCompact, on ? 1f : 0f);
+            anim.setDuration(NAV_COMPACT_MS);
+            anim.setInterpolator(new DecelerateInterpolator(1.5f));
+            anim.addUpdateListener(a -> apply((float) a.getAnimatedValue()));
+            mAnimator = anim;
+            anim.start();
+        }
+
+        private void apply(float value) {
+            mCompact = value;
+            View parent = mTarget.getParent() instanceof View ? (View) mTarget.getParent() : null;
+            if (parent == null || parent.getWidth() <= 0) {
+                return;
+            }
+            int fullWidth = parent.getWidth() - 2 * mBaseSide;
+            int side = mBaseSide + Math.round(fullWidth * (1f - NAV_COMPACT_WIDTH) / 2f * value);
+            int height = Math.round(mFullHeight * (1f - (1f - NAV_COMPACT_HEIGHT) * value));
+
+            ViewGroup.LayoutParams tlp = mTarget.getLayoutParams();
+            if (tlp instanceof ViewGroup.MarginLayoutParams) {
+                ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) tlp;
+                if (mlp.leftMargin != side || mlp.rightMargin != side) {
+                    mlp.leftMargin = side;
+                    mlp.rightMargin = side;
+                    mlp.setMarginStart(side);
+                    mlp.setMarginEnd(side);
+                    mTarget.setLayoutParams(mlp);
+                }
+            }
+            if (mTarget.getTranslationY() != 0f) {
+                mTarget.setTranslationY(0f);
+            }
+            ViewGroup.LayoutParams nlp = mNav.getLayoutParams();
+            if (nlp != null && nlp.height != height) {
+                nlp.height = height;
+                mNav.setLayoutParams(nlp);
+            }
+            fitIcons();
+            mTarget.invalidate();
+            mNav.invalidate();
+        }
+
+        /** Exact shteeeb/NewTube_Plus fitNavIcons(): scale and vertically center icons in shorter pill. */
+        private void fitIcons() {
+            if (!mIconsWatched) {
+                mIconsWatched = true;
+                mNav.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> fitIcons());
+            }
+            boolean labels = mNav.getLabelVisibilityMode() == NavigationBarView.LABEL_VISIBILITY_LABELED;
+            float scale = 1f - (1f - NAV_COMPACT_ICON) * mCompact;
+            ViewGroup menu = null;
+            for (int i = 0; i < mNav.getChildCount(); i++) {
+                if (mNav.getChildAt(i) instanceof ViewGroup) {
+                    menu = (ViewGroup) mNav.getChildAt(i);
+                    break;
+                }
+            }
+            if (menu == null) {
+                return;
+            }
+            for (int i = 0; i < menu.getChildCount(); i++) {
+                View item = menu.getChildAt(i);
+                View icon = item instanceof ViewGroup ? firstImage((ViewGroup) item) : null;
+                if (icon == null || icon.getHeight() <= 0) {
+                    continue;
+                }
+                float top = 0f;
+                for (View v = icon; v != item && v != null; v = (View) v.getParent()) {
+                    top += v.getTop();
+                }
+                if (icon instanceof ImageView
+                        && ((ImageView) icon).getScaleType() != ImageView.ScaleType.FIT_CENTER) {
+                    ((ImageView) icon).setScaleType(ImageView.ScaleType.FIT_CENTER);
+                }
+                float shift = labels ? 0f : item.getHeight() / 2f - (top + icon.getHeight() / 2f);
+                icon.setTranslationY(shift);
+                icon.setScaleX(scale);
+                icon.setScaleY(scale);
+            }
+        }
+    }
+
+    /**
+     * Exact shteeeb/NewTube_Plus scroll-tuck behavior attached to a {@link RecyclerView}.
+     */
+    @NonNull
+    public static ScrollTuck attachScrollTuck(
             @NonNull RecyclerView list,
             @NonNull BottomNavigationView nav,
             @Nullable View container) {
-        final View target = container != null ? container : nav;
-        final int baseSide = Pills.px(nav.getContext(), Pills.SIDE_DP);
-        final int fullHeight = Pills.px(nav.getContext(), BAR_HEIGHT_DP);
-        final int trigger = Pills.px(nav.getContext(), NAV_COMPACT_TRIGGER_DP);
-
+        final ScrollTuck tuck = new ScrollTuck(nav, container);
         list.addOnScrollListener(new RecyclerView.OnScrollListener() {
-            private float compact = 0f;
-            private boolean targetCompact = false;
-            private int scrollRun = 0;
-            @Nullable
-            private ValueAnimator animator;
-
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                if (dy == 0) {
-                    return;
-                }
-                if (NavHider.isFixed(recyclerView.getContext(), false) || !recyclerView.canScrollVertically(-1)) {
-                    setCompact(false);
-                    return;
-                }
-                scrollRun = (dy > 0) == (scrollRun > 0) ? scrollRun + dy : dy;
-                if (scrollRun > trigger) {
-                    setCompact(true);
-                } else if (scrollRun < -trigger / 2) {
-                    setCompact(false);
-                }
-            }
-
-            private void setCompact(boolean on) {
-                if (on == targetCompact) {
-                    return;
-                }
-                targetCompact = on;
-                if (animator != null) {
-                    animator.cancel();
-                }
-                if (on) {
-                    nav.setLabelVisibilityMode(NavigationBarView.LABEL_VISIBILITY_UNLABELED);
-                } else {
-                    nav.setLabelVisibilityMode(UiPrefs.isNavLabels(nav.getContext())
-                            ? NavigationBarView.LABEL_VISIBILITY_LABELED
-                            : NavigationBarView.LABEL_VISIBILITY_UNLABELED);
-                }
-                ValueAnimator anim = ValueAnimator.ofFloat(compact, on ? 1f : 0f);
-                anim.setDuration(NAV_COMPACT_MS);
-                anim.setInterpolator(new DecelerateInterpolator(1.5f));
-                anim.addUpdateListener(a -> apply((float) a.getAnimatedValue()));
-                animator = anim;
-                anim.start();
-            }
-
-            private void apply(float value) {
-                compact = value;
-                View parent = target.getParent() instanceof View ? (View) target.getParent() : null;
-                if (parent == null || parent.getWidth() <= 0) {
-                    return;
-                }
-                int fullWidth = parent.getWidth() - 2 * baseSide;
-                int side = baseSide + Math.round(fullWidth * (1f - NAV_COMPACT_WIDTH) / 2f * value);
-                int height = Math.round(fullHeight * (1f - (1f - NAV_COMPACT_HEIGHT) * value));
-
-                ViewGroup.LayoutParams tlp = target.getLayoutParams();
-                if (tlp instanceof ViewGroup.MarginLayoutParams) {
-                    ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) tlp;
-                    if (mlp.leftMargin != side || mlp.rightMargin != side) {
-                        mlp.leftMargin = side;
-                        mlp.rightMargin = side;
-                        mlp.setMarginStart(side);
-                        mlp.setMarginEnd(side);
-                        target.setLayoutParams(mlp);
-                        target.requestLayout();
-                    }
-                }
-                // Subtle downward tuck while shrinking so the bar settles lower on scroll.
-                target.setTranslationY(Pills.px(nav.getContext(), NAV_COMPACT_DROP_DP) * value);
-                ViewGroup.LayoutParams nlp = nav.getLayoutParams();
-                if (nlp != null && nlp.height != height) {
-                    nlp.height = height;
-                    nav.setLayoutParams(nlp);
-                }
-                fitIcons(nav, value);
-                nav.invalidate();
-            }
-
-            private void fitIcons(BottomNavigationView bar, float value) {
-                float scale = 1f - (1f - NAV_COMPACT_ICON) * value;
-                for (int i = 0; i < bar.getChildCount(); i++) {
-                    View menuView = bar.getChildAt(i);
-                    if (!(menuView instanceof ViewGroup)) {
-                        continue;
-                    }
-                    ViewGroup mv = (ViewGroup) menuView;
-                    for (int j = 0; j < mv.getChildCount(); j++) {
-                        View item = mv.getChildAt(j);
-                        if (!(item instanceof ViewGroup)) {
-                            continue;
-                        }
-                        View icon = firstImage((ViewGroup) item);
-                        if (icon == null) {
-                            continue;
-                        }
-                        if (icon instanceof ImageView) {
-                            ImageView iv = (ImageView) icon;
-                            if (iv.getScaleType() != ImageView.ScaleType.FIT_CENTER) {
-                                iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-                            }
-                        }
-                        icon.setScaleX(scale);
-                        icon.setScaleY(scale);
-                    }
-                }
+                tuck.onScroll(dy, recyclerView.canScrollVertically(-1));
             }
         });
+        return tuck;
     }
 
     @Nullable

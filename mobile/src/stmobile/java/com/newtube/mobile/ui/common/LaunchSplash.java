@@ -27,8 +27,16 @@ public final class LaunchSplash {
     private static final String PREFS = "launch_splash";
     private static final String STYLE = "style";
     private static final long PLAY_MS = 480; // every avd_splash_*'s length
+    private static final long MAX_WAIT_MS = 1800; // cap wait so offline/slow networks never stall
     private static final long FADE_MS = 180;
     private static boolean sPlayed;
+    private static boolean sAnimDone;
+    private static boolean sContentReady;
+    private static boolean sDismissed;
+    @androidx.annotation.Nullable
+    private static ImageView sSplash;
+    @androidx.annotation.Nullable
+    private static Runnable sMaxWait;
 
     private LaunchSplash() {
     }
@@ -57,6 +65,34 @@ public final class LaunchSplash {
 
     public static void skip() {
         sPlayed = true;
+        sContentReady = true;
+    }
+
+    /** Signals that Home's initial feed/cards are ready to show beneath the splash animation. */
+    public static void markContentReady() {
+        sContentReady = true;
+        tryDismiss();
+    }
+
+    private static void tryDismiss() {
+        ImageView splash = sSplash;
+        if (splash == null || sDismissed || !sAnimDone || !sContentReady) {
+            return;
+        }
+        sDismissed = true;
+        if (sMaxWait != null) {
+            splash.removeCallbacks(sMaxWait);
+            sMaxWait = null;
+        }
+        splash.animate().alpha(0f).setDuration(FADE_MS).setInterpolator(Motion.STANDARD)
+                .withEndAction(() -> {
+                    if (splash.getParent() instanceof ViewGroup) {
+                        ((ViewGroup) splash.getParent()).removeView(splash);
+                    }
+                    if (sSplash == splash) {
+                        sSplash = null;
+                    }
+                });
     }
 
     public static void play(Activity activity) {
@@ -66,17 +102,29 @@ public final class LaunchSplash {
         sPlayed = true;
         int style = style(activity);
         if (style == OFF) {
+            sContentReady = true;
             return;
         }
+        sAnimDone = false;
+        sDismissed = false;
         ImageView splash = new ImageView(activity);
         splash.setBackgroundColor(ContextCompat.getColor(activity, R.color.mobile_color_background));
         splash.setScaleType(ImageView.ScaleType.CENTER);
         splash.setImageResource(drawable(style));
         splash.setClickable(true); // nothing under it takes a tap before it is gone
+        sSplash = splash;
         ((ViewGroup) activity.getWindow().getDecorView()).addView(splash,
                 new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         ((Animatable) splash.getDrawable()).start();
-        splash.animate().alpha(0f).setStartDelay(PLAY_MS).setDuration(FADE_MS).setInterpolator(Motion.STANDARD)
-                .withEndAction(() -> ((ViewGroup) splash.getParent()).removeView(splash));
+        splash.postDelayed(() -> {
+            sAnimDone = true;
+            tryDismiss();
+        }, PLAY_MS);
+        sMaxWait = () -> {
+            sContentReady = true;
+            sAnimDone = true;
+            tryDismiss();
+        };
+        splash.postDelayed(sMaxWait, MAX_WAIT_MS);
     }
 }

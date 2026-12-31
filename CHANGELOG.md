@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.19** Asar](#3919-asar) | 2026-12-31 | Exact NewTube_Plus scroll-tuck everywhere (including You tab & MeeTune), YouTube-style launch splash that waits for Home preload |
 | [**3.9.18** Asar](#3918-asar) | 2026-12-31 | Smoother downward nav scroll-tuck, lag-free Settings scrolling, true 144Hz display mode support |
 | [**3.9.17** Asar](#3917-asar) | 2026-12-31 | Scroll-tuck nav bar, uniform edge-to-edge thumbs, no slide-left back, Trace launch default, removed OG Mode, 4 new spinners, keep Short on tab switch, direct Zoom toggle |
 | [**3.9.16** Asar](#3916-asar) | 2026-12-31 | Real Meedot nav icon, player Zoom picker button, Download/AsarTube path, full Subs channel open, Cookie default spinner, pure frost back, Hum to search widget |
@@ -79,6 +80,15 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.19 Asar
+*2026-12-31*
+
+### 🛠️ Changed
+- **Exact NewTube_Plus scroll-tuck everywhere:** Ported `shteeeb/NewTube_Plus`'s exact `fitNavIcons()` vertical centering, `addOnLayoutChangeListener`, `24dp` trigger, `240ms` animation, and clean pill shrink (no artificial downward jump) into a shared `NewTubeNavBar.ScrollTuck` controller — now wired on Home/Subs/Library/Downloads feeds, You tab (`ScrollView`), Search, Channel, and MeeTune.
+- **YouTube-style preload launch splash:** `LaunchSplash` now stays visible smoothly over loading while Home's initial feed and cards preload in the background, dismissing immediately once ready (capped at `1.8s` so offline/slow networks never stall).
+
+---
 
 ## 3.9.18 Asar
 <sub>2026-12-31</sub>
