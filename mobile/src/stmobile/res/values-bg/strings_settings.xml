@@ -3,7 +3,7 @@
      (com.newtube.mobile.ui.settings). Spanish in values-es. -->
 <resources>
     <!-- Shared -->
-    <string name="mobile_settings_restart_needed">Рестартирайте MeeTube, за да се приложи промяната</string>
+    <string name="mobile_settings_restart_needed">Рестартирайте AsarTube, за да се приложи промяната</string>
     <string name="mobile_settings_restart">Рестартиране</string>
     <string name="mobile_settings_off">Изключено</string>
     <string name="mobile_settings_more">Още</string>
@@ -55,7 +55,7 @@
     <string name="mobile_settings_auto_watch_later">За гледане по-късно</string>
     <string name="mobile_settings_auto_quality">Качество при автоматично изтегляне</string>
     <string name="mobile_settings_download_gallery">Показване на изтеглянията в галерията и файловете</string>
-    <string name="mobile_settings_download_gallery_summary">Когато е изключено, новите изтегляния остават в MeeTube, скрити от галерията и файловите мениджъри</string>
+    <string name="mobile_settings_download_gallery_summary">Когато е изключено, новите изтегляния остават в AsarTube, скрити от галерията и файловите мениджъри</string>
     <string name="mobile_settings_download_cover">Обложка в аудиофайловете</string>
     <string name="mobile_settings_download_cover_summary">Изтеглените песни и аудио съдържат обложката, заглавието и изпълнителя си, така че и другите музикални приложения ги показват</string>
     <string name="mobile_settings_download_wifi">Изтегляне само през Wi-Fi</string>
@@ -132,7 +132,7 @@
     <string name="mobile_settings_battery_light_desc">Без анимации и с обикновено вместо матирано стъкло</string>
     <string name="mobile_settings_battery_keep">Запазване на ефектите</string>
     <string name="mobile_settings_battery_keep_desc">Всичко изглежда и се движи както обикновено</string>
-    <string name="mobile_settings_battery_note">Анимациите, матираното стъкло и течната леща прерисуват екрана много пъти в секунда. Когато пестенето на батерията е включено в настройките на телефона, MeeTube може да ги пропуска, за да пести енергия. Те се връщат, когато го изключите.</string>
+    <string name="mobile_settings_battery_note">Анимациите, матираното стъкло и течната леща прерисуват екрана много пъти в секунда. Когато пестенето на батерията е включено в настройките на телефона, AsarTube може да ги пропуска, за да пести енергия. Те се връщат, когато го изключите.</string>
     <string name="mobile_battery_week_label">гледане през последните 7 дни</string>
     <string name="mobile_battery_week_used">Изразходвана батерия: %1$d%%</string>
     <string name="mobile_battery_percent">%1$d%%</string>
@@ -173,7 +173,7 @@
     <string name="mobile_settings_storage_device">Хранилище на устройството</string>
     <string name="mobile_settings_storage_used">Използвано: %1$s от %2$s</string>
     <string name="mobile_settings_storage_free">Свободно: %1$s</string>
-    <string name="mobile_settings_storage_app">Използвано от MeeTube</string>
+    <string name="mobile_settings_storage_app">Използвано от AsarTube</string>
     <string name="mobile_settings_storage_total">Общо: %1$s</string>
     <string name="mobile_settings_storage_app_size">Приложение</string>
     <string name="mobile_settings_storage_cache">Кеш на видеоклипове и изображения</string>
@@ -185,11 +185,11 @@
     <string name="mobile_settings_storage_cleared">Освободено: %1$s</string>
     <string name="mobile_settings_storage_auto_clear">Автоматично изчистване на кеша</string>
     <string name="mobile_settings_storage_auto_clear_off">Изключено</string>
-    <string name="mobile_settings_storage_auto_clear_note">Ако при отваряне на MeeTube кешът е по-голям от това, той се изчиства. Изтеглянията остават.</string>
+    <string name="mobile_settings_storage_auto_clear_note">Ако при отваряне на AsarTube кешът е по-голям от това, той се изчиства. Изтеглянията остават.</string>
     <string name="mobile_settings_advanced_summary">Поточно предаване, мрежа и корекции</string>
     <string name="mobile_settings_about">Относно</string>
     <string name="mobile_settings_coffee">Почерпете ме с кафе</string>
-    <string name="mobile_settings_coffee_summary">Ако обичате MeeTube и искате да го подкрепите</string>
+    <string name="mobile_settings_coffee_summary">Ако обичате AsarTube и искате да го подкрепите</string>
 
     <!-- General -->
     <string name="mobile_settings_language">Език</string>
@@ -222,11 +222,11 @@
     <string name="mobile_settings_notify_no_channels">Първо влезте или се абонирайте за канал</string>
     <string name="mobile_settings_notify_reliable">При затворено приложение</string>
     <string name="mobile_settings_notify_background">Работа на заден план</string>
-    <string name="mobile_settings_notify_background_on">Разрешено: проверките продължават и когато MeeTube е затворено</string>
-    <string name="mobile_settings_notify_background_off">Не е разрешено: телефонът може да спре проверките, докато MeeTube е затворено. Докоснете, за да разрешите</string>
+    <string name="mobile_settings_notify_background_on">Разрешено: проверките продължават и когато AsarTube е затворено</string>
+    <string name="mobile_settings_notify_background_off">Не е разрешено: телефонът може да спре проверките, докато AsarTube е затворено. Докоснете, за да разрешите</string>
     <string name="mobile_settings_notify_system">Звук и стил</string>
-    <string name="mobile_settings_notify_system_summary">Настройки за известията на MeeTube на този телефон</string>
-    <string name="mobile_settings_notify_note">Новите видеоклипове се проверяват по график, а не пристигат веднага: Android позволява на приложенията да проверяват най-често на 15 минути. Някои телефони (Infinix, Xiaomi, Oppo, Vivo и други) също спират проверките на заден план, освен ако MeeTube няма разрешение да работи на заден план, затова го разрешете по-горе.</string>
+    <string name="mobile_settings_notify_system_summary">Настройки за известията на AsarTube на този телефон</string>
+    <string name="mobile_settings_notify_note">Новите видеоклипове се проверяват по график, а не пристигат веднага: Android позволява на приложенията да проверяват най-често на 15 минути. Някои телефони (Infinix, Xiaomi, Oppo, Vivo и други) също спират проверките на заден план, освен ако AsarTube няма разрешение да работи на заден план, затова го разрешете по-горе.</string>
     <string name="mobile_settings_24_hour">24-часов формат</string>
     <string name="mobile_settings_24_hour_summary">За началния час на премиери и предавания на живо</string>
     <string name="mobile_settings_liquid_glass">Течно стъкло</string>
@@ -241,7 +241,7 @@
     <string name="mobile_settings_nav_labels">Имена на разделите</string>
     <string name="mobile_settings_nav_labels_summary">Показва името на всеки раздел под иконата му в долната лента</string>
     <string name="mobile_settings_brand_name">Име на приложението в горната лента</string>
-    <string name="mobile_settings_brand_name_summary">Показва MeeTube до иконата му най-горе. Когато е изключено, се вижда само иконата</string>
+    <string name="mobile_settings_brand_name_summary">Показва AsarTube до иконата му най-горе. Когато е изключено, се вижда само иконата</string>
     <string name="mobile_settings_brand_label">Собствено име на приложението</string>
     <string name="mobile_settings_brand_label_summary">%1$s. Докоснете за преименуване, до %2$d знака</string>
     <string name="mobile_settings_brand_label_body">Името в горния ляв ъгъл, до %1$d знака</string>
@@ -356,7 +356,7 @@
     <string name="mobile_settings_watch_history_auto">Според настройката ми в YouTube</string>
     <string name="mobile_settings_watch_history_auto_desc">Запазва се, ако акаунтът ви в YouTube пази история</string>
     <string name="mobile_settings_watch_history_on">Винаги да се запазва</string>
-    <string name="mobile_settings_watch_history_on_desc">Включва отново историята ви на гледане в YouTube при всяко отваряне на MeeTube</string>
+    <string name="mobile_settings_watch_history_on_desc">Включва отново историята ви на гледане в YouTube при всяко отваряне на AsarTube</string>
     <string name="mobile_settings_watch_history_off">Да не се запазва и показва</string>
     <string name="mobile_settings_watch_history_off_desc">Спира запазването на гледаното и скрива „История“</string>
     <string name="mobile_settings_watch_history_off_shown">Да не се запазва, но да се показва</string>
@@ -381,7 +381,7 @@
     <string name="mobile_settings_clear_search_history">Изчистване на историята на търсенето</string>
     <string name="mobile_settings_clear_search_history_summary">Изтрива търсенията, запазени на този телефон</string>
     <string name="mobile_settings_clear_search_history_confirm">Да се изчисти ли историята на търсенето?</string>
-    <string name="mobile_settings_clear_search_history_body">Търсенията, които MeeTube е запазило на този телефон, ще бъдат изтрити. Това не може да се отмени.</string>
+    <string name="mobile_settings_clear_search_history_body">Търсенията, които AsarTube е запазило на този телефон, ще бъдат изтрити. Това не може да се отмени.</string>
 
     <!-- Backup -->
     <string name="mobile_settings_backup_now">Създаване на копие сега</string>
@@ -391,7 +391,7 @@
     <string name="mobile_settings_restore_summary">От резервно копие в %1$s</string>
     <string name="mobile_settings_auto_backup">Автоматично резервно копие</string>
     <string name="mobile_settings_auto_backup_off">Никога</string>
-    <string name="mobile_settings_backup_note">Резервното копие съдържа всичко, което сте настроили в MeeTube. Това, което принадлежи на акаунта ви в YouTube, като абонаменти и история, остава там. Android също сам запазва настройките ви на MeeTube в профила ви в Google и ги връща, когато преинсталирате MeeTube със същия профил.</string>
+    <string name="mobile_settings_backup_note">Резервното копие съдържа всичко, което сте настроили в AsarTube. Това, което принадлежи на акаунта ви в YouTube, като абонаменти и история, остава там. Android също сам запазва настройките ви на AsarTube в профила ви в Google и ги връща, когато преинсталирате AsarTube със същия профил.</string>
 
     <!-- MEETUBE(home-rows): General > Home layout (issue #4). -->
     <string name="mobile_settings_home_layout">Оформление на Начало</string>
@@ -419,7 +419,7 @@
     <string name="mobile_settings_font_file">Ваш файл с шрифт</string>
     <string name="mobile_settings_font_file_hint">Изберете TTF или OTF файл</string>
     <string name="mobile_settings_bar_stretch">Разтягане на лентата</string>
-    <string name="mobile_settings_bar_stretch_summary">Издърпайте лентата с разделите отвъд краищата ѝ или нагоре и надолу и тя се разтяга като гума. За MeeTube и MeeTune</string>
+    <string name="mobile_settings_bar_stretch_summary">Издърпайте лентата с разделите отвъд краищата ѝ или нагоре и надолу и тя се разтяга като гума. За AsarTube и AsarTune</string>
     <string name="mobile_settings_emoji">Емоджи</string>
     <string name="mobile_settings_emoji_file">Ваш шрифт с емоджи</string>
     <string name="mobile_settings_emoji_file_hint">Изберете TTF шрифт с емоджи, например от iPhone</string>
@@ -433,7 +433,7 @@
     <string name="mobile_loader_glass_orb">Стъклена сфера</string>
     <string name="mobile_loader_morphing_blob">Течна капка</string>
     <string name="mobile_loader_glass_orbit">Стъклена орбита</string>
-    <string name="mobile_app_icon_pending">Рестартирайте MeeTube, за да се вижда новата икона навсякъде. Иначе тя ще се смени, след като излезете от приложението</string>
+    <string name="mobile_app_icon_pending">Рестартирайте AsarTube, за да се вижда новата икона навсякъде. Иначе тя ще се смени, след като излезете от приложението</string>
     <string name="mobile_settings_home_layout_feed">Емисия</string>
     <string name="mobile_settings_home_layout_feed_desc">Един списък с видеоклипове, както в YouTube</string>
     <string name="mobile_settings_home_layout_rows">Редове</string>
@@ -468,19 +468,19 @@
     <string name="mobile_settings_message_pills">Изскачащи съобщения</string>
     <string name="mobile_settings_message_pills_summary">Краткото съобщение долу, след като харесате, запазите или изтеглите нещо. Ако изключите, се скриват навсякъде</string>
     <string name="mobile_settings_restore_session">Възстановяване на последната сесия</string>
-    <string name="mobile_settings_restore_session_summary">Отваря MeeTube или MeeTune там, където сте спрели, включително последния раздел, плейлист, търсене или видеоклип на пауза</string>
+    <string name="mobile_settings_restore_session_summary">Отваря AsarTube или AsarTune там, където сте спрели, включително последния раздел, плейлист, търсене или видеоклип на пауза</string>
     <string name="mobile_settings_high_refresh">Режим с висока производителност</string>
     <string name="mobile_settings_high_refresh_summary">Поддържа приложението на %1$d Hz за най-плавно движение. Изразходва повече батерия. Android може да намали честотата, когато телефонът е загрял или пестенето на батерията е включено</string>
     <!-- MEETUBE(nav lens, issue #46) -->
     <string name="mobile_settings_tab_motion">Анимация при смяна на раздел</string>
     <string name="mobile_settings_nav_style">Стил на лентата за навигация</string>
-    <string name="mobile_settings_nav_style_summary">Важи и за лентата за навигация на MeeTune. Докоснете раздел в прегледа, за да видите смяната.</string>
-    <string name="mobile_settings_nav_style_meetube">MeeTube</string>
+    <string name="mobile_settings_nav_style_summary">Важи и за лентата за навигация на AsarTune. Докоснете раздел в прегледа, за да видите смяната.</string>
+    <string name="mobile_settings_nav_style_meetube">AsarTube</string>
     <string name="mobile_settings_nav_style_glassy">Лъскаво стъкло</string>
     <string name="mobile_settings_nav_style_jelly">Минимално желе</string>
     <string name="mobile_settings_nav_style_liquid">Течен</string>
     <string name="mobile_settings_nav_liquid_warning">Тази лента е истинско течно стъкло: изкривява страницата под себе си във всеки кадър. Изразходва повече батерия, може да загрее телефона, а превъртането може да не е толкова плавно. Можете да се върнете към друг стил по всяко време.</string>
-    <string name="mobile_settings_nav_liquid_weak">Този телефон е по-бавен от необходимото за течната лента (6 ГБ памет и процесор 2,6 GHz), затова MeeTube може да насича с нея.</string>
+    <string name="mobile_settings_nav_liquid_weak">Този телефон е по-бавен от необходимото за течната лента (6 ГБ памет и процесор 2,6 GHz), затова AsarTube може да насича с нея.</string>
     <string name="mobile_settings_nav_liquid_old_android">Изкривяващото стъкло изисква Android 13 или по-нова версия. На този телефон течната лента изглежда като „Лъскаво стъкло“.</string>
     <string name="mobile_settings_nav_liquid_use">Използване на течния стил</string>
     <string name="mobile_settings_nav_size">Размер</string>
@@ -496,7 +496,7 @@
     <string name="mobile_settings_tab_motion_summary">Стъклена леща се плъзга до раздела и лентата се поклаща. На по-бавни телефони е изключено, докато не го включите</string>
     <!-- MEETUBE(bar reset) -->
     <string name="mobile_settings_nav_reset">Връщане на лентата за навигация по подразбиране</string>
-    <string name="mobile_settings_nav_reset_summary">Стандартната лента на MeeTube: стил, размер, разстояние, стъкло, леща, сияние, имена на разделите и скриване</string>
+    <string name="mobile_settings_nav_reset_summary">Стандартната лента на AsarTube: стил, размер, разстояние, стъкло, леща, сияние, имена на разделите и скриване</string>
     <string name="mobile_settings_tabs_reset">Връщане на лентата по подразбиране</string>
     <string name="mobile_settings_tabs_reset_summary">Начало, Shorts, Търсене, Абонаменти, Вие</string>
     <!-- MEETUBE(list layout, issue #82) -->
@@ -512,7 +512,7 @@
     <!-- MEETUBE(background): the battery-optimization exemption row (Playback). -->
     <string name="mobile_settings_screen_off">Възпроизвеждане при изключен екран</string>
     <string name="mobile_settings_screen_off_on">Разрешено: пестенето на батерията няма да спре звука</string>
-    <string name="mobile_settings_screen_off_off">Пестенето на батерията може да спре звука. Докоснете, за да разрешите на MeeTube да работи на заден план</string>
+    <string name="mobile_settings_screen_off_off">Пестенето на батерията може да спре звука. Докоснете, за да разрешите на AsarTube да работи на заден план</string>
     <string name="mobile_settings_seek_thumb">Плъзгач на лентата за превъртане</string>
     <string name="mobile_settings_seek_thumb_dot">Точка</string>
     <string name="mobile_settings_seek_thumb_picture">Ваша картина</string>
@@ -520,7 +520,7 @@
     <string name="mobile_settings_seek_thumb_failed">Тази картина не може да се използва (най-много 5 МБ)</string>
     <string name="mobile_settings_mini_type">Вид на миниплейъра</string>
     <string name="mobile_settings_mini_type_pill">Капсула</string>
-    <string name="mobile_settings_mini_type_pill_desc">Като в MeeTune: превъртете надолу и той се прибира между бутоните „Търсене“ и „Начало“</string>
+    <string name="mobile_settings_mini_type_pill_desc">Като в AsarTune: превъртете надолу и той се прибира между бутоните „Търсене“ и „Начало“</string>
     <string name="mobile_settings_mini_type_default">Карта</string>
     <string name="mobile_settings_mini_type_default_desc">Плаваща карта. Съберете или разтворете пръсти върху нея, за да промените размера ѝ</string>
     <string name="mobile_settings_mini_type_minimal">Минимален</string>
@@ -546,7 +546,7 @@
     <string name="mobile_settings_shorts_pip">Картина в картината</string>
     <string name="mobile_settings_shorts_pip_summary">Когато напуснете приложението, докато се възпроизвежда Short, той се смалява в малък прозорец</string>
     <string name="mobile_settings_shorts_background">Възпроизвеждане на заден план</string>
-    <string name="mobile_settings_shorts_background_summary">Звукът продължава, когато напуснете MeeTube или заключите екрана, а „Само звук“ важи и за Shorts. Когато е изключено, видеоклипът спира на пауза и продължава, щом се върнете</string>
+    <string name="mobile_settings_shorts_background_summary">Звукът продължава, когато напуснете AsarTube или заключите екрана, а „Само звук“ важи и за Shorts. Когато е изключено, видеоклипът спира на пауза и продължава, щом се върнете</string>
     <string name="mobile_settings_shorts_smooth">По-плавно превъртане</string>
     <string name="mobile_settings_shorts_smooth_summary">Изключва това, което забавя плъзгането: фоновото сияние при Shorts, стъклото зад бутоните им и избледняването горе и долу. Ако изключите, всичко се връща както е било</string>
     <string name="mobile_settings_group_videos">Видеоклипове</string>
@@ -567,7 +567,7 @@
     <string name="mobile_settings_remember_speed_video">За всеки видеоклип</string>
     <string name="mobile_settings_remember_speed_all">Еднаква за всички видеоклипове</string>
     <string name="mobile_settings_remember_speed_none">Да не се запомня</string>
-    <string name="mobile_settings_remember_speed_none_desc">Връща се на 1x при всяко стартиране на MeeTube</string>
+    <string name="mobile_settings_remember_speed_none_desc">Връща се на 1x при всяко стартиране на AsarTube</string>
     <string name="mobile_settings_speed_list">Скорости в „Още скорости“</string>
     <string name="mobile_settings_speed_list_basic">Кратък списък</string>
     <string name="mobile_settings_speed_list_fine">Малки стъпки</string>
@@ -615,10 +615,10 @@
     <string name="mobile_settings_home_effect_sakura_desc">Листенца от вишнев цвят се носят зад картите</string>
     <string name="mobile_settings_home_effect_stars">Звезди</string>
     <string name="mobile_settings_home_effect_stars_desc">Спокойно звездно небе, което трепти</string>
-    <string name="mobile_settings_home_effect_note">Показва се зад емисиите ви, страницата „Вие“ и резултатите от търсенето в MeeTube и MeeTune или само в Начало. Изразходва малко повече батерия и може леко да намали плавността на превъртането на по-стари телефони. Спира, докато пестенето на батерията е включено или анимациите на телефона са изключени, а сиянието на обложките в MeeTune междувременно почива.</string>
+    <string name="mobile_settings_home_effect_note">Показва се зад емисиите ви, страницата „Вие“ и резултатите от търсенето в AsarTube и AsarTune или само в Начало. Изразходва малко повече батерия и може леко да намали плавността на превъртането на по-стари телефони. Спира, докато пестенето на батерията е включено или анимациите на телефона са изключени, а сиянието на обложките в AsarTune междувременно почива.</string>
     <string name="mobile_settings_home_effect_glow_rest">Почива, докато е включен фонов ефект, за да е плавно превъртането</string>
     <string name="mobile_settings_home_effect_home_only">Само в Начало</string>
-    <string name="mobile_settings_home_effect_home_only_summary">Показва се само в Начало на MeeTube и MeeTune, а не на другите страници</string>
+    <string name="mobile_settings_home_effect_home_only_summary">Показва се само в Начало на AsarTube и AsarTune, а не на другите страници</string>
     <string name="mobile_effects_hint">Изпробвайте фоновите ефекти</string>
     <string name="mobile_settings_shorts_sharp_ends">Ясни горен и долен край при Shorts</string>
     <string name="mobile_settings_shorts_sharp_ends_summary">Горният и долният край на Shorts получават ясни заоблени ръбове като страните, вместо да се преливат в сиянието</string>
@@ -652,7 +652,7 @@
     <string name="mobile_settings_hdr_summary">Възпроизвежда HDR видеоклиповете в HDR, по-ярко и с по-наситени цветове. Използва повече данни. Важи от следващия видеоклип, който отворите</string>
     <string name="mobile_settings_loudness">Изравняване на силата на звука</string>
     <string name="mobile_settings_loudness_summary">Намалява силните видеоклипове до нормалното ниво на YouTube</string>
-    <string name="mobile_settings_quality_data_saver_note">Когато „Икономия на данни“ в Android е включена, MeeTube буферира по-малко при мобилни данни.</string>
+    <string name="mobile_settings_quality_data_saver_note">Когато „Икономия на данни“ в Android е включена, AsarTube буферира по-малко при мобилни данни.</string>
 
     <!-- Captions -->
     <string name="mobile_settings_caption_style">Стил</string>
@@ -696,7 +696,7 @@
     <string name="mobile_settings_dearrow_note">DeArrow получава идентификаторите на видеоклиповете, които виждате в списъците.</string>
 
     <!-- Advanced -->
-    <string name="mobile_settings_advanced_note">Повечето хора никога нямат нужда от тези настройки. Те променят начина, по който MeeTube предава поточно и се свързва.</string>
+    <string name="mobile_settings_advanced_note">Повечето хора никога нямат нужда от тези настройки. Те променят начина, по който AsarTube предава поточно и се свързва.</string>
     <string name="mobile_settings_streaming">Поточно предаване</string>
     <string name="mobile_settings_buffer">Буфер</string>
     <string name="mobile_settings_buffer_low_desc">Около 25 секунди напред. Използва най-малко памет</string>
@@ -727,7 +727,7 @@
     <string name="mobile_settings_chapter_popup_summary">Показва името на всяка глава, когато започне. Докоснете го, за да преминете към следващата</string>
     <string name="mobile_settings_network">Мрежа</string>
     <string name="mobile_settings_proxy">Уеб прокси</string>
-    <string name="mobile_settings_proxy_summary">Изпраща трафика на MeeTube през HTTP или SOCKS прокси</string>
+    <string name="mobile_settings_proxy_summary">Изпраща трафика на AsarTube през HTTP или SOCKS прокси</string>
     <string name="mobile_settings_dns">Намиране на сървърите на YouTube</string>
     <string name="mobile_settings_dns_ipv4">Първо IPv4</string>
     <string name="mobile_settings_dns_ipv4_desc">По подразбиране. Помага при мрежи с неработещ IPv6</string>
@@ -764,7 +764,7 @@
     <string name="mobile_settings_customize_bars">Горна лента</string>
     <string name="mobile_settings_customize_bars_summary">Чипове, име на приложението, постоянно показване</string>
     <string name="mobile_settings_customize_nav">Лента за навигация</string>
-    <string name="mobile_settings_customize_nav_summary">Стил, размер, стъкло, раздели, сияние, надписи, също и за MeeTune</string>
+    <string name="mobile_settings_customize_nav_summary">Стил, размер, стъкло, раздели, сияние, надписи, също и за AsarTune</string>
     <string name="mobile_settings_nav_og_note">Режимът OG не поддържа персонализиране на лентата за навигация: неговата лента е закрепена и плоска. Сивите настройки се връщат, когато го изключите.</string>
     <string name="mobile_settings_video_layout_all">Оформление на видеоклиповете на всички страници</string>
     <string name="mobile_settings_video_layout_follow">Като на всички страници</string>
@@ -783,7 +783,7 @@
     <string name="mobile_settings_playlists_style_grid_short">Плейлисти</string>
     <string name="mobile_settings_playlists_style_rows_short">Видеоклипове</string>
     <string name="mobile_settings_interface_size_sample">Как изглежда заглавие на видеоклип в този размер</string>
-    <string name="mobile_settings_interface_size_sample_meta">MeeTube · 1,2 млн. показвания · преди 2 дни</string>
+    <string name="mobile_settings_interface_size_sample_meta">AsarTube · 1,2 млн. показвания · преди 2 дни</string>
     <string name="mobile_settings_tab_glow">Сияние на разделите</string>
     <string name="mobile_settings_tab_glow_white">Бяло</string>
     <string name="mobile_settings_tab_glow_white_desc">Обикновено бяло сияние (сиво в светлата тема)</string>
@@ -792,7 +792,7 @@
     <string name="mobile_settings_tab_glow_tabs">Цветове на разделите</string>
     <string name="mobile_settings_tab_glow_tabs_desc">Всеки раздел сияе в собствен цвят</string>
     <string name="mobile_settings_tab_glow_accent">Акцентно</string>
-    <string name="mobile_settings_tab_glow_accent_desc">Всеки раздел сияе в червеното на MeeTube</string>
+    <string name="mobile_settings_tab_glow_accent_desc">Всеки раздел сияе в червеното на AsarTube</string>
     <string name="mobile_settings_tab_glow_off">Изключено</string>
     <string name="mobile_settings_you_glow">Сияние на страницата „Вие“</string>
     <string name="mobile_settings_you_glow_accent_desc">Светлината в горния ъгъл на страницата „Вие“ приема акцентния ви цвят</string>
@@ -843,19 +843,19 @@
     <string name="mobile_settings_transfer_export_summary">Пазете ги за по-късно или ги преместете на друг телефон</string>
     <string name="mobile_settings_transfer_share">Споделяне на настройките с приятел</string>
     <string name="mobile_settings_transfer_share_summary">Изпратете файла с настройките си в чат или по имейл</string>
-    <string name="mobile_settings_transfer_share_text">Моите настройки на MeeTube. В MeeTube: Настройки &gt; Резервно копие и възстановяване &gt; Импортиране на настройки от файл</string>
+    <string name="mobile_settings_transfer_share_text">Моите настройки на AsarTube. В AsarTube: Настройки &gt; Резервно копие и възстановяване &gt; Импортиране на настройки от файл</string>
     <string name="mobile_settings_transfer_import">Импортиране на настройки от файл</string>
     <string name="mobile_settings_transfer_import_summary">Заредете файл с настройки, запазен от вас или изпратен от приятел</string>
-    <string name="mobile_settings_transfer_import_confirm">Настройките ви ще бъдат заменени с тези от файла и MeeTube ще се рестартира. Акаунтите, историята на гледане, изтеглянията и паролите ви остават както са. Плейлистите на MeeTune от файла се добавят към вашите.</string>
+    <string name="mobile_settings_transfer_import_confirm">Настройките ви ще бъдат заменени с тези от файла и AsarTube ще се рестартира. Акаунтите, историята на гледане, изтеглянията и паролите ви остават както са. Плейлистите на AsarTune от файла се добавят към вашите.</string>
     <string name="mobile_settings_transfer_import_button">Импортиране</string>
     <string name="mobile_settings_transfer_include">Какво да се включи</string>
-    <string name="mobile_settings_transfer_meetube">Настройки на MeeTube</string>
-    <string name="mobile_settings_transfer_meetune">Настройки и плейлисти на MeeTune</string>
+    <string name="mobile_settings_transfer_meetube">Настройки на AsarTube</string>
+    <string name="mobile_settings_transfer_meetune">Настройки и плейлисти на AsarTune</string>
     <string name="mobile_settings_transfer_both">И двете</string>
     <string name="mobile_settings_transfer_saved">Настройките са запазени</string>
-    <string name="mobile_settings_transfer_imported">Настройките са импортирани. MeeTube се рестартира</string>
+    <string name="mobile_settings_transfer_imported">Настройките са импортирани. AsarTube се рестартира</string>
     <string name="mobile_settings_transfer_failed">Файлът с настройките не можа да се запази</string>
-    <string name="mobile_settings_transfer_not_settings">Това не е файл с настройки на MeeTube</string>
+    <string name="mobile_settings_transfer_not_settings">Това не е файл с настройки на AsarTube</string>
     <!-- MEETUBE(issue #177): phone player audio. -->
     <string name="mobile_settings_spatial_off_desc">Видеоклиповете, както са записани</string>
     <string name="mobile_settings_volume_boost">Усилване на звука</string>
@@ -867,7 +867,7 @@
     <string name="mobile_settings_audio_language_original">Оригинален</string>
     <string name="mobile_settings_audio_language_original_desc">Собственият език на видеоклипа</string>
     <string name="mobile_settings_audio_language_app">Езикът на приложението</string>
-    <string name="mobile_settings_audio_language_app_desc">Настройката „Език“ на MeeTube или езиците на Android, когато тя следва системата</string>
+    <string name="mobile_settings_audio_language_app_desc">Настройката „Език“ на AsarTube или езиците на Android, когато тя следва системата</string>
     <string name="mobile_settings_audio_language_system">Езиците на системата</string>
     <string name="mobile_settings_audio_language_system_desc">Предпочитаните езици на Android по реда им</string>
     <string name="mobile_settings_auto_dubs">Автоматично дублиран звук</string>
@@ -935,16 +935,16 @@
 
     <!-- MEETUBE(tv install): the phone walks through an ADB install on the TV. -->
     <string name="mobile_settings_tv_title">Инсталиране на телевизор</string>
-    <string name="mobile_settings_tv_summary">Инсталирайте MeeTube TV на своя Android TV от този телефон</string>
+    <string name="mobile_settings_tv_summary">Инсталирайте AsarTube TV на своя Android TV от този телефон</string>
     <string name="mobile_settings_tv_android">Google TV / Android TV</string>
     <string name="mobile_settings_tv_fire">Fire TV</string>
     <string name="mobile_settings_tv_code_title">С код</string>
-    <string name="mobile_settings_tv_code_steps">1. На телевизора инсталирайте Downloader от AFTVnews от Google Play (за Fire TV: от Appstore).\n2. Отворете Downloader, въведете кода по-горе и натиснете Go. Винаги се изтегля най-новата версия на MeeTube TV.\n3. Натиснете „Инсталиране“. Първия път телевизорът иска да разрешите инсталиране от Downloader: включете го, върнете се и натиснете „Инсталиране“ отново.\n4. Отворете MeeTube TV. Влезте с код или пропуснете това.</string>
+    <string name="mobile_settings_tv_code_steps">1. На телевизора инсталирайте Downloader от AFTVnews от Google Play (за Fire TV: от Appstore).\n2. Отворете Downloader, въведете кода по-горе и натиснете Go. Винаги се изтегля най-новата версия на AsarTube TV.\n3. Натиснете „Инсталиране“. Първия път телевизорът иска да разрешите инсталиране от Downloader: включете го, върнете се и натиснете „Инсталиране“ отново.\n4. Отворете AsarTube TV. Влезте с код или пропуснете това.</string>
     <string name="mobile_settings_tv_phone_title">От този телефон</string>
     <string name="mobile_settings_tv_code_hint">Докоснете кода, за да го копирате</string>
     <string name="mobile_settings_tv_code_copied">Копирано! Сега го въведете в Downloader</string>
     <string name="mobile_settings_tv_code_progress">Отмятайте всяка стъпка: готови са %1$d от %2$d</string>
-    <string name="mobile_settings_tv_code_all_done">Готово! Приятно гледане с MeeTube TV на големия екран 🎉</string>
+    <string name="mobile_settings_tv_code_all_done">Готово! Приятно гледане с AsarTube TV на големия екран 🎉</string>
     <string name="mobile_settings_tv_step_done">Готово</string>
     <string name="mobile_settings_tv_step_todo">Още не е готово</string>
     <string name="mobile_settings_tv_step_one">1</string>
@@ -966,19 +966,19 @@
     <string name="mobile_settings_tv_ip">IP адрес на телевизора</string>
     <string name="mobile_settings_tv_ip_invalid">Въведете IPv4 адреса на телевизора, например %1$s</string>
     <string name="mobile_settings_tv_install">Инсталиране</string>
-    <string name="mobile_settings_tv_install_button">Инсталиране на MeeTube TV</string>
+    <string name="mobile_settings_tv_install_button">Инсталиране на AsarTube TV</string>
     <string name="mobile_settings_tv_connecting">Свързване с %1$s…  Погледнете телевизора и изберете „Разрешаване“ (отметнете „Винаги да се разрешава“).</string>
-    <string name="mobile_settings_tv_finding_release">Търси се най-новата версия на MeeTube TV…</string>
-    <string name="mobile_settings_tv_downloading">Изтегля се MeeTube TV %1$s… %2$s%%</string>
-    <string name="mobile_settings_tv_downloading_unknown">Изтегля се MeeTube TV %1$s…</string>
+    <string name="mobile_settings_tv_finding_release">Търси се най-новата версия на AsarTube TV…</string>
+    <string name="mobile_settings_tv_downloading">Изтегля се AsarTube TV %1$s… %2$s%%</string>
+    <string name="mobile_settings_tv_downloading_unknown">Изтегля се AsarTube TV %1$s…</string>
     <string name="mobile_settings_tv_installing">Инсталира се на телевизора…</string>
-    <string name="mobile_settings_tv_done">Готово! MeeTube TV е отворено на телевизора ви 🎉</string>
+    <string name="mobile_settings_tv_done">Готово! AsarTube TV е отворено на телевизора ви 🎉</string>
     <string name="mobile_settings_tv_unreachable">Няма връзка с телевизора. Включено ли е отстраняването на грешки (стъпка 2) и верен ли е IP адресът?</string>
     <string name="mobile_settings_tv_auth_failed">Телевизорът не разреши достъп на този телефон. Опитайте отново и изберете „Разрешаване“ на телевизора.</string>
-    <string name="mobile_settings_tv_download_failed">MeeTube TV не можа да се изтегли. Проверете интернет връзката си.</string>
+    <string name="mobile_settings_tv_download_failed">AsarTube TV не можа да се изтегли. Проверете интернет връзката си.</string>
     <string name="mobile_settings_tv_install_failed">Телевизорът отказа инсталирането: %1$s</string>
     <string name="mobile_settings_tv_unknown_error">Неизвестна грешка</string>
-    <string name="mobile_settings_tv_launch_failed">MeeTube TV е инсталирано. Отворете го от приложенията на телевизора.</string>
+    <string name="mobile_settings_tv_launch_failed">AsarTube TV е инсталирано. Отворете го от приложенията на телевизора.</string>
     <string name="mobile_settings_tv_busy">Вече тече инсталиране. Изчакайте малко.</string>
     <string name="mobile_settings_tv_permission">Разрешете достъп до локалната мрежа, за да намерите телевизора си и да се свържете с него.</string>
     <string name="mobile_settings_tv_footer">След това можете да изключите отстраняването на грешки на телевизора.</string>
@@ -1051,16 +1051,16 @@
     <string name="discord_signed_in">Влезли сте като %1$s</string>
     <string name="discord_signed_in_plain">Влезли сте</string>
     <string name="discord_signin_title">Да се влезе ли в Discord?</string>
-    <string name="discord_signin_warning">Discord няма официален начин, по който приложение да задава състоянието ви, затова MeeTube влиза от ваше име, както го прави приложението Discord. Данните ви за вход остават шифровани на този телефон и се изпращат само до Discord. Правилата на Discord не позволяват това и акаунтът може да бъде ограничен заради него.</string>
+    <string name="discord_signin_warning">Discord няма официален начин, по който приложение да задава състоянието ви, затова AsarTube влиза от ваше име, както го прави приложението Discord. Данните ви за вход остават шифровани на този телефон и се изпращат само до Discord. Правилата на Discord не позволяват това и акаунтът може да бъде ограничен заради него.</string>
     <string name="discord_signin">Вход</string>
     <string name="discord_signin_failed">Входът в Discord не бе успешен</string>
     <string name="discord_signout_title">Да се излезе ли от Discord?</string>
     <string name="discord_signout_message">Състоянието ви спира да се показва и Discord получава заявка да прекрати този вход.</string>
     <string name="discord_signout">Изход</string>
     <string name="discord_show_videos">Показване на видеоклиповете</string>
-    <string name="discord_show_videos_summary">Гледа MeeTube</string>
+    <string name="discord_show_videos_summary">Гледа AsarTube</string>
     <string name="discord_show_music">Показване на музиката</string>
-    <string name="discord_show_music_summary">Слуша MeeTune</string>
+    <string name="discord_show_music_summary">Слуша AsarTune</string>
     <string name="discord_note">Докато нещо се възпроизвежда, състоянието ви в Discord показва заглавието му, канала или изпълнителя и времето. То изчезва при пауза.</string>
     <string name="discord_button_watch">Гледане в YouTube</string>
     <string name="discord_button_listen">Слушане в YouTube Music</string>
@@ -1073,7 +1073,7 @@
     <string name="mobile_settings_shake_report">Разклащане за подаване на сигнал за грешка</string>
     <string name="mobile_settings_shake_report_summary">Разклатете телефона на който и да е екран, за да изпратите диагностичния журнал</string>
     <string name="mobile_settings_parts">Части на приложението</string>
-    <string name="mobile_settings_meetune_on_summary">Когато е изключено, MeeTube не показва достъп до MeeTune: нито превключвателя в горната лента, нито „Отваряне в MeeTune“ в плейъра, нито прекия му път, а линковете от music.youtube.com се пускат тук</string>
+    <string name="mobile_settings_meetune_on_summary">Когато е изключено, AsarTube не показва достъп до AsarTune: нито превключвателя в горната лента, нито „Отваряне в AsarTune“ в плейъра, нито прекия му път, а линковете от music.youtube.com се пускат тук</string>
     <string name="mobile_settings_music_videos">Музикални видеоклипове</string>
     <string name="mobile_settings_music_videos_on_summary">Когато е изключено, в Начало и търсенето няма музикални видеоклипове и чипът „Музика“ липсва</string>
     <string name="mobile_settings_shorts_on_summary">Когато е изключено, никъде няма Shorts: нито раздел Shorts, ред в Начало, чипове Shorts или раздел Shorts в каналите, нито Shorts в списъците</string>
@@ -1087,7 +1087,7 @@
     <string name="mobile_settings_seek_preview_quality_default">По подразбиране</string>
     <string name="mobile_settings_seek_preview_quality_same">Като на видеоклипа</string>
     <string name="mobile_settings_background_play">Възпроизвеждане на заден план</string>
-    <string name="mobile_settings_background_play_summary">Звукът продължава, когато напуснете MeeTube или заключите екрана, и спира, когато затворите приложението с плъзгане. Когато е изключено, видеоклипът спира на пауза (песните в MeeTune продължават)</string>
+    <string name="mobile_settings_background_play_summary">Звукът продължава, когато напуснете AsarTube или заключите екрана, и спира, когато затворите приложението с плъзгане. Когато е изключено, видеоклипът спира на пауза (песните в AsarTune продължават)</string>
     <string name="mobile_offline_mode">Офлайн</string>
     <string name="mobile_history_search_hint">Търсене в историята</string>
     <string name="mobile_history_search_empty">Няма нищо в историята ви за „%1$s“</string>
@@ -1127,7 +1127,7 @@
     <string name="mobile_settings_solid_summary">Ленти, бутони, менюта и панели в плътни цветове, без нищо да прозира. Работи с режим OG и без него</string>
 
     <!-- issue #757 -->
-    <string name="mobile_settings_links">Отваряне на линкове от YouTube в MeeTube</string>
+    <string name="mobile_settings_links">Отваряне на линкове от YouTube в AsarTube</string>
     <string name="mobile_settings_links_on">Включено. Линковете от YouTube в други приложения се отварят тук</string>
     <string name="mobile_settings_links_some">Включено за %1$d от %2$d адреса. Докоснете, за да добавите останалите</string>
     <string name="mobile_settings_links_off">Изключено. Докоснете и добавете всички адреси. Ако приложението YouTube още ги отваря, изключете и неговите поддържани линкове</string>

@@ -20,7 +20,7 @@
     <string name="profile_kind_normal">Normal</string>
     <string name="profile_kind_normal_summary">Kendi ana sayfası, geçmişi, aramaları ve ayarları</string>
     <string name="profile_kind_kids">Çocuk</string>
-    <string name="profile_kind_kids_summary">Shorts, yorumlar, canlı sohbet ve MeeTune yok. Kısıtlı Mod yetişkinlere yönelik videoların çoğunu gizler ama YouTube bazılarını kaçırabilir.</string>
+    <string name="profile_kind_kids_summary">Shorts, yorumlar, canlı sohbet ve AsarTune yok. Kısıtlı Mod yetişkinlere yönelik videoların çoğunu gizler ama YouTube bazılarını kaçırabilir.</string>
     <string name="profile_kind_student">Öğrenci</string>
     <string name="profile_kind_student_summary">Ana sayfa akışı, Shorts ve önerilen videolar yok. Arama, abonelikler ve oynatma listeleri kalır.</string>
     <string name="profile_kind_incognito_summary">Boş başlar ve çıktığında her şeyi unutur</string>

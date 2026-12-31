@@ -20,7 +20,7 @@
     <string name="profile_kind_normal">Thường</string>
     <string name="profile_kind_normal_summary">Trang chủ, lịch sử, tìm kiếm và cài đặt riêng</string>
     <string name="profile_kind_kids">Trẻ em</string>
-    <string name="profile_kind_kids_summary">Không có Shorts, bình luận, trò chuyện trực tiếp hay MeeTune. Chế độ hạn chế ẩn hầu hết video người lớn, nhưng YouTube có thể bỏ sót.</string>
+    <string name="profile_kind_kids_summary">Không có Shorts, bình luận, trò chuyện trực tiếp hay AsarTune. Chế độ hạn chế ẩn hầu hết video người lớn, nhưng YouTube có thể bỏ sót.</string>
     <string name="profile_kind_student">Học tập</string>
     <string name="profile_kind_student_summary">Không có trang chủ, Shorts hay video đề xuất. Vẫn có tìm kiếm, kênh đăng ký và danh sách phát.</string>
     <string name="profile_kind_incognito_summary">Bắt đầu trống và quên mọi thứ khi bạn rời đi</string>

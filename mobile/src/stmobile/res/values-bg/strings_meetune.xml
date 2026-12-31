@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="meetune_try">Опитайте MeeTune</string>
+    <string name="meetune_try">Опитайте AsarTune</string>
     <string name="meetune_home">Начало</string>
     <string name="meetune_explore">Разглеждане</string>
     <string name="meetune_library">Библиотека</string>
     <string name="meetune_search">Търсене</string>
     <string name="meetune_search_hint">Песни, албуми, изпълнители</string>
     <string name="meetune_back">Назад</string>
-    <string name="meetune_settings">Настройки на MeeTune</string>
-    <string name="meetune_stats_hero_label">в MeeTune днес</string>
+    <string name="meetune_settings">Настройки на AsarTune</string>
+    <string name="meetune_stats_hero_label">в AsarTune днес</string>
     <string name="meetune_stats_listened">Слушано</string>
-    <string name="meetune_stats_day">%1$s: %2$s в MeeTune, %3$s слушане, %4$s песни</string>
+    <string name="meetune_stats_day">%1$s: %2$s в AsarTune, %3$s слушане, %4$s песни</string>
     <string name="meetune_sleep_idle">Таймер за заспиване · %1$d мин</string>
     <string name="meetune_sleep_running">Таймер за заспиване · %1$s</string>
     <string name="meetune_account">Акаунт и настройки</string>
     <string name="meetune_add_account">Добавяне на акаунт</string>
-    <string name="meetune_to_meetube">Назад към MeeTube</string>
+    <string name="meetune_to_meetube">Назад към AsarTube</string>
     <string name="meetune_show_all">Показване на всички</string>
     <string name="meetune_more">Още</string>
     <string name="meetune_play">Пускане</string>
@@ -27,12 +27,12 @@
     <string name="meetune_lyrics_none">Няма текст за тази песен</string>
     <string name="meetune_share">Споделяне</string>
     <string name="meetune_shuffle">Разбъркване</string>
-    <string name="meetune_widget_square">MeeTune обложка</string>
+    <string name="meetune_widget_square">AsarTune обложка</string>
     <string name="meetune_widget_square_desc">Обложката на песента с контролите ѝ</string>
-    <string name="meetune_widget_pill">MeeTune лента</string>
+    <string name="meetune_widget_pill">AsarTune лента</string>
     <string name="meetune_widget_pill_desc">Тънка лента с песента и бутон за разбъркване</string>
     <string name="meetune_set_widgets">Приспособления</string>
-    <string name="meetune_widgets_note">Задръжте началния екран, докоснете „Приспособления“ и изберете MeeTube, за да добавите „MeeTune обложка“ или „MeeTune лента“. Когато нищо не свири, те показват последната ви песен на пауза там, където сте я спрели.</string>
+    <string name="meetune_widgets_note">Задръжте началния екран, докоснете „Приспособления“ и изберете AsarTube, за да добавите „AsarTune обложка“ или „AsarTune лента“. Когато нищо не свири, те показват последната ви песен на пауза там, където сте я спрели.</string>
     <string name="meetune_mood">Намерете настроението си</string>
     <string name="meetune_because_played">Защото слушахте</string>
     <string name="meetune_error">Няма връзка с YouTube Music.</string>
@@ -53,12 +53,12 @@
     <string name="meetune_filter_artists">Изпълнители</string>
     <string name="meetune_filter_playlists">Плейлисти</string>
     <string name="meetune_set_customize">Персонализиране</string>
-    <string name="meetune_set_brand_name">Името MeeTune до логото</string>
+    <string name="meetune_set_brand_name">Името AsarTune до логото</string>
     <string name="meetune_set_brand_name_summary">Ако е изключено, в ъгъла на Начало се вижда само сърцето</string>
-    <string name="meetune_link_meetube">MeeTube →</string>
-    <string name="meetune_link_meetune">MeeTune →</string>
-    <string name="meetune_home_hint">Докоснете иконата, за да преминете към MeeTune</string>
-    <string name="meetune_meetube_hint">Докоснете иконата, за да преминете към MeeTube</string>
+    <string name="meetune_link_meetube">AsarTube →</string>
+    <string name="meetune_link_meetune">AsarTune →</string>
+    <string name="meetune_home_hint">Докоснете иконата, за да преминете към AsarTune</string>
+    <string name="meetune_meetube_hint">Докоснете иконата, за да преминете към AsarTube</string>
     <string name="meetune_cached">Кеширани песни</string>
     <string name="meetune_cached_summary">Слушайте без мрежа</string>
     <string name="meetune_local">Музика от телефона</string>
@@ -69,7 +69,7 @@
     <string name="meetune_lrc_folder">Текстове за музиката от телефона</string>
     <string name="meetune_lrc_folder_summary">Изберете папката с песните си, за да могат да се четат .lrc файловете с текстовете им. Текстовете в самите музикални файлове се показват и без това</string>
     <string name="meetune_lrc_folder_set">Файловете с текстове в тази папка ще се показват с песните си</string>
-    <string name="meetune_storage_songs">Песни на MeeTune (в кеша)</string>
+    <string name="meetune_storage_songs">Песни на AsarTune (в кеша)</string>
     <plurals name="meetune_storage_songs_value">
         <item quantity="one">%1$s · %2$d песен</item>
         <item quantity="other">%1$s · %2$d песни</item>
@@ -142,10 +142,10 @@
     <string name="meetune_save_sign_in">Влезте, за да запазвате музика в библиотеката си</string>
     <string name="meetune_save_failed">Библиотеката ви не можа да се промени</string>
     <!-- MeeTune's Equalizer -->
-    <string name="meetune_eq">Еквалайзер на MeeTune</string>
+    <string name="meetune_eq">Еквалайзер на AsarTune</string>
     <string name="meetune_eq_sound">Звук</string>
     <string name="meetune_eq_off">Изключено</string>
-    <string name="meetune_eq_note">Оформя звука на песните от MeeTune в самото приложение, преди да стигне до телефона. Видеоклиповете в MeeTube запазват своя звук.</string>
+    <string name="meetune_eq_note">Оформя звука на песните от AsarTune в самото приложение, преди да стигне до телефона. Видеоклиповете в AsarTube запазват своя звук.</string>
     <string name="meetune_eq_dynamic">Динамично</string>
     <string name="meetune_eq_manual">Ръчно</string>
     <string name="meetune_eq_tone">Тембър</string>
@@ -182,7 +182,7 @@
     <string name="meetune_eq_system">Системен еквалайзер</string>
     <string name="meetune_eq_system_summary">Собственият панел на телефона</string>
     <string name="meetune_eq_system_none">Този телефон няма панел с еквалайзер</string>
-    <string name="meetune_eq_system_note">Работи след този на MeeTune, върху звука на телефона. Ако използвате и двата, се прилагат и двата.</string>
+    <string name="meetune_eq_system_note">Работи след този на AsarTune, върху звука на телефона. Ако използвате и двата, се прилагат и двата.</string>
     <!-- The song menu (a song's three dots): YouTube Music's, on MeeTube's frosted glass. -->
     <string name="meetune_dislike">Нехаресване</string>
     <string name="meetune_liked_done">Добавено към харесаните ви песни</string>
@@ -218,7 +218,7 @@
     <string name="meetune_mini_like">Харесване в миниплейъра</string>
     <string name="meetune_mini_like_summary">Сърцето до паузата в лентата с песента. Ако е изключено, остава само бутонът за пускане и пауза</string>
     <string name="meetune_player_style">Стил на плейъра</string>
-    <string name="meetune_player_style_meetune">Стил MeeTune</string>
+    <string name="meetune_player_style_meetune">Стил AsarTune</string>
     <string name="meetune_player_style_glacier">Стил Glacier</string>
     <string name="meetune_player_style_glastic">Стил Glastic Glacier</string>
     <string name="meetune_cust_player">Плейър</string>
@@ -226,7 +226,7 @@
     <string name="meetune_cust_player_shows">Какво показва</string>
     <string name="meetune_cust_player_buttons">Долни бутони</string>
     <string name="meetune_cust_brand">Име и шрифт</string>
-    <string name="meetune_cust_brand_summary">Името MeeTune в Начало, надписът му и шрифтът на приложението</string>
+    <string name="meetune_cust_brand_summary">Името AsarTune в Начало, надписът му и шрифтът на приложението</string>
     <string name="meetune_cust_home">Начало и миниплейър</string>
     <string name="meetune_cust_home_summary">Бързо избиране, сърцето в лентата с песента, икона на началния екран</string>
     <string name="meetune_cust_effects">Ефекти</string>
@@ -246,28 +246,28 @@
     <string name="meetune_open_artist">Отваряне на изпълнителя</string>
     <string name="meetune_song_info">Информация за песента</string>
     <string name="meetune_karaoke">Караоке</string>
-    <string name="meetune_karaoke_name">MeeTune AI Караоке</string>
-    <string name="meetune_karaoke_beta">MeeTune AI Караоке (бета)</string>
+    <string name="meetune_karaoke_name">AsarTune AI Караоке</string>
+    <string name="meetune_karaoke_beta">AsarTune AI Караоке (бета)</string>
     <string name="meetune_karaoke_beta_detail">%1$s · Бета</string>
-    <string name="meetune_karaoke_on_snack">MeeTune AI Караоке е включено. Вокалите се премахват, песента ще започне след малко</string>
+    <string name="meetune_karaoke_on_snack">AsarTune AI Караоке е включено. Вокалите се премахват, песента ще започне след малко</string>
     <string name="meetune_karaoke_preparing">Вокалите се премахват…</string>
     <string name="meetune_karaoke_off_snack">Караокето е изключено</string>
     <string name="meetune_karaoke_off_title">Да се изключи ли караокето?</string>
     <string name="meetune_karaoke_off_message">Песента отново ще свири с вокалите.</string>
     <string name="meetune_karaoke_off_action">Изключване</string>
     <string name="meetune_karaoke_download">Изтегляне, %1$d МБ</string>
-    <string name="meetune_karaoke_download_message">За да премахва вокалите, MeeTune изтегля веднъж модела YkAI (%1$d МБ). Той работи на телефона ви и нищо не се качва. MeeTune AI Караоке е бета версия и може да не премахне всеки глас.\n\nМожете да изтриете модела YkAI по всяко време от настройките на MeeTune.</string>
-    <string name="meetune_karaoke_downloading_snack">MeeTune AI Караоке се изтегля</string>
-    <string name="meetune_karaoke_still_downloading">MeeTune AI Караоке още се изтегля</string>
-    <string name="meetune_karaoke_download_failed">Изтеглянето на MeeTune AI Караоке не бе успешно. Проверете връзката си и опитайте отново</string>
-    <string name="meetune_karaoke_load_failed">MeeTune AI Караоке не можа да се стартира. Опитайте отново</string>
-    <string name="meetune_karaoke_note">MeeTune AI Караоке работи на телефона ви. Нищо не се качва. Включете го от менюто на плейъра.</string>
+    <string name="meetune_karaoke_download_message">За да премахва вокалите, AsarTune изтегля веднъж модела YkAI (%1$d МБ). Той работи на телефона ви и нищо не се качва. AsarTune AI Караоке е бета версия и може да не премахне всеки глас.\n\nМожете да изтриете модела YkAI по всяко време от настройките на AsarTune.</string>
+    <string name="meetune_karaoke_downloading_snack">AsarTune AI Караоке се изтегля</string>
+    <string name="meetune_karaoke_still_downloading">AsarTune AI Караоке още се изтегля</string>
+    <string name="meetune_karaoke_download_failed">Изтеглянето на AsarTune AI Караоке не бе успешно. Проверете връзката си и опитайте отново</string>
+    <string name="meetune_karaoke_load_failed">AsarTune AI Караоке не можа да се стартира. Опитайте отново</string>
+    <string name="meetune_karaoke_note">AsarTune AI Караоке работи на телефона ви. Нищо не се качва. Включете го от менюто на плейъра.</string>
     <string name="meetune_karaoke_not_downloaded">Не е изтеглено, %1$d МБ</string>
     <string name="meetune_karaoke_model">Модел YkAI</string>
-    <string name="meetune_karaoke_model_hint">AI моделът, който премахва вокалите за MeeTune AI Караоке. Изтегля се веднъж, работи на телефона ви и можете да го изтриете оттук по всяко време.</string>
+    <string name="meetune_karaoke_model_hint">AI моделът, който премахва вокалите за AsarTune AI Караоке. Изтегля се веднъж, работи на телефона ви и можете да го изтриете оттук по всяко време.</string>
     <string name="meetune_karaoke_downloaded">Изтеглено</string>
     <string name="meetune_karaoke_delete_label">Изтриване на модела YkAI</string>
-    <string name="meetune_karaoke_delete_message">Да се изтрие ли моделът YkAI? MeeTune AI Караоке се изключва, докато не го изтеглите отново.</string>
+    <string name="meetune_karaoke_delete_message">Да се изтрие ли моделът YkAI? AsarTune AI Караоке се изключва, докато не го изтеглите отново.</string>
     <string name="meetune_karaoke_delete_failed">Караокето не можа да се изтрие. Опитайте отново</string>
     <string name="meetune_info_title">Заглавие</string>
     <string name="meetune_info_artist">Изпълнител</string>
@@ -294,7 +294,7 @@
     <string name="meetune_crossfade">Плавно преливане</string>
     <string name="meetune_crossfade_off">Изключено</string>
     <string name="meetune_crossfade_seconds">%1$d сек</string>
-    <string name="meetune_automix">MeeTuneMix</string>
+    <string name="meetune_automix">AsarTuneMix</string>
     <string name="meetune_automix_summary">Преливане като от диджей: следващата песен влиза в ритъм, с темпо, изравнено с текущата, и после плавно се връща към своето. Използва времето от „Плавно преливане“ или 8 сек, ако то е изключено</string>
     <string name="meetune_crossfade_note">Краят на песента прелива в следващата. Важи за песни от автоматично пускане, опашка или повтаряне, но не и когато възпроизвеждането спира след песента</string>
     <string name="meetune_loudness">Изравняване на силата на звука</string>
@@ -304,12 +304,12 @@
     <string name="meetune_skip_silence">Пропускане на тишината</string>
     <string name="meetune_skip_silence_summary">Пропуска тихите части на песните</string>
     <string name="meetune_play_closed">Продължаване след затваряне</string>
-    <string name="meetune_play_closed_summary">Песента и опашката след нея продължават, когато премахнете MeeTube от скорошните приложения. Когато е изключено, музиката спира заедно с приложението</string>
+    <string name="meetune_play_closed_summary">Песента и опашката след нея продължават, когато премахнете AsarTube от скорошните приложения. Когато е изключено, музиката спира заедно с приложението</string>
     <string name="meetune_smooth_switch">Плавна смяна на песните</string>
     <string name="meetune_lyrics_line">Текст над лентата с песента</string>
     <string name="meetune_lyrics_line_summary">Редът, който се пее в момента, над лентата с песента. Ако е изключено, текстът е на едно докосване от бутона „Текст“</string>
     <string name="meetune_word_lyrics">Текст дума по дума</string>
-    <string name="meetune_word_lyrics_summary">Всяка дума светва, когато се изпее, ако текстът има време за думите. Ако е изключено, целият ред светва наведнъж. Важи и за текстовете в MeeTube</string>
+    <string name="meetune_word_lyrics_summary">Всяка дума светва, когато се изпее, ако текстът има време за думите. Ако е изключено, целият ред светва наведнъж. Важи и за текстовете в AsarTube</string>
     <string name="meetune_smooth_switch_summary">Когато прескочите, върнете или изберете друга песен, текущата плавно заглъхва, а следващата се усилва</string>
     <string name="meetune_bit_perfect">Bit-perfect USB DAC</string>
     <string name="meetune_bit_perfect_summary">При включен USB DAC песните стигат до него непроменени, със собствената си честота на семплиране, без миксера на Android. Важи от следващата песен. За чист сигнал оставете еквалайзера равен, пространствения звук изключен и силата на звука на 100%</string>
@@ -349,10 +349,10 @@
         <item>Изпяваният ред сияе в цвета на обложката</item>
         <item>Редовете избледняват, колкото по-далеч са от изпявания</item>
     </string-array>
-    <string name="meetune_smooth_switch_hint">Песните се сменят бавно? Изключете „Плавна смяна на песните“ в настройките на MeeTune</string>
+    <string name="meetune_smooth_switch_hint">Песните се сменят бавно? Изключете „Плавна смяна на песните“ в настройките на AsarTune</string>
     <string name="meetune_speed_dial_summary">„Слушайте отново“ в Начало като страници с квадратни плочки, по девет наведнъж</string>
     <string name="meetune_home_shortcut">Добавяне към началния екран</string>
-    <string name="meetune_home_shortcut_summary">Икона на MeeTune, която отваря направо MeeTune. Има я и в менюто, когато задържите иконата на MeeTube.</string>
+    <string name="meetune_home_shortcut_summary">Икона на AsarTune, която отваря направо AsarTune. Има я и в менюто, когато задържите иконата на AsarTube.</string>
     <string name="meetune_set_playback">Възпроизвеждане</string>
     <string name="meetune_stream_high">Високо</string>
     <string name="meetune_stream_high_summary">Най-добрият звук, който песента има, до около 160 kbps</string>
@@ -457,7 +457,7 @@
     <string name="meetune_exported">Библиотеката е експортирана</string>
     <string name="meetune_export_failed">Файлът не можа да се запише</string>
     <string name="meetune_imported">Импортирани плейлисти: %1$d, запазени страници: %2$d</string>
-    <string name="meetune_import_failed">Този файл не е библиотека на MeeTune</string>
+    <string name="meetune_import_failed">Този файл не е библиотека на AsarTune</string>
     <string name="meetune_spotify_import">Импортиране от Spotify</string>
     <string name="meetune_spotify_import_summary">Копирайте тук плейлистите си от Spotify, съпоставени с песни от YouTube Music. Първо се влиза в Spotify</string>
     <string name="meetune_spotify_loading">Плейлистите ви от Spotify се четат</string>
@@ -479,7 +479,7 @@
     <string name="meetune_spotify_not_linked">Не е свързано. Докоснете за вход</string>
     <string name="meetune_spotify_old_webview">Страницата за вход на Spotify изисква по-нова версия на Android System WebView. Този телефон е с версия %1$d. Актуализирайте я и опитайте отново.</string>
     <string name="meetune_spotify_update_webview">Актуализиране</string>
-    <string name="meetune_addons_note">Добавките свързват MeeTune с други услуги. Те са неофициални, само четат данни и може да спрат да работят, когато услугите се променят.</string>
+    <string name="meetune_addons_note">Добавките свързват AsarTune с други услуги. Те са неофициални, само четат данни и може да спрат да работят, когато услугите се променят.</string>
     <string name="meetune_hints">Какво прави това</string>
     <!-- Android Auto (CarMediaService) -->
     <string name="meetune_car_unlike">Премахване от харесаните</string>
@@ -503,9 +503,9 @@
     <string name="meetune_car_lyrics_summary">Редът, който се пее, се показва на мястото на заглавието. Плейърът в колата има същия превключвател.</string>
     <string name="meetune_car_playlists_first">Първо вашите плейлисти</string>
     <string name="meetune_car_playlists_first_summary">В библиотеката в колата вашите плейлисти са преди харесаната музика, изтеглянията и другите постоянни плочки.</string>
-    <string name="meetune_car_note">Колата използва избраното от вас качество на стрийминга. Кажете \"Hey Google, play my liked songs on MeeTune\" (или my downloads, my recents, my mix, или някоя песен или изпълнител).</string>
-    <string name="meetune_car_show">Показване на MeeTune в Android Auto</string>
-    <string name="meetune_car_show_summary">Android Auto скрива приложенията, които не са от Google Play, докато не ги разрешите. Докоснете тук, за да отворите настройките му, превъртете надолу и докоснете „Версия“ около 10 пъти. После отворете менюто с трите точки, „Настройки за програмисти“ и включете „Неизвестни източници“. Свържете отново колата и MeeTune ще се появи при другите ви музикални приложения.</string>
+    <string name="meetune_car_note">Колата използва избраното от вас качество на стрийминга. Кажете \"Hey Google, play my liked songs on AsarTune\" (или my downloads, my recents, my mix, или някоя песен или изпълнител).</string>
+    <string name="meetune_car_show">Показване на AsarTune в Android Auto</string>
+    <string name="meetune_car_show_summary">Android Auto скрива приложенията, които не са от Google Play, докато не ги разрешите. Докоснете тук, за да отворите настройките му, превъртете надолу и докоснете „Версия“ около 10 пъти. После отворете менюто с трите точки, „Настройки за програмисти“ и включете „Неизвестни източници“. Свържете отново колата и AsarTune ще се появи при другите ви музикални приложения.</string>
     <string name="meetune_download_all_queued">Изтеглят се %1$d песни. Ще ги намерите в Библиотека &gt; Изтегляния</string>
     <string name="meetune_download_all_skipped">Изтеглят се %1$d песни. Недостъпни: %2$d.</string>
     <string name="meetune_select">Избиране</string>
@@ -517,7 +517,7 @@
     <string name="meetune_downloads_delete_body">Файловете с песните се изтриват от този телефон. Това не може да се отмени.</string>
     <string name="meetune_downloads_deleted">Изтрити изтегляния: %1$d</string>
     <string name="meetune_downloads_none_coming">Нищо не се изтегля</string>
-    <string name="meetune_discover">MeeTune Reels</string>
+    <string name="meetune_discover">AsarTune Reels</string>
     <string name="meetune_discover_summary">Прелиствайте песни, избрани за вас</string>
     <string name="meetune_discover_empty">В момента няма нищо за откриване. Проверете връзката си и опитайте отново.</string>
     <string name="meetune_discover_next">Следваща песен</string>
@@ -558,7 +558,7 @@
     <string name="meetune_min_no_handle">Скриване на дръжката на плейъра</string>
     <string name="meetune_filter_addons">Добавки</string>
     <string name="meetune_sources">Източници на музика</string>
-    <string name="meetune_sources_note">Поставете линка на добавка, за да пускате музика от собствен сървър или друг източник. Добавките за BitChord работят тук. Песните, които добавката има, се пускат от нея, а всичко останало е от YouTube Music. Някои добавки носят и текстове или информация за песните. Докоснете добавка, за да видите настройките ѝ. MeeTune няма собствени източници, затова добавяйте само такива, на които имате доверие: те виждат какво търсите и слушате.</string>
+    <string name="meetune_sources_note">Поставете линка на добавка, за да пускате музика от собствен сървър или друг източник. Добавките за BitChord работят тук. Песните, които добавката има, се пускат от нея, а всичко останало е от YouTube Music. Някои добавки носят и текстове или информация за песните. Докоснете добавка, за да видите настройките ѝ. AsarTune няма собствени източници, затова добавяйте само такива, на които имате доверие: те виждат какво търсите и слушате.</string>
     <string name="meetune_source_add">Добавяне на източник</string>
     <string name="meetune_source_add_summary">Поставете линк на добавка</string>
     <string name="meetune_source_add_button">Добавяне</string>

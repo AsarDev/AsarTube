@@ -19,7 +19,7 @@
     <string name="profile_kind_normal">Běžný</string>
     <string name="profile_kind_normal_summary">Vlastní domovská stránka, historie, hledání a nastavení</string>
     <string name="profile_kind_kids">Dětský</string>
-    <string name="profile_kind_kids_summary">Bez Shorts, komentářů, živého chatu a MeeTune. Omezený režim skryje většinu videí pro dospělé, ale YouTube může některá přehlédnout.</string>
+    <string name="profile_kind_kids_summary">Bez Shorts, komentářů, živého chatu a AsarTune. Omezený režim skryje většinu videí pro dospělé, ale YouTube může některá přehlédnout.</string>
     <string name="profile_kind_student">Studentský</string>
     <string name="profile_kind_student_summary">Bez videí na domovské stránce, Shorts a navrhovaných videí. Hledání, odběry a playlisty zůstanou.</string>
     <string name="profile_kind_incognito_summary">Začíná prázdný a po opuštění vše zapomene</string>

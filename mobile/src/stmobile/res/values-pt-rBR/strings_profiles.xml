@@ -20,7 +20,7 @@
     <string name="profile_kind_normal">Normal</string>
     <string name="profile_kind_normal_summary">Com página inicial, histórico, pesquisas e configurações próprios</string>
     <string name="profile_kind_kids">Infantil</string>
-    <string name="profile_kind_kids_summary">Sem Shorts, comentários, chat ao vivo ou MeeTune. O Modo restrito esconde a maioria dos vídeos adultos, mas o YouTube pode deixar passar alguns.</string>
+    <string name="profile_kind_kids_summary">Sem Shorts, comentários, chat ao vivo ou AsarTune. O Modo restrito esconde a maioria dos vídeos adultos, mas o YouTube pode deixar passar alguns.</string>
     <string name="profile_kind_student">Estudante</string>
     <string name="profile_kind_student_summary">Sem página inicial, Shorts ou vídeos sugeridos. Busca, inscrições e playlists continuam.</string>
     <string name="profile_kind_incognito_summary">Começa vazio e esquece tudo quando você sai dele</string>

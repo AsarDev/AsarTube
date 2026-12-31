@@ -8,13 +8,13 @@
     <string name="setup_next">Siguiente</string>
     <string name="setup_finish">Empezar a ver</string>
     <string name="setup_done">Listo</string>
-    <string name="setup_welcome_title">Te damos la bienvenida a MeeTube</string>
+    <string name="setup_welcome_title">Te damos la bienvenida a AsarTube</string>
     <string name="setup_welcome_text">Un minuto y la app queda lista para ti y tu teléfono.</string>
     <string name="setup_welcome_perf">Efectos adecuados para este teléfono</string>
     <string name="setup_welcome_look">Tema, color y diseño</string>
     <string name="setup_welcome_watch">Saltos, Shorts y reproducción en segundo plano</string>
     <string name="setup_perf_title">A la medida de tu teléfono</string>
-    <string name="setup_perf_text">MeeTube revisó tu teléfono y eligió los efectos que debería mover con fluidez. Puedes elegir otro nivel.</string>
+    <string name="setup_perf_text">AsarTube revisó tu teléfono y eligió los efectos que debería mover con fluidez. Puedes elegir otro nivel.</string>
     <string name="setup_perf_note">Puedes cambiar cada efecto más tarde en Ajustes.</string>
     <string name="setup_spec_gb">%1$d GB</string>
     <string name="setup_spec_ghz">%1$s GHz</string>
@@ -36,7 +36,7 @@
     <string name="setup_watch_text">Activa lo que te guste. Todo esto también está en Ajustes.</string>
     <string name="setup_shorts">Mostrar Shorts</string>
     <string name="setup_shorts_text">Si lo desactivas, no habrá Shorts en ninguna parte de la app</string>
-    <string name="setup_background_text">El sonido sigue al salir de MeeTube o bloquear la pantalla</string>
+    <string name="setup_background_text">El sonido sigue al salir de AsarTube o bloquear la pantalla</string>
     <string name="setup_account_title">Ya casi está</string>
     <string name="setup_account_text">Todo esto es opcional. Toca lo que quieras.</string>
     <string name="setup_account_note">También puedes iniciar sesión o permitir esto más tarde.</string>
@@ -49,8 +49,8 @@
     <string name="setup_blur">Desenfoque esmerilado</string>
     <string name="setup_blur_summary">Lo que hay detrás de las barras y los botones se ve desenfocado. Desactivado: un tinte liso, mucho más ligero en un teléfono lento</string>
     <string name="setup_music_title">Tu reproductor de música</string>
-    <string name="setup_music_text">MeeTune reproduce tu música. Elige cuánto muestra su reproductor y su estilo.</string>
-    <string name="setup_music_note">Cada botón y barra tiene su propio interruptor en los ajustes de MeeTune.</string>
+    <string name="setup_music_text">AsarTune reproduce tu música. Elige cuánto muestra su reproductor y su estilo.</string>
+    <string name="setup_music_note">Cada botón y barra tiene su propio interruptor en los ajustes de AsarTune.</string>
     <string name="setup_player_minimal">Mínimo</string>
     <string name="setup_player_minimal_text">Solo la portada, la canción y sus controles. Sin barra de volumen ni detalles de la canción</string>
     <string name="setup_player_essentials">Esencial</string>

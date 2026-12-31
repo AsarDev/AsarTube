@@ -40,10 +40,10 @@ public class MeeTuneWidget extends AppWidgetProvider {
     public static class Pill extends MeeTuneWidget {
     }
 
-    private static final String ACTION_PREVIOUS = "io.yash.meetube.meetune.widget.PREVIOUS";
-    private static final String ACTION_PLAY_PAUSE = "io.yash.meetube.meetune.widget.PLAY_PAUSE";
-    private static final String ACTION_NEXT = "io.yash.meetube.meetune.widget.NEXT";
-    private static final String ACTION_SHUFFLE = "io.yash.meetube.meetune.widget.SHUFFLE";
+    private static final String ACTION_PREVIOUS = "com.asartube.app.meetune.widget.PREVIOUS";
+    private static final String ACTION_PLAY_PAUSE = "com.asartube.app.meetune.widget.PLAY_PAUSE";
+    private static final String ACTION_NEXT = "com.asartube.app.meetune.widget.NEXT";
+    private static final String ACTION_SHUFFLE = "com.asartube.app.meetune.widget.SHUFFLE";
     /** The look the widgets came with, as MeeTube's own. */
     static final int DEFAULT_GLASS = 63;
 

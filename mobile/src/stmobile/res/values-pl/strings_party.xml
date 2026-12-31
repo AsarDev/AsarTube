@@ -15,7 +15,7 @@
     <string name="party_code_hint">Kod lub link</string>
     <string name="party_bad_code">To nie jest kod imprezy. Kod ma sześć liter i cyfr.</string>
     <string name="party_share">Udostępnij link</string>
-    <string name="party_share_text">Oglądaj i słuchaj ze mną w MeeTube: %1$s</string>
+    <string name="party_share_text">Oglądaj i słuchaj ze mną w AsarTube: %1$s</string>
     <string name="party_end">Zakończ imprezę</string>
     <string name="party_leave">Opuść imprezę</string>
     <string name="party_connecting">Łączenie…</string>

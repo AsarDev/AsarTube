@@ -35,7 +35,7 @@ import com.liskovsoft.youtubeapi.service.YouTubeSignInService;
  */
 public final class ReportForm {
     private static final String NEW_ISSUE = "https://github.com/AsarDev/AsarTube/issues/new";
-    private static final String APP = "MeeTube (phone or tablet)";
+    private static final String APP = "AsarTube (phone or tablet)";
 
     private ReportForm() {
     }
@@ -100,7 +100,7 @@ public final class ReportForm {
             });
             dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v -> {
                 ClipboardManager clipboard = (ClipboardManager) activity.getSystemService(Context.CLIPBOARD_SERVICE);
-                clipboard.setPrimaryClip(ClipData.newPlainText("MeeTube report", read.get().markdown()));
+                clipboard.setPrimaryClip(ClipData.newPlainText("AsarTube report", read.get().markdown()));
                 MessageHelpers.showMessage(activity, R.string.mobile_report_copied);
             });
         });
@@ -135,7 +135,7 @@ public final class ReportForm {
         }
 
         String summary() {
-            return "MeeTube " + version + " · " + device
+            return "AsarTube " + version + " · " + device
                     + (signedIn == null ? "" : " · " + ("Yes".equals(signedIn) ? "signed in" : "signed out"))
                     + " · " + network;
         }
@@ -200,7 +200,7 @@ public final class ReportForm {
             } else {
                 b.appendQueryParameter("what", body);
                 if (!extra.isEmpty()) b.appendQueryParameter("why", extra);
-                if (details != null) b.appendQueryParameter("extra", "MeeTube " + details.version + ", " + details.device);
+                if (details != null) b.appendQueryParameter("extra", "AsarTube " + details.version + ", " + details.device);
             }
             return b.build().toString();
         }
@@ -210,7 +210,7 @@ public final class ReportForm {
             StringBuilder out = new StringBuilder("## ").append(fullTitle()).append("\n\n").append(body).append('\n');
             if (!extra.isEmpty()) out.append('\n').append(extra).append('\n');
             if (details != null) {
-                out.append("\n---\n**Environment**\n- App: MeeTube ").append(details.version)
+                out.append("\n---\n**Environment**\n- App: AsarTube ").append(details.version)
                         .append("\n- Device: ").append(details.device).append("\n- Network: ").append(details.network);
                 if (details.signedIn != null) out.append("\n- Signed in: ").append(details.signedIn);
                 out.append('\n');

@@ -14,7 +14,7 @@
     <string name="party_code_hint">Код або посилання</string>
     <string name="party_bad_code">Це не код спільного сеансу. Він складається із шести літер і цифр.</string>
     <string name="party_share">Надіслати посилання</string>
-    <string name="party_share_text">Дивіться й слухайте разом зі мною в MeeTube: %1$s</string>
+    <string name="party_share_text">Дивіться й слухайте разом зі мною в AsarTube: %1$s</string>
     <string name="party_end">Завершити спільний сеанс</string>
     <string name="party_leave">Вийти зі спільного сеансу</string>
     <string name="party_connecting">Підключення…</string>

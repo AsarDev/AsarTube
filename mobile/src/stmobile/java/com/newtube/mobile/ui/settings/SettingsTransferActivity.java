@@ -168,7 +168,7 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
     }
 
     private static String fileName(int scope) {
-        String what = scope == SCOPE_MEETUNE ? "MeeTune" : scope == SCOPE_BOTH ? "MeeTube_MeeTune" : "MeeTube";
+        String what = scope == SCOPE_MEETUNE ? "AsarTune" : scope == SCOPE_BOTH ? "AsarTube_AsarTune" : "AsarTube";
         return what + "_settings_" + new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date()) + ".json";
     }
 
@@ -276,7 +276,7 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
     /** Writes an imported file's settings; anything not on the allowlists is ignored. */
     private static void apply(Activity activity, JSONObject root) throws JSONException {
         if (!FORMAT.equals(root.optString("format"))) {
-            throw new JSONException("not a MeeTube settings file");
+            throw new JSONException("not an AsarTube settings file");
         }
         JSONObject meetune = root.optJSONObject(MEETUNE);
         if (meetune != null) {

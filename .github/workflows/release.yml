@@ -72,29 +72,20 @@ jobs:
           NAME: ${{ steps.meta.outputs.name }}
         run: |
           # Fails unless the tag, build.gradle and CHANGELOG.md agree on the version.
-          python3 tools/update_manifest.py --tag "$TAG" --dist dist --out dist/meetube.json
-          # Release notes: which APK to pick, then this version's CHANGELOG.md section without its heading.
+          python3 tools/update_manifest.py --tag "$TAG" --dist dist --out dist/asartube.json
+          # Release notes: download table for arm64-v8a, then this version's CHANGELOG.md section.
           awk -v h="## $NAME" '$0 == h {on=1; next} on && /^## / {exit} on' CHANGELOG.md > changes.md
           test -s changes.md
-          url="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/MeeTube_${TAG#v}"
-          # MeeTube TV ships from yashoncode/meetube-tv under tv-vX.Y.Z tags: the newest non-beta one's universal APK.
-          tv_repo=yashoncode/meetube-tv
-          tv=$(gh release list --repo "$tv_repo" --exclude-pre-releases --limit 100 --json tagName \
-            --jq '[.[].tagName | select(startswith("tv-v"))][0] // empty')
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/AsarTube_${TAG#v}"
           {
             echo "### Download"
             echo
-            echo "| Your phone | APK |"
+            echo "| Architecture | APK |"
             echo "| :-- | :-- |"
-            echo "| **Most phones** | [arm64-v8a](${url}_arm64-v8a.apk) |"
-            echo "| **Low end phones** (older or 32-bit) | [armeabi-v7a](${url}_armeabi-v7a.apk) |"
-            echo "| **Universal** (not sure? this one works on all) | [universal](${url}_universal.apk) |"
-            if [ -n "$tv" ]; then
-              echo "| **TV** (Android TV, Google TV, Fire TV) | [universal](https://github.com/$tv_repo/releases/download/$tv/MeeTubeTV_${tv#tv-v}_universal.apk) |"
-            fi
+            echo "| **arm64-v8a** | [AsarTube_${TAG#v}_arm64-v8a.apk](${url}_arm64-v8a.apk) |"
             echo
             cat changes.md
           } > notes.md
-          gh release create "$TAG" dist/* --title "MeeTube $NAME" --notes-file notes.md --target "$GITHUB_SHA"
+          gh release create "$TAG" dist/* --title "AsarTube $NAME" --notes-file notes.md --target "$GITHUB_SHA" --latest
           # A release made with this token never fires release: published elsewhere, so start Badges ourselves.
           gh workflow run badges.yml --ref main || echo "::warning::could not start the Badges workflow"

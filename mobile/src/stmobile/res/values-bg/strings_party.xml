@@ -16,7 +16,7 @@
     <string name="party_code_hint">Код или линк</string>
     <string name="party_bad_code">Това не е код за парти. Кодът има шест букви и цифри.</string>
     <string name="party_share">Споделяне на линка</string>
-    <string name="party_share_text">Гледайте и слушайте с мен в MeeTube: %1$s</string>
+    <string name="party_share_text">Гледайте и слушайте с мен в AsarTube: %1$s</string>
     <string name="party_end">Край на партито</string>
     <string name="party_leave">Напускане на партито</string>
     <string name="party_connecting">Свързване…</string>

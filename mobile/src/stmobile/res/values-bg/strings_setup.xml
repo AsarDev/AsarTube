@@ -8,13 +8,13 @@
     <string name="setup_next">Напред</string>
     <string name="setup_finish">Начало на гледането</string>
     <string name="setup_done">Готово</string>
-    <string name="setup_welcome_title">Добре дошли в MeeTube</string>
+    <string name="setup_welcome_title">Добре дошли в AsarTube</string>
     <string name="setup_welcome_text">Само минута и приложението е настроено за вас и телефона ви.</string>
     <string name="setup_welcome_perf">Ефекти, подходящи за този телефон</string>
     <string name="setup_welcome_look">Тема, цвят и оформление</string>
     <string name="setup_welcome_watch">Пропускане, Shorts и възпроизвеждане на заден план</string>
     <string name="setup_perf_title">Настроено за вашия телефон</string>
-    <string name="setup_perf_text">MeeTube провери телефона ви и избра ефектите, които би трябвало да работят плавно. Можете да изберете друго ниво.</string>
+    <string name="setup_perf_text">AsarTube провери телефона ви и избра ефектите, които би трябвало да работят плавно. Можете да изберете друго ниво.</string>
     <string name="setup_perf_note">По-късно можете да промените всеки ефект в Настройки.</string>
     <string name="setup_spec_gb">%1$d ГБ</string>
     <string name="setup_spec_ghz">%1$s ГХц</string>
@@ -36,7 +36,7 @@
     <string name="setup_watch_text">Включете каквото харесвате. Всичко това го има и в Настройки.</string>
     <string name="setup_shorts">Показване на Shorts</string>
     <string name="setup_shorts_text">Ако е изключено, никъде в приложението няма Shorts</string>
-    <string name="setup_background_text">Звукът продължава, когато излезете от MeeTube или заключите екрана</string>
+    <string name="setup_background_text">Звукът продължава, когато излезете от AsarTube или заключите екрана</string>
     <string name="setup_account_title">Почти сте готови</string>
     <string name="setup_account_text">Тук нищо не е задължително. Докоснете каквото искате.</string>
     <string name="setup_account_note">Можете да влезете или да разрешите тези неща и по-късно.</string>
@@ -49,8 +49,8 @@
     <string name="setup_blur">Матирано размазване</string>
     <string name="setup_blur_summary">Това, което е зад лентите и бутоните, прозира размазано. Изключено: обикновен оттенък, много по-лек за по-бавен телефон</string>
     <string name="setup_music_title">Вашият музикален плейър</string>
-    <string name="setup_music_text">MeeTune пуска музиката ви. Изберете колко неща да показва плейърът и стила му.</string>
-    <string name="setup_music_note">Всеки бутон и лента имат собствен превключвател в настройките на MeeTune.</string>
+    <string name="setup_music_text">AsarTune пуска музиката ви. Изберете колко неща да показва плейърът и стила му.</string>
+    <string name="setup_music_note">Всеки бутон и лента имат собствен превключвател в настройките на AsarTune.</string>
     <string name="setup_player_minimal">Минимално</string>
     <string name="setup_player_minimal_text">Само обложката, песента и контролите ѝ. Без лента за сила на звука и подробности за песента</string>
     <string name="setup_player_essentials">Най-важното</string>

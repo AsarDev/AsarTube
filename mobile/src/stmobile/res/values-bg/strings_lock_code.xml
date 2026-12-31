@@ -14,10 +14,10 @@
     <string name="meetune_lock_code_digits">Използване на %1$s цифри</string>
     <string name="meetune_lock_code_no_recovery">Този телефон няма заключване на екрана, затова забравен код не може да се възстанови.</string>
     <string name="meetune_lock_code_forgot">Забравен код?</string>
-    <string name="meetune_lock_code_forgot_title">Премахване на кода на MeeTune</string>
+    <string name="meetune_lock_code_forgot_title">Премахване на кода на AsarTune</string>
     <string name="meetune_lock_code_forgot_text">Отключете със заключването на екрана на телефона.</string>
     <string name="meetune_lock_code_fingerprint">Използване на отпечатък</string>
-    <string name="meetune_lock_code_fingerprint_title">Отключване на MeeTune</string>
+    <string name="meetune_lock_code_fingerprint_title">Отключване на AsarTune</string>
     <string name="meetune_lock_code_use_code">Използване на код</string>
     <string name="meetune_lock_code_delete">Изтриване</string>
     <string name="meetune_lock_code_cancel">Отказ</string>

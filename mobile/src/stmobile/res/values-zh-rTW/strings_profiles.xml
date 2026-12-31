@@ -20,7 +20,7 @@
     <string name="profile_kind_normal">一般</string>
     <string name="profile_kind_normal_summary">有自己的首頁、觀看紀錄、搜尋和設定</string>
     <string name="profile_kind_kids">兒童</string>
-    <string name="profile_kind_kids_summary">沒有 Shorts、留言、聊天室和 MeeTune。嚴格篩選模式會隱藏大部分成人影片，但 YouTube 可能會有遺漏。</string>
+    <string name="profile_kind_kids_summary">沒有 Shorts、留言、聊天室和 AsarTune。嚴格篩選模式會隱藏大部分成人影片，但 YouTube 可能會有遺漏。</string>
     <string name="profile_kind_student">學生</string>
     <string name="profile_kind_student_summary">沒有首頁推薦、Shorts 和推薦影片。搜尋、訂閱內容和播放清單保留。</string>
     <string name="profile_kind_incognito_summary">每次從空白開始，離開時忘記一切</string>

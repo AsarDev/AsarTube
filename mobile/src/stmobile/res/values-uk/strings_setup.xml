@@ -7,13 +7,13 @@
     <string name="setup_next">Далі</string>
     <string name="setup_finish">Почати перегляд</string>
     <string name="setup_done">Готово</string>
-    <string name="setup_welcome_title">Вітаємо в MeeTube</string>
+    <string name="setup_welcome_title">Вітаємо в AsarTube</string>
     <string name="setup_welcome_text">Одна хвилина — і програму буде налаштовано для вас і вашого телефона.</string>
     <string name="setup_welcome_perf">Ефекти, підібрані для цього телефона</string>
     <string name="setup_welcome_look">Тема, колір і розташування елементів</string>
     <string name="setup_welcome_watch">Пропуск фрагментів, Shorts і фонове відтворення</string>
     <string name="setup_perf_title">Налаштовано для вашого телефона</string>
-    <string name="setup_perf_text">MeeTube перевірив ваш телефон і вибрав ефекти, які мають працювати плавно. Ви можете вибрати інший рівень.</string>
+    <string name="setup_perf_text">AsarTube перевірив ваш телефон і вибрав ефекти, які мають працювати плавно. Ви можете вибрати інший рівень.</string>
     <string name="setup_perf_note">Кожен ефект можна змінити пізніше в налаштуваннях.</string>
     <string name="setup_spec_gb">%1$d ГБ</string>
     <string name="setup_spec_ghz">%1$s ГГц</string>
@@ -35,7 +35,7 @@
     <string name="setup_watch_text">Увімкніть те, що вам подобається. Усе це також є в налаштуваннях.</string>
     <string name="setup_shorts">Показувати Shorts</string>
     <string name="setup_shorts_text">Якщо вимкнено, Shorts не відображатимуться ніде у програмі</string>
-    <string name="setup_background_text">Звук продовжує відтворюватися, коли ви виходите з MeeTube або блокуєте екран</string>
+    <string name="setup_background_text">Звук продовжує відтворюватися, коли ви виходите з AsarTube або блокуєте екран</string>
     <string name="setup_account_title">Майже готово</string>
     <string name="setup_account_text">Усе тут необов’язкове. Виберіть те, що вам потрібно.</string>
     <string name="setup_account_note">Увійти в обліковий запис або надати дозволи можна й пізніше.</string>
@@ -48,8 +48,8 @@
     <string name="setup_blur">Матове розмиття</string>
     <string name="setup_blur_summary">Вміст за панелями й кнопками видно розмитим. Якщо вимкнено, відображається суцільний колір, що значно зменшує навантаження на повільніший телефон</string>
     <string name="setup_music_title">Ваш музичний плеєр</string>
-    <string name="setup_music_text">MeeTune відтворює вашу музику. Виберіть, що відображає плеєр, і його стиль.</string>
-    <string name="setup_music_note">Кожна кнопка та панель має окремий перемикач у налаштуваннях MeeTune.</string>
+    <string name="setup_music_text">AsarTune відтворює вашу музику. Виберіть, що відображає плеєр, і його стиль.</string>
+    <string name="setup_music_note">Кожна кнопка та панель має окремий перемикач у налаштуваннях AsarTune.</string>
     <string name="setup_player_minimal">Мінімум</string>
     <string name="setup_player_minimal_text">Лише обкладинка, пісня та керування відтворенням. Без панелі гучності чи відомостей про пісню</string>
     <string name="setup_player_essentials">Основне</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mobile_web_signin_title">Вход в YouTube</string>
-    <string name="mobile_web_signin_privacy">Това е страница на самия Google. MeeTube никога не вижда паролата ви.</string>
+    <string name="mobile_web_signin_privacy">Това е страница на самия Google. AsarTube никога не вижда паролата ви.</string>
     <string name="mobile_web_signin_loading">Google се отваря</string>
     <string name="mobile_web_signin_finishing">Входът приключва</string>
     <string name="mobile_web_signin_failed">Входът в YouTube не можа да приключи. Проверете връзката си и опитайте отново.</string>
@@ -13,7 +13,7 @@
     <string name="mobile_web_signin_google">Вход с Google</string>
     <string name="mobile_web_signin_not_now">Не сега</string>
     <string name="mobile_web_signin_sign_out">Изход от уеб входа в YouTube?</string>
-    <string name="mobile_web_signin_sign_out_confirm">Ще трябва да влезете отново, за да изпращате съобщения в чата на живо. Текущият ви вход в MeeTube остава непроменен.</string>
+    <string name="mobile_web_signin_sign_out_confirm">Ще трябва да влезете отново, за да изпращате съобщения в чата на живо. Текущият ви вход в AsarTube остава непроменен.</string>
     <string name="mobile_web_signin_sign_out_failed">Изходът не бе успешен. Опитайте отново.</string>
     <string name="mobile_web_signin_signed_out">Излязохте от уеб входа в YouTube</string>
     <string name="mobile_web_signin_add">Добавяне на уеб акаунт</string>

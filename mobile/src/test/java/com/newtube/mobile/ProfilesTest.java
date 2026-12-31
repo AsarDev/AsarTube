@@ -96,7 +96,7 @@ public class ProfilesTest {
 
     @Test
     public void anAddedProfileHasItsOwnSettings() {
-        String defaults = "io.yash.meetube_preferences";
+        String defaults = "com.asartube.app_preferences";
         for (String name : Arrays.asList(defaults, "newtube_downloads", "meetune", "last_session", "meetube_profiles")) {
             assertEquals(name, ProfileSettings.file(name)); // the main profile keeps its files
         }

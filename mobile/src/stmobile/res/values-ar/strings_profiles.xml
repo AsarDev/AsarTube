@@ -20,7 +20,7 @@
     <string name="profile_kind_normal">عادي</string>
     <string name="profile_kind_normal_summary">له صفحته الرئيسية وسجلّه وعمليات بحثه وإعداداته</string>
     <string name="profile_kind_kids">أطفال</string>
-    <string name="profile_kind_kids_summary">بلا Shorts أو تعليقات أو دردشة مباشرة أو MeeTune. يُخفي وضع تقييد المحتوى معظم فيديوهات البالغين، لكن قد يفوت YouTube بعضها.</string>
+    <string name="profile_kind_kids_summary">بلا Shorts أو تعليقات أو دردشة مباشرة أو AsarTune. يُخفي وضع تقييد المحتوى معظم فيديوهات البالغين، لكن قد يفوت YouTube بعضها.</string>
     <string name="profile_kind_student">طالب</string>
     <string name="profile_kind_student_summary">بلا صفحة رئيسية أو Shorts أو فيديوهات مقترحة. يبقى البحث والاشتراكات وقوائم التشغيل.</string>
     <string name="profile_kind_incognito_summary">يبدأ فارغًا وينسى كل شيء عند الخروج منه</string>

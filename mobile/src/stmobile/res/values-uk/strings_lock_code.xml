@@ -10,10 +10,10 @@
     <string name="meetune_lock_code_digits">Використовувати %1$s цифр</string>
     <string name="meetune_lock_code_no_recovery">На цьому телефоні немає блокування екрана, тому відновити забутий код доступу неможливо.</string>
     <string name="meetune_lock_code_forgot">Забули код доступу?</string>
-    <string name="meetune_lock_code_forgot_title">Видалити код доступу MeeTune</string>
+    <string name="meetune_lock_code_forgot_title">Видалити код доступу AsarTune</string>
     <string name="meetune_lock_code_forgot_text">Розблокуйте за допомогою блокування екрана телефону.</string>
     <string name="meetune_lock_code_fingerprint">Використати відбиток пальця</string>
-    <string name="meetune_lock_code_fingerprint_title">Розблокувати MeeTune</string>
+    <string name="meetune_lock_code_fingerprint_title">Розблокувати AsarTune</string>
     <string name="meetune_lock_code_use_code">Використати код доступу</string>
     <string name="meetune_lock_code_delete">Видалити</string>
     <string name="meetune_lock_code_cancel">Скасувати</string>

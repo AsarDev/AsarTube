@@ -29,17 +29,15 @@ REPO = "AsarDev/AsarTube"
 # x86_64 and anything else get the universal APK (arm64-v8a + armeabi-v7a), the README's "not sure"
 # file: x86_64 devices run it through ARM translation. One without translation had no release APK
 # to install in the first place (the x86 one runs only where 32-bit x86 is also supported).
-ABIS = ["arm64-v8a", "armeabi-v7a", "x86"]
+ABIS = ["arm64-v8a"]
 SKIP_SECTIONS = re.compile(r"still limited|behind the scenes|todav[ií]a limitad|sigue limitad|entre bastidores",
                            re.IGNORECASE)
 MAX_LINES_PER_VERSION = 6
-BRAND = re.compile(r"\bMee(?:Tune|Tube)\w*")  # MeeTune, MeeTuneMix, MeeTube: never translated
+BRAND = re.compile(r"\b(?:Asar|Mee)(?:Tune|Tube)\w*")  # AsarTune, AsarTube, MeeTune, MeeTube: never translated
 # The last line of the newest version's notes in the update sheet and "What's new".
 SUPPORT_LINES = {
-    "en": "If MeeTube makes your day a little better, please consider buying me a coffee (sudo brew coffee in About). "
-          "It keeps the updates coming. No pressure at all, thank you for being here ❤️",
-    "es": "Si MeeTube te alegra un poco el día, considera invitarme a un café (sudo brew coffee en Acerca de). "
-          "Así siguen llegando las actualizaciones. Sin ninguna presión, gracias por estar aquí ❤️",
+    "en": "Thanks for using AsarTube! ❤️",
+    "es": "¡Gracias por usar AsarTube! ❤️",
 }
 
 
@@ -175,15 +173,15 @@ def main():
     base = f"https://github.com/{REPO}/releases/download/{args.tag}"
     package = {}
     for abi in ABIS:
-        apk = f"MeeTube_{name}_{abi}.apk"
+        apk = f"AsarTube_{name}_{abi}.apk"
         if (dist / apk).is_file():
             package[f"downloadUrlList_{abi}"] = [f"{base}/{apk}"]
             package[f"downloadSize_{abi}"] = (dist / apk).stat().st_size
-    universal = f"MeeTube_{name}_universal.apk"
-    if not (dist / universal).is_file():
-        sys.exit(f"{universal} is missing from {dist}")
-    package["downloadUrlList"] = [f"{base}/{universal}"]
-    package["downloadSize"] = (dist / universal).stat().st_size
+    primary_apk = f"AsarTube_{name}_arm64-v8a.apk"
+    if not (dist / primary_apk).is_file():
+        sys.exit(f"{primary_apk} is missing from {dist}")
+    package["downloadUrlList"] = [f"{base}/{primary_apk}"]
+    package["downloadSize"] = (dist / primary_apk).stat().st_size
 
     manifest = {"package": package}
     for version in list(english)[:args.versions]:
