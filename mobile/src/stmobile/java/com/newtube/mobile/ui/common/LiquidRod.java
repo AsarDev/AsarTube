@@ -34,12 +34,18 @@ final class LiquidRod {
     private float mBlur;
     private float mX;
     private float mY;
+    private float mAlpha = 1f;
 
     LiquidRod(int kind, boolean light, float density) {
         mNode = new RenderNode(kind == BAR ? "NewTubePlus liquid bar" : "NewTubePlus liquid tab");
         mKind = kind;
         mLight = light;
         mDp = density;
+    }
+
+    void setAlpha(float alpha) {
+        mAlpha = Math.max(0f, Math.min(1f, alpha));
+        mNode.setAlpha(mAlpha);
     }
 
     void draw(@NonNull Canvas canvas, @NonNull RectF box, float blur, @NonNull Consumer<Canvas> behind) {
@@ -105,11 +111,12 @@ final class LiquidRod {
         } else {
             mFillPaint.setColor(mLight ? 0x80FFFFFF : 0x24FFFFFF);
         }
+        mFillPaint.setAlpha(Math.round(mFillPaint.getAlpha() * mAlpha));
         canvas.drawRoundRect(left, top, right, bottom, r, r, mFillPaint);
         canvas.restoreToCount(save);
 
         // NewTube_Plus additive 45/225 glint rim highlight
         NewTubeLiquidGlass.drawRim(canvas, mRimPaint, left, top, right, bottom,
-                NewTubeLiquidGlass.RIM_DP * mDp, 1f, !mLight);
+                NewTubeLiquidGlass.RIM_DP * mDp, mAlpha, !mLight);
     }
 }
