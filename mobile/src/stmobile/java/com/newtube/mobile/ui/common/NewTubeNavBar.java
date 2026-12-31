@@ -30,8 +30,8 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 public final class NewTubeNavBar {
     /** Fixed bar height matching NewTube_Plus's stock M2 BottomNavigationView row (56dp). */
     public static final int BAR_HEIGHT_DP = 56;
-    /** Tight, balanced bottom gap above both gesture bars and 3-button navigation bars. */
-    public static final int NAV_GAP_DP = 6;
+    /** Balanced bottom gap above both gesture bars and 3-button navigation bars. */
+    public static final int NAV_GAP_DP = 12;
 
     // Exact shteeeb/NewTube_Plus scroll-tuck constants.
     private static final float NAV_COMPACT_WIDTH = 0.62f;

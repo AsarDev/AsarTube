@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.20** Asar](#3920-asar) | 2026-12-31 | Slightly higher floating nav bar gap (12dp) for cleaner spacing on both gesture and 3-button nav |
 | [**3.9.19** Asar](#3919-asar) | 2026-12-31 | Exact NewTube_Plus scroll-tuck everywhere (including You tab & MeeTune), YouTube-style launch splash that waits for Home preload |
 | [**3.9.18** Asar](#3918-asar) | 2026-12-31 | Smoother downward nav scroll-tuck, lag-free Settings scrolling, true 144Hz display mode support |
 | [**3.9.17** Asar](#3917-asar) | 2026-12-31 | Scroll-tuck nav bar, uniform edge-to-edge thumbs, no slide-left back, Trace launch default, removed OG Mode, 4 new spinners, keep Short on tab switch, direct Zoom toggle |
@@ -80,6 +81,14 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.20 Asar
+*2026-12-31*
+
+### 🛠️ Changed
+- **Slightly raised floating nav bar gap:** Adjusted `NewTubeNavBar.NAV_GAP_DP` from `6dp` to `12dp` so both the full and scrolled compact pill sit cleanly with balanced spacing above gesture bars and 3-button navigation bars across all 5 screens.
+
+---
 
 ## 3.9.19 Asar
 *2026-12-31*
