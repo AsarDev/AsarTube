@@ -137,7 +137,7 @@
     <string name="mobile_settings_about">关于</string>
     <string name="mobile_settings_coffee">请我喝杯咖啡</string>
     <string name="mobile_settings_coffee_summary">如果你喜欢 AsarTube 并想支持它</string>
-    <string name="mobile_settings_coffee_url">https://buymeacoffee.com/yashwynth</string>
+    <string name="mobile_settings_coffee_url">https://github.com/AsarDev/AsarTube</string>
     <string name="mobile_settings_language">语言</string>
     <string name="mobile_settings_country">地区</string>
     <string name="mobile_settings_start_screen">启动界面</string>
@@ -791,7 +791,7 @@
     <string name="mobile_settings_coffee_russia">俄罗斯</string>
     <string name="mobile_settings_coffee_russia_summary">俄罗斯用户请用 Boosty</string>
     <string name="mobile_settings_coffee_upi_label">UPI ID</string>
-    <string name="mobile_settings_coffee_upi_id">yashwynth@slc</string>
+    <string name="mobile_settings_coffee_upi_id"></string>
     <string name="mobile_settings_coffee_copy">复制</string>
     <string name="mobile_settings_coffee_copied">UPI ID 已复制</string>
     <string name="mobile_settings_coffee_qr">UPI 二维码</string>

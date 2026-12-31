@@ -287,8 +287,6 @@ public final class SettingsPages {
         rows.add(icon(R.drawable.ic_about_gavel, SettingsRow.action(context.getString(R.string.about_license),
                 context.getString(R.string.about_license_name),
                 page -> Utils.openLinkExt(page.requireContext(), context.getString(R.string.about_license_url)))));
-        rows.add(SettingsRow.custom(context.getString(R.string.mobile_about_tv_title), SettingsPages::tvTeaser));
-        rows.add(SettingsRow.custom(context.getString(R.string.mobile_about_desktop_title), SettingsPages::desktopTeaser));
 
         return new Page(context.getString(R.string.about_app, context.getString(R.string.app_name)), rows);
     }
@@ -305,38 +303,35 @@ public final class SettingsPages {
             if (Build.VERSION.SDK_INT >= 26 && page instanceof SettingsPageFragment) {
                 ((SettingsPageFragment) page).openPage(TV_INSTALL);
             } else {
-                Utils.openLinkExt(context, "https://github.com/yashoncode/meetube-tv");
+                Utils.openLinkExt(context, "https://github.com/AsarDev/AsarTube");
             }
         });
         card.findViewById(R.id.about_tv_repo).setOnClickListener(v ->
-                Utils.openLinkExt(context, "https://github.com/yashoncode/meetube-tv"));
+                Utils.openLinkExt(context, "https://github.com/AsarDev/AsarTube"));
         TiltParallax.attach((android.view.ViewGroup) card, 0.6f, card.findViewById(R.id.about_tv_shot));
         return card;
     }
 
-    /** MEETUBE(about): MeeTube Desktop's banner, under MeeTube TV's card. The button opens its downloads. */
+    /** AsarTube Desktop banner. */
     private static android.view.View desktopTeaser(@NonNull android.view.ViewGroup parent, @NonNull SettingsAdapter.Listener page) {
         Context context = parent.getContext();
         android.view.View card = android.view.LayoutInflater.from(context).inflate(R.layout.item_mobile_about_desktop, parent, false);
         card.findViewById(R.id.about_desktop_banner).setClipToOutline(true);
         card.findViewById(R.id.about_desktop_banner).setOnClickListener(v ->
-                Utils.openLinkExt(context, "https://github.com/yashoncode/meetube-desktop"));
+                Utils.openLinkExt(context, "https://github.com/AsarDev/AsarTube"));
         card.findViewById(R.id.about_desktop_get).setOnClickListener(v ->
-                Utils.openLinkExt(context, "https://github.com/yashoncode/meetube-desktop/releases/latest"));
+                Utils.openLinkExt(context, "https://github.com/AsarDev/AsarTube/releases/latest"));
         TiltParallax.attach((android.view.ViewGroup) card, 0.6f);
         return card;
     }
 
-    /** MEETUBE(about): an About row's icon, in the same glass bead as the top level's. */
+    /** An About row's icon, in the same glass bead as the top level's. */
     private static SettingsRow icon(@androidx.annotation.DrawableRes int icon, SettingsRow row) {
         row.icon = icon;
         return row;
     }
 
-    /**
-     * MEETUBE(about): who makes MeeTube - the GitHub photo, name and handle (each opens the profile),
-     * the coffee pill, and Star, Share and Send log as glass buttons.
-     */
+    /** Creator card at the top of About (AsarDev). */
     private static android.view.View aboutCard(@NonNull android.view.ViewGroup parent, @NonNull SettingsAdapter.Listener page) {
         Context context = parent.getContext();
         android.view.View card = android.view.LayoutInflater.from(context)
@@ -347,12 +342,11 @@ public final class SettingsPages {
         }
         card.findViewById(R.id.about_avatar).setContentDescription(context.getString(R.string.mobile_about_made_by,
                 context.getString(R.string.mobile_about_dev_name)));
-        card.findViewById(R.id.about_coffee).setOnClickListener(v -> CoffeeSheet.show(context));
+        card.findViewById(R.id.about_coffee).setVisibility(android.view.View.GONE);
         card.findViewById(R.id.about_star).setOnClickListener(v -> AboutShareRows.star(context));
         card.findViewById(R.id.about_share).setOnClickListener(v -> AboutShareRows.share(context));
         card.findViewById(R.id.about_log).setOnClickListener(v -> com.newtube.mobile.ui.common.ReportForm.show(context));
-        ((android.widget.TextView) card.findViewById(R.id.about_terminal)).setText(androidx.core.text.HtmlCompat.fromHtml(
-                context.getString(R.string.mobile_about_coffee_note), androidx.core.text.HtmlCompat.FROM_HTML_MODE_LEGACY));
+        card.findViewById(R.id.about_terminal).setVisibility(android.view.View.GONE);
         // A view animation, not an animator: it only runs while the card is drawn.
         android.view.animation.AlphaAnimation blink = new android.view.animation.AlphaAnimation(1f, 0f);
         blink.setDuration(1060);

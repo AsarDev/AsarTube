@@ -650,9 +650,9 @@
     <string name="mobile_update_notify_text">AsarTube %1$s 已发布，点按查看更新内容</string>
     <string name="mobile_update_notify_love">用爱和几个不眠之夜打造。如果 AsarTube 让你的日子好了一点点，一杯咖啡 ☕ 能让它继续下去。不强求 ❤️</string>
     <string name="mobile_about_repo_url">https://github.com/AsarDev/AsarTube</string>
-    <string name="mobile_about_dev_name">Yashwanth</string>
-    <string name="mobile_about_dev_handle">github.com/yashoncode</string>
-    <string name="mobile_about_dev_url">https://github.com/yashoncode</string>
+    <string name="mobile_about_dev_name">AsarDev</string>
+    <string name="mobile_about_dev_handle">github.com/AsarDev</string>
+    <string name="mobile_about_dev_url">https://github.com/AsarDev</string>
     <string name="mobile_about_made_by">由 %1$s 制作</string>
     <string name="mobile_about_star_short">Star</string>
     <string name="mobile_about_share_short">分享</string>
@@ -675,7 +675,7 @@
     <string name="mobile_report_copied">报告已复制</string>
     <string name="mobile_report_no_browser">没有可打开 GitHub 的浏览器</string>
     <string name="mobile_about_creator">作者</string>
-    <string name="mobile_about_coffee_note">&lt;font color=#FF5F56&gt;●&lt;/font&gt; &lt;font color=#FFBD2E&gt;●&lt;/font&gt; &lt;font color=#27C93F&gt;●&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font color=#4ADE80&gt;$&lt;/font&gt; meetube --thank-you&lt;br&gt;&lt;font color=#E6EDF3&gt;&amp;#160;&amp;#160;ads: 0 | sponsors: skipped&lt;/font&gt;&lt;br&gt;&lt;font color=#8B949E&gt;// built at 3am on pure caffeine&lt;br&gt;// refill? totally optional :)&lt;/font&gt;</string>
+    <string name="mobile_about_coffee_note">&lt;font color=#FF5F56&gt;●&lt;/font&gt; &lt;font color=#FFBD2E&gt;●&lt;/font&gt; &lt;font color=#27C93F&gt;●&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font color=#4ADE80&gt;$&lt;/font&gt; asartube --info&lt;br&gt;&lt;font color=#E6EDF3&gt;&amp;#160;&amp;#160;ads: 0 | sponsors: skipped&lt;/font&gt;&lt;br&gt;&lt;font color=#8B949E&gt;// built at 3am on pure caffeine&lt;br&gt;// refill? totally optional :)&lt;/font&gt;</string>
     <string name="mobile_about_coffee_cta">sudo brew coffee</string>
     <string name="mobile_stats_today">今天</string>
     <string name="mobile_stats_hero_label">今天在 AsarTube 中</string>
@@ -696,7 +696,7 @@
     <string name="mobile_about_tv_text">你在这里喜欢的一切，现在搬上大屏幕。玻璃侧边栏、在各自卡片中发光的 Shorts、用验证码登录。沙发在呼唤你。</string>
     <string name="mobile_about_tv_button">安装到我的电视</string>
     <string name="mobile_about_tv_repo">⭐ 在 GitHub 上给它 Star，或自行下载 APK</string>
-    <string name="mobile_about_tv_repo_url">github.com/yashoncode/meetube-tv</string>
+    <string name="mobile_about_tv_repo_url">github.com/AsarDev/AsarTube</string>
     <string name="mobile_about_tv_shot">电视上的 AsarTube TV 首页</string>
     <string name="mobile_about_desktop_text">在电脑上使用 AsarTube，支持 Windows、Linux 和 Mac。目前是测试版，遇到问题请告诉我。</string>
     <string name="mobile_about_desktop_button">下载到我的电脑</string>

@@ -47,10 +47,10 @@ public final class NavTabs {
     private static final String KEY_TOP_BAR_PINNED = "top_bar_pinned";
     private static final String KEY_SHORTS_NAV = "shorts_nav";
     private static final String KEY_LIBRARY_ORDER = "library_order";
-    // MEETUBE(you order): section ids and account playlists share one Library order.
+    // Section ids and account playlists share one Library order.
     private static final List<String> DEFAULT_LIBRARY_ORDER = Arrays.asList(
-            String.valueOf(MediaGroup.TYPE_SUBSCRIPTIONS), String.valueOf(VideoDownloads.SECTION_ID), "WL", "LL",
-            String.valueOf(MediaGroup.TYPE_USER_PLAYLISTS), String.valueOf(MediaGroup.TYPE_MY_VIDEOS),
+            String.valueOf(VideoDownloads.SECTION_ID), "WL", "LL",
+            String.valueOf(MediaGroup.TYPE_USER_PLAYLISTS),
             String.valueOf(MediaGroup.TYPE_PLAYBACK_QUEUE), String.valueOf(MediaGroup.TYPE_NOTIFICATIONS),
             String.valueOf(MediaGroup.TYPE_BLOCKED_CHANNELS));
     /** The bar as it was before the tabs could be picked. */
@@ -230,9 +230,9 @@ public final class NavTabs {
         prefs(context).edit().putInt(KEY_SCROLL_CIRCLES, circles).apply();
     }
 
-    /** MEETUBE(issue #181): the top pills stay while a feed scrolls; off (default) they slide away like the bottom bar. */
+    /** Top pills stay pinned while a feed scrolls; on (locked) by default. */
     public static boolean topBarAlwaysShown(Context context) {
-        return prefs(context).getBoolean(KEY_TOP_BAR_PINNED, false);
+        return prefs(context).getBoolean(KEY_TOP_BAR_PINNED, true);
     }
 
     public static void setTopBarAlwaysShown(Context context, boolean shown) {

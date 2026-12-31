@@ -46,7 +46,7 @@ public final class Motion {
      * that just took effect under the finger (a like, a dislike).
      */
     public static void pop(android.view.View view) {
-        pop(view, 0.78f, 1.12f);
+        AtomicSpring.pop(view, 0.86f);
     }
 
     /**

@@ -74,10 +74,10 @@ public final class NavHider extends RecyclerView.OnScrollListener {
 
     private static final String PREFS = "meetube_fixed_bars";
 
-    /** MEETUBE(fixed bars): Customization > Bars, Fixed Top Bar / Fixed Nav Bar; off by default. */
+    /** Fixed Top Bar / Fixed Nav Bar; locked on by default. */
     public static boolean isFixed(android.content.Context context, boolean top) {
         return context.getApplicationContext().getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
-                .getBoolean(top ? "top" : "nav", false);
+                .getBoolean(top ? "top" : "nav", true);
     }
 
     public static void setFixed(android.content.Context context, boolean top, boolean fixed) {
@@ -113,8 +113,8 @@ public final class NavHider extends RecyclerView.OnScrollListener {
         mHidden = false;
         mBar.animate().cancel();
         if (mMorph == null || !mMorph.show()) {
-            mBar.animate().translationY(0f).alpha(1f).setDuration(DURATION_MS)
-                    .setInterpolator(new DecelerateInterpolator()).start();
+            AtomicSpring.translateYTo(mBar, 0f);
+            AtomicSpring.alphaTo(mBar, 1f);
         }
         if (mOnSlide != null) {
             mOnSlide.accept(0f);
@@ -131,8 +131,8 @@ public final class NavHider extends RecyclerView.OnScrollListener {
         float travel = mTop ? -mBar.getBottom() : mBar.getHeight() + margin;
         mBar.animate().cancel();
         if (mMorph == null || !mMorph.hide(travel)) {
-            mBar.animate().translationY(travel).alpha(0f).setDuration(DURATION_MS)
-                    .setInterpolator(new DecelerateInterpolator()).start();
+            AtomicSpring.translateYTo(mBar, travel);
+            AtomicSpring.alphaTo(mBar, 0f);
         }
         if (mOnSlide != null) {
             mOnSlide.accept(travel);

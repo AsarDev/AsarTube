@@ -6,7 +6,7 @@ No names renders all of them, into .github/assets/meetube/readme/ by default. Th
 screenshots of the six seek bar posters are the P list in poster.html; release is the changelog poster
 (link it by tag, it changes every release) and release.html#telegram the 1080x1350 Telegram one; support, tv, community and the
 buttons have their own files. Needs Chrome (or CHROME=path), Pillow and the internet (font, TV screenshot).
-The QR code in support.html is a finished drawing of https://buymeacoffee.com/yashwynth: a new link needs
+The QR code in support.html is a finished drawing of https://github.com/AsarDev/AsarTube: a new link needs
 a new one.
 """
 import argparse

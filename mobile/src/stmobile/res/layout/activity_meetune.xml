@@ -243,7 +243,7 @@
                     android:layout_height="22dp"
                     android:layout_marginEnd="8dp"
                     android:importantForAccessibility="no"
-                    android:src="@drawable/ic_meetune" />
+                    android:src="@drawable/ic_meetube_mark_default" />
 
                 <TextView
                     android:id="@+id/meetune_brand_name"

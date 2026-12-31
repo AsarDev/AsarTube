@@ -3150,11 +3150,14 @@ public class MobileBrowseActivity extends MobileActivity
                     library.add(youLibraryPlaylistRow(key));
                 }
             } else if (personal.containsKey(key)) {
+                int sectionId = personal.get(key).getId();
+                if (sectionId == MediaGroup.TYPE_MY_VIDEOS || sectionId == MediaGroup.TYPE_SUBSCRIPTIONS) {
+                    continue;
+                }
                 library.add(youSectionRow(personal.get(key), true));
             }
         }
-        // MEETUBE(issue #242): saved playlists and pinned channels right under History, on a glass
-        // card like Library's; two tiles a line so a playlist's name has room.
+        // Saved playlists and pinned channels right under History.
         if (!savedPlaylists.isEmpty()) {
             addYouGroupLabel(getString(R.string.mobile_you_saved_playlists));
             addYouSectionRows(savedPlaylists, 2);
@@ -3171,48 +3174,8 @@ public class MobileBrowseActivity extends MobileActivity
 
         if (!library.isEmpty()) {
             addYouGroupLabel(getString(R.string.mobile_you_library));
-            addYouLines(library, 4); // MEETUBE(you page): small tiles, like Explore
+            addYouLines(library, 4);
         }
-
-        if (!explore.isEmpty()) {
-            addYouGroupLabel(getString(R.string.mobile_you_explore));
-            addYouSectionRows(explore, 4);
-        }
-
-        // MEETUBE(you page): a small pill in the accent's gradient at the very bottom, straight to the
-        // support cards (About stays in Settings).
-        float dp = getResources().getDisplayMetrics().density;
-        int accent = com.newtube.mobile.ui.common.Accent.index(this);
-        int from = com.newtube.mobile.ui.common.Accent.START[accent];
-        int to = com.newtube.mobile.ui.common.Accent.END[accent];
-        // Light accents (Honey, Pearl, a pale custom one) take dark words, the rest white.
-        int ink = androidx.core.graphics.ColorUtils.calculateLuminance(from) > 0.5 ? 0xFF1C1C1E : 0xFFFFFFFF;
-        android.graphics.drawable.GradientDrawable fill = new android.graphics.drawable.GradientDrawable(
-                android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT, new int[] {from, to});
-        fill.setCornerRadius(100 * dp);
-        TextView support = new TextView(this);
-        support.setText(R.string.mobile_you_support);
-        support.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 11);
-        support.setTextColor(ink);
-        support.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        support.setBackground(new android.graphics.drawable.RippleDrawable(
-                android.content.res.ColorStateList.valueOf(0x33FFFFFF), fill, null));
-        android.graphics.drawable.Drawable heart = getDrawable(R.drawable.ic_meetune_heart_filled).mutate();
-        heart.setTint(ink);
-        heart.setBounds(0, 0, Math.round(12 * dp), Math.round(12 * dp));
-        support.setCompoundDrawablesRelative(heart, null, null, null);
-        support.setCompoundDrawablePadding(Math.round(5 * dp));
-        support.setGravity(android.view.Gravity.CENTER);
-        support.setPadding(Math.round(11 * dp), Math.round(5 * dp), Math.round(13 * dp), Math.round(5 * dp));
-        support.setElevation(2 * dp);
-        support.setStateListAnimator(android.animation.AnimatorInflater.loadStateListAnimator(this, R.animator.press_3d));
-        support.setOnClickListener(v -> com.newtube.mobile.ui.settings.CoffeeSheet.show(this));
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.gravity = android.view.Gravity.CENTER_HORIZONTAL;
-        params.topMargin = Math.round(28 * dp);
-        params.bottomMargin = Math.round(14 * dp);
-        mYouRows.addView(support, params);
     }
 
     /** The last built You rows' inputs; null until the first build. */

@@ -75,7 +75,7 @@ final class TvInstall {
     private static final String TAG = "TvInstall";
     private static final String LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK";
     // MeeTube TV has its own repo since 1.1.1; its tv-vX.Y.Z tags and MeeTubeTV_X.Y.Z_<abi>.apk names stayed.
-    private static final String RELEASES = "https://api.github.com/repos/yashoncode/meetube-tv/releases?per_page=30";
+    private static final String RELEASES = "https://api.github.com/repos/AsarDev/AsarTube/releases?per_page=30";
     private static final AtomicBoolean INSTALLING = new AtomicBoolean();
     private final Context mContext;
     private final View mRoot;
@@ -421,7 +421,7 @@ final class TvInstall {
                     throw new IOException(((InstallResult.Failure) result).getReason());
                 }
                 phase = 3;
-                AdbShellResponse launch = dadb.shell("monkey -p io.yash.meetube.tv -c android.intent.category.LAUNCHER 1");
+                AdbShellResponse launch = dadb.shell("monkey -p com.asartube.tv -c android.intent.category.LAUNCHER 1");
                 if (launch.getExitCode() != 0) throw new IOException(launch.getOutput());
                 status(R.string.mobile_settings_tv_done, 100);
             }
