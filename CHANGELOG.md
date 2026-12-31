@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.14** Asar](#3914-asar) | 2026-12-31 | New official AsarTube and AsarTune logos everywhere |
 | [**3.9.13** Asar](#3913-asar) | 2026-12-31 | Permanently removed Gemini API key and Ask about video feature |
 | [**3.9.12** Asar](#3912-asar) | 2026-12-31 | Removed Party completely; animated Meedot with red circular ring on You tab profile icon |
 | [**3.9.11** Asar](#3911-asar) | 2026-12-31 | Fixed gesture & 3-button nav gap, instant Shorts, edge-to-edge 16:9 thumbs, Recap morph on Search, top bar Liquid Glass |
@@ -74,6 +75,13 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.14 Asar
+*2026-12-31*
+
+### Changed
+- **New official AsarTube logo everywhere:** Replaced adaptive foreground, monochrome themed icon, `ic_launcher_default`, `ic_meetube_mark_default`, and all `mipmap-*` launcher icons (`mdpi`–`xxxhdpi`), matched background to `#0F0F0F`.
+- **New official AsarTune logo everywhere:** Replaced `ic_meetune.xml` with `ic_asartune_mark.png`, updated the AsarTune/MeeTune top bar, Browse switcher pill, Android Auto/CarMediaService icon, `MeeTuneSettings` brand row, and `ic_meetune_shortcut` adaptive + monochrome launcher icons.
 
 ## 3.9.13 Asar
 *2026-12-31*

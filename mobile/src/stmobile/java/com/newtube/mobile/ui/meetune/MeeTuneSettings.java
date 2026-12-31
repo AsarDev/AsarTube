@@ -1171,7 +1171,7 @@ final class MeeTuneSettings {
                             rebuild();
                         }));
         card.addView(com.newtube.mobile.ui.common.BrandLabel.preview(mActivity, "meetune",
-                MeeTune.brandLabel(mActivity), R.drawable.ic_meetune));
+                MeeTune.brandLabel(mActivity), R.drawable.ic_asartune_mark));
         row(card, R.drawable.ic_settings_font, getString(R.string.mobile_settings_brand_font),
                 com.newtube.mobile.ui.common.BrandLabel.fontName(mActivity, "meetune"), null, true,
                 v -> com.newtube.mobile.ui.common.BrandLabel.askFont(mActivity, "meetune", this::rebuild));
