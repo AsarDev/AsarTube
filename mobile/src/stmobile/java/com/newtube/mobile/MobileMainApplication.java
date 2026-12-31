@@ -1072,8 +1072,7 @@ public class MobileMainApplication extends MainApplication {
         FeedCache.init(this);
         // MEETUBE: music.youtube.com links (opened or shared) go to MeeTune.
         com.liskovsoft.smartyoutubetv2.common.app.presenters.SplashPresenter.sMusicLink =
-                (context, intent) -> com.newtube.mobile.ui.party.Party.openLink(context, intent) // MEETUBE(party)
-                        || com.newtube.mobile.ui.meetune.MeeTune.openLink(context, intent);
+                (context, intent) -> com.newtube.mobile.ui.meetune.MeeTune.openLink(context, intent);
         MediaServiceManager.instance().addAccountListener(account -> {
             Profiles.onAccount(this, account); // MEETUBE(profiles)
             FeedCache.clear();

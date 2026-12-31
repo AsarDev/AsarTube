@@ -1377,12 +1377,6 @@ public class MobilePlaybackActivity extends MobileActivity
                 lockObstacles.toArray(new View[0]), mPlayerLock, mPlayerUnlock);
         mActionsShown = getSharedPreferences(PLAYER_UI_PREFS, MODE_PRIVATE).getBoolean(KEY_ACTIONS_SHOWN, true);
         mTimeRemaining = getSharedPreferences(PLAYER_UI_PREFS, MODE_PRIVATE).getBoolean(KEY_TIME_REMAINING, false);
-        for (int id : new int[] {R.id.mobile_player_time, R.id.mobile_player_live}) { // MEETUBE(party): a long press opens it
-            findViewById(id).setOnLongClickListener(v -> {
-                com.newtube.mobile.ui.party.PartyChat.open(this);
-                return true;
-            });
-        }
         findViewById(R.id.mobile_player_time).setOnClickListener(v -> {
             mTimeRemaining = !mTimeRemaining;
             getSharedPreferences(PLAYER_UI_PREFS, MODE_PRIVATE).edit().putBoolean(KEY_TIME_REMAINING, mTimeRemaining).apply();
@@ -2309,7 +2303,6 @@ public class MobilePlaybackActivity extends MobileActivity
         mWatchShare.setOnClickListener(v -> shareCurrentVideo(false));
         mWatchShare.setOnLongClickListener(v -> shareCurrentVideo(true)); // from this second (#68)
         findViewById(R.id.mobile_watch_ask).setOnClickListener(v -> showAskSheet()); // MEETUBE(ask)
-        findViewById(R.id.mobile_watch_party).setOnClickListener(v -> com.newtube.mobile.ui.party.PartyChat.open(this));
         // Save opens the same add/remove-from-playlist sheet as gear -> More -> Save to playlist.
         mWatchSave.setOnClickListener(v -> {
             if (!WatchActionFeedback.blockIfSignedOut(this, R.string.msg_sign_in_to_save)) {
@@ -5220,7 +5213,7 @@ public class MobilePlaybackActivity extends MobileActivity
     /** MeeTune's Skip silence: its songs only, a MeeTube video always plays whole. */
     void applySkipSilence() {
         boolean skip = com.newtube.mobile.ui.meetune.MeeTuneEq.skipsSilence(
-                com.newtube.mobile.ui.meetune.MeeTune.skipSilence(this), com.newtube.mobile.ui.party.Party.isOn());
+                com.newtube.mobile.ui.meetune.MeeTune.skipSilence(this), false);
         if (mPlayer == null || mPlayer.getSkipSilenceEnabled() == skip) return;
         mPlayer.setSkipSilenceEnabled(skip);
         NetPath.log("skip-silence=" + (skip ? "on" : "off"));
@@ -5439,8 +5432,6 @@ public class MobilePlaybackActivity extends MobileActivity
                         R.string.meetune_games, () -> mMeeTune.openGames(this)),
                 new com.newtube.mobile.ui.meetune.MeeTuneSongMenu.Row(R.drawable.ic_player_sleep_timer,
                         R.string.mobile_player_sleep_timer, this::showSleepTimerSheet),
-                new com.newtube.mobile.ui.meetune.MeeTuneSongMenu.Row(R.drawable.ic_about_groups,
-                        R.string.party_title, () -> com.newtube.mobile.ui.party.PartyChat.open(this)),
                 new com.newtube.mobile.ui.meetune.MeeTuneSongMenu.Row(R.drawable.ic_player_speed,
                         R.string.mobile_player_speed, this::showSpeedSheet),
                 com.newtube.mobile.ui.meetune.MeeTuneSongMenu.karaoke(this),
@@ -7199,8 +7190,6 @@ public class MobilePlaybackActivity extends MobileActivity
                 isAutoplayOn(), this::toggleAutoplay);
         addGearRow(content, sheet, R.drawable.ic_player_sleep_timer, R.string.mobile_player_sleep_timer,
                 sleepTimerLabel(), true, this::showSleepTimerSheet);
-        addGearRow(content, sheet, R.drawable.ic_about_groups, R.string.party_title, null, true,
-                () -> com.newtube.mobile.ui.party.PartyChat.open(this));
         if (Helpers.isPictureInPictureSupported(this) && !noShortsPip()) {
             addGearRow(content, sheet, R.drawable.ic_player_pip, R.string.mobile_player_pip,
                     null, false, this::enterPipFromMenu);

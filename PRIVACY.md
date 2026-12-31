@@ -54,22 +54,7 @@ or other personal identifiers:
 Each of these can be turned off in Settings. They are operated by their
 respective projects under their own privacy policies, not by MeeTube.
 
-## 5. Party (optional)
-
-Watching or listening with friends goes through a small relay run by the
-developer on Cloudflare (`party.meetubeapp.workers.dev`). The app contacts it only
-when you start or join a party. It passes on what the host plays: the ID, title and
-artist of the video or song, the position, the speed, and whether it is playing.
-It also passes on the name you type for the party, which can be any name you like.
-Everyone in the party, and anyone who has its code, can see these.
-
-No account or token is sent. The relay keeps your name only while you are
-connected, and the last thing played until the party ends (24 hours at most), then
-deletes it. Like any web request it
-exposes your IP address to Cloudflare, and the relay uses it for a moment to
-limit abuse; it does not store or log it.
-
-## 6. Update checks
+## 5. Update checks
 
 Unless you installed MeeTube from a store that manages updates for you (such as
 F-Droid or IzzyOnDroid), the app periodically checks MeeTube's **GitHub

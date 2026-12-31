@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.12** Asar](#3912-asar) | 2026-12-31 | Removed Party completely; animated Meedot with red circular ring on You tab profile icon |
 | [**3.9.11** Asar](#3911-asar) | 2026-12-31 | Fixed gesture & 3-button nav gap, instant Shorts, edge-to-edge 16:9 thumbs, Recap morph on Search, top bar Liquid Glass |
 | [**3.9.10** Asar](#3910-asar) | 2026-12-31 | Square cards, tab names ON, back nav & Search fixes, mini 80% |
 | [**3.9.9** Asar](#399-asar) | 2026-12-31 | LiquidNav scroll-tuck, smooth Shorts, square cards & Recap morph |
@@ -72,6 +73,15 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.12 Asar
+*2026-12-31*
+
+### Changed
+- **Meedot profile icon:** Moved `Meedot` to `ui.common.Meedot` and placed it inside the You tab round profile icon with a smooth rotating red circular motion ring and pulsing halo behind it. Tapping the profile icon hops Meedot and opens Accounts.
+
+### Removed
+- **Party permanently removed:** Deleted the entire Party feature (`party-relay/`, `ui/party/`, tests, layouts, strings, Settings/MeeTune/Watch/Gear entries, and `party.meetubeapp.workers.dev` relay references).
 
 ## 3.9.11 Asar
 *2026-12-31*

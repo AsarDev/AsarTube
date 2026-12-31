@@ -105,9 +105,8 @@ public class MobilePlaybackService extends Service {
     private static final long DEMOTE_GRACE_MS = 10_000;
     private final android.os.Handler mDemoteHandler = new android.os.Handler(android.os.Looper.getMainLooper());
     private final Runnable mDemote = () -> {
-        // MEETUBE(party): Android freezes a paused app and closes its sockets, and the party was over.
-        // The same took the network from a stalled video before its retry, and it loaded until the app was opened.
-        if (com.newtube.mobile.ui.party.Party.isOn() || recovering()) {
+        // Keep network alive for a stalled video before its retry.
+        if (recovering()) {
             this.mDemoteHandler.postDelayed(this.mDemote, DEMOTE_GRACE_MS);
             return;
         }

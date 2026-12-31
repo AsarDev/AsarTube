@@ -186,7 +186,7 @@
                     android:paddingTop="16dp"
                     android:paddingBottom="12dp">
 
-                    <!-- MEETUBE(glass): the avatar sits in a frosted disc; signed out, the disc is the avatar. -->
+                    <!-- Animated Meedot inside the You tab round profile disc with rotating red ring. -->
                     <com.newtube.mobile.ui.common.GlassView
                         android:id="@+id/mobile_you_avatar_glass"
                         android:layout_width="96dp"
@@ -194,13 +194,22 @@
                         app:glassCornerRadius="48dp"
                         app:glassTint="@color/meetube_glass_button">
 
+                        <com.newtube.mobile.ui.common.Meedot
+                            android:id="@+id/mobile_you_meedot"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:clickable="false"
+                            android:contentDescription="@string/dialog_add_account"
+                            android:focusable="false" />
+
                         <ImageView
                             android:id="@+id/mobile_you_avatar"
                             android:layout_width="80dp"
                             android:layout_height="80dp"
                             android:layout_gravity="center"
                             android:contentDescription="@null"
-                            android:src="@drawable/ic_you_avatar" />
+                            android:src="@drawable/ic_you_avatar"
+                            android:visibility="gone" />
 
                     </com.newtube.mobile.ui.common.GlassView>
 

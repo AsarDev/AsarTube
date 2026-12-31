@@ -1,12 +1,14 @@
-package com.newtube.mobile.ui.party;
+package com.newtube.mobile.ui.common;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
+import android.graphics.SweepGradient;
 import android.os.SystemClock;
 import android.util.AttributeSet;
 import android.view.View;
@@ -14,34 +16,38 @@ import android.view.View;
 import androidx.annotation.Nullable;
 import androidx.core.graphics.ColorUtils;
 
-import com.newtube.mobile.ui.common.Accent;
-import com.newtube.mobile.ui.common.BatterySaver;
-import com.newtube.mobile.ui.common.Haptics;
-
 /**
- * MEETUBE(party): Meedot, the character of MeeTube and MeeTune: a pearl ball with two eyes and slim
- * headphones that floats over the party's stage. The ball has a radius of 1; every part has a place in
- * space around it, is turned with it, and is drawn back to front. So there is no model, no picture and
- * no library behind it: only this file.
+ * Meedot: the animated pearl character with two blinking eyes and slim headphones,
+ * drawn over a smooth rotating red circular motion ring inside the You tab profile icon.
  */
 public final class Meedot extends View {
     /** Waiting and looking around, moving to the music, or down that something failed. */
-    static final int IDLE = 0, DANCE = 1, SAD = 2;
+    public static final int IDLE = 0, DANCE = 1, SAD = 2;
     private static final long HOP_MS = 1_000, SAD_MS = 2_600;
     private static final int INK = 0xFF241533;
     /** Light, own and dark of one colour. */
     private static final int[] PEARL = {0xFFFFFFFF, 0xFFF4F1F7, 0xFFAFA6BC};
+    private static final int[] RING_COLORS = {
+            0x00FF1744, 0x55FF1744, 0xFFFF1744, 0xFFFF5252, 0xFFFF1744, 0x00FF1744
+    };
+    private static final float[] RING_POS = {0f, 0.25f, 0.55f, 0.78f, 0.92f, 1f};
 
     private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG), mLine = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint mRingPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint mOrbitPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Matrix mRingMatrix = new Matrix();
     private final RectF mRect = new RectF();
     private final Path mPath = new Path();
     /** The headphones, the glow and the sound wear the app's accent. */
     private final int[] mAccent;
-    private final Shader mPearl = shaded(PEARL), mCups, mGlow, mGlowEnd;
+    private final Shader mPearl = shaded(PEARL), mCups, mGlow, mGlowEnd, mRedGlow;
     private final Shader mShine = new RadialGradient(0, 0, 1, 0xF2FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP);
     private final Shader mShade = new RadialGradient(0, 0, 1, 0x59200040, 0x00200040, Shader.TileMode.CLAMP);
+    private SweepGradient mRingShader;
+    private float mRingRadius;
 
-    private int mMood = IDLE, mPeople;
+    private int mMood = IDLE;
+    private boolean mProfileRing = true;
     private long mHopAt = -HOP_MS, mSadAt = -SAD_MS;
 
     /** The turn now, and where the last place asked for came out. */
@@ -52,17 +58,25 @@ public final class Meedot extends View {
         int accent = Accent.index(context), start = Accent.START[accent], end = Accent.END[accent];
         mAccent = new int[]{ColorUtils.blendARGB(start, 0xFFFFFFFF, 0.5f), start, ColorUtils.blendARGB(start, 0xFF000000, 0.35f)};
         mCups = shaded(mAccent);
-        mGlow = glow(start, 0x73);
-        mGlowEnd = glow(end, 0x59);
+        mGlow = glow(start, 0x55);
+        mGlowEnd = glow(end, 0x44);
+        mRedGlow = glow(0xFFFF1744, 0x66);
         mLine.setStyle(Paint.Style.STROKE);
         mLine.setStrokeCap(Paint.Cap.ROUND);
-        setOnClickListener(v -> {
-            Haptics.click(v);
-            hop();
-        });
+        mRingPaint.setStyle(Paint.Style.STROKE);
+        mRingPaint.setStrokeCap(Paint.Cap.ROUND);
+        mOrbitPaint.setStyle(Paint.Style.STROKE);
+        mOrbitPaint.setStrokeCap(Paint.Cap.ROUND);
+        mOrbitPaint.setColor(0xBBFF5252);
+        if (isClickable()) {
+            setOnClickListener(v -> {
+                Haptics.click(v);
+                hop();
+            });
+        }
     }
 
-    void setMood(int mood) {
+    public void setMood(int mood) {
         if (mood == SAD) mSadAt = now();
         else if (mood != mMood) {
             if (mood == DANCE) hop();
@@ -71,13 +85,12 @@ public final class Meedot extends View {
         invalidate();
     }
 
-    /** Someone more: a hop for them. */
-    void setPeople(int count) {
-        if (count > mPeople && mPeople > 0) hop();
-        mPeople = count;
+    public void setProfileRing(boolean enabled) {
+        mProfileRing = enabled;
+        invalidate();
     }
 
-    private void hop() {
+    public void hop() {
         mHopAt = now();
         invalidate();
     }
@@ -100,10 +113,53 @@ public final class Meedot extends View {
     protected void onDraw(Canvas canvas) {
         boolean moves = BatterySaver.animationsEnabled(getContext());
         long now = now();
-        float t = moves ? now % 3_600_000 / 1000f : 0.4f;
+        float t = moves ? (now % 3_600_000) / 1000f : 0.4f;
         boolean sad = now - mSadAt < SAD_MS, dance = mMood == DANCE && !sad;
         float hop = moves ? (now - mHopAt) / (float) HOP_MS : 1;
         boolean hopping = hop < 1;
+
+        float cx = getWidth() / 2f;
+        float cy = getHeight() / 2f;
+        float minDim = Math.min(getWidth(), getHeight());
+
+        // Red circular motion animation behind Meedot.
+        if (mProfileRing && minDim > 0) {
+            float stroke = Math.max(2f, minDim * 0.048f);
+            float outerR = minDim * 0.5f - stroke * 0.75f;
+            if (mRingShader == null || Math.abs(outerR - mRingRadius) > 0.5f) {
+                mRingRadius = outerR;
+                mRingShader = new SweepGradient(cx, cy, RING_COLORS, RING_POS);
+            }
+            // Subtle pulsing red halo behind the character.
+            float pulse = 1f + 0.06f * (float) Math.sin(t * 2.6f);
+            canvas.save();
+            canvas.translate(cx, cy);
+            canvas.scale(outerR * pulse, outerR * pulse);
+            mPaint.setShader(mRedGlow);
+            mPaint.setColor(0xFFFFFFFF);
+            canvas.drawCircle(0, 0, 1f, mPaint);
+            mPaint.setShader(null);
+            canvas.restore();
+
+            // Primary rotating red sweep ring.
+            float deg = (t * 170f) % 360f;
+            mRingMatrix.setRotate(deg, cx, cy);
+            mRingShader.setLocalMatrix(mRingMatrix);
+            mRingPaint.setShader(mRingShader);
+            mRingPaint.setStrokeWidth(stroke);
+            canvas.drawCircle(cx, cy, outerR, mRingPaint);
+            mRingPaint.setShader(null);
+
+            // Counter-rotating inner red orbit arc for smooth circular motion.
+            float innerR = outerR - stroke * 1.45f;
+            if (innerR > 4f) {
+                mOrbitPaint.setStrokeWidth(Math.max(1.5f, stroke * 0.45f));
+                mRect.set(cx - innerR, cy - innerR, cx + innerR, cy + innerR);
+                float orbitStart = -(t * 115f) % 360f;
+                canvas.drawArc(mRect, orbitStart, 110f, false, mOrbitPaint);
+                canvas.drawArc(mRect, orbitStart + 180f, 70f, false, mOrbitPaint);
+            }
+        }
 
         float swing = (float) Math.sin(t * 3), yaw, pitch, roll = 0, up = (float) Math.sin(t * 1.7f) * 0.04f, squash = 0;
         if (sad) {
@@ -128,24 +184,15 @@ public final class Meedot extends View {
         mSinPitch = (float) Math.sin(pitch);
         mCosPitch = (float) Math.cos(pitch);
 
-        float unit = getHeight() * 0.23f;
+        float unit = minDim * (mProfileRing ? 0.25f : 0.23f);
         canvas.save();
-        canvas.translate(getWidth() / 2f, getHeight() * 0.46f);
+        canvas.translate(cx, cy * (mProfileRing ? 1.01f : 0.92f));
         canvas.scale(unit, unit);
-        float drift = (float) Math.sin(t * 0.5f) * 0.4f;
-        ball(canvas, -1.3f + drift, -0.4f, 3.4f, 2.6f, mGlow);
-        ball(canvas, 1.5f - drift, 0.5f, 3.2f, 2.4f, mGlowEnd);
-        if (dance) { // sound going out from it
-            for (int i = 0; i < 3; i++) {
-                float out = (t * 0.35f + i / 3f) % 1;
-                mLine.setColor(mAccent[1]);
-                mLine.setAlpha(Math.round(130 * (1 - out) * Math.min(1, out * 5)));
-                mLine.setStrokeWidth(0.03f);
-                canvas.drawCircle(0, 0, 1.1f + out * 1.9f, mLine);
-            }
-        }
+        float drift = (float) Math.sin(t * 0.5f) * 0.35f;
+        ball(canvas, -0.9f + drift, -0.3f, 2.2f, 1.8f, mGlow);
+        ball(canvas, 1.0f - drift, 0.35f, 2.0f, 1.7f, mGlowEnd);
         float shadow = 1 - up * 0.6f;
-        ball(canvas, 0, 1.45f, 0.75f * shadow, 0.1f * shadow, mShade);
+        ball(canvas, 0, 1.32f, 0.72f * shadow, 0.1f * shadow, mShade);
         canvas.translate(0, -up);
         canvas.rotate(roll);
         canvas.scale(1 - squash, 1 + squash);
@@ -155,7 +202,7 @@ public final class Meedot extends View {
         eyes(canvas, t, sad, hopping || dance && t % 7 > 5.6f);
         behindOrBefore(canvas, true);
         canvas.restore();
-        if (moves) postInvalidateOnAnimation(); // stops by itself with the sheet
+        if (moves) postInvalidateOnAnimation();
         else if (sad) postInvalidateDelayed(SAD_MS);
     }
 

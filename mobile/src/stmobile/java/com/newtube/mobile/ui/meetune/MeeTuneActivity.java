@@ -215,8 +215,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         GreetingOverlay greeting = new GreetingOverlay(this, findViewById(R.id.mobile_greet_overlay),
                 source, true, () -> push(settingsPage(MeeTuneSettings.SETTINGS)));
         brand.setOnLongClickListener(v -> {
-            if (com.newtube.mobile.ui.party.Party.isOn()) com.newtube.mobile.ui.party.PartyChat.open(this); // its outline is on the pill
-            else greeting.show();
+            greeting.show();
             return true;
         });
         mSort.setOnClickListener(v -> {
@@ -2652,7 +2651,6 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
     @Override
     protected void onResume() {
         super.onResume();
-        com.newtube.mobile.ui.playback.WatchLook.lightParty(this);
         com.newtube.mobile.ui.common.LastSession.saveMode(this, true);
         MiniPlayerBridge.registerMiniHost(this);
         if (mOfflineWatch == null) mOfflineWatch = new com.newtube.mobile.ui.common.OfflineWatch(this, this::syncOffline);
