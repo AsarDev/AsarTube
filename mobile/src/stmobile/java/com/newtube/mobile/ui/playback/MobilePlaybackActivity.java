@@ -1009,7 +1009,7 @@ public class MobilePlaybackActivity extends MobileActivity
         View decor = getWindow().getDecorView();
         View video = findViewById(R.id.mobile_player_glass);
         ViewGroup chrome = findViewById(R.id.mobile_shorts_chrome);
-        View bar = null;
+        View bar = findViewById(R.id.mobile_shorts_nav_glass);
         boolean moving = low > 0f;
         if (moving && mShortGround == null) {
             mShortGround = mVideoArea.getBackground();
@@ -9621,7 +9621,8 @@ public class MobilePlaybackActivity extends MobileActivity
             }
             return true;
         }
-        return pullToPortraitFull(event) || super.dispatchTouchEvent(event);
+        return (mShortsNav != null && mShortsNav.isShown() && mShortsLiquidNav != null && mShortsLiquidNav.onTouch(event))
+                || pullToPortraitFull(event) || super.dispatchTouchEvent(event);
     }
 
     /** MEETUBE(lock, issue #98): the fullscreen lock, and whether this touch is the unlock button's. */
@@ -9913,9 +9914,69 @@ public class MobilePlaybackActivity extends MobileActivity
     @Nullable
     private View mShortsNav;
 
-    /** MEETUBE(shorts nav): Browse's tab bar under the short, Shorts lit; another tab closes the short onto it. */
+    @Nullable
+    private com.newtube.mobile.ui.common.LiquidNav mShortsLiquidNav;
+
+    /** Unified LiquidNav floating glass bar under Shorts; tapping another tab closes the short onto it. */
     private void setupShortsNav() {
-        mShortsNav = null;
+        com.google.android.material.bottomnavigation.BottomNavigationView bar = findViewById(R.id.mobile_shorts_bottom_nav);
+        View pill = findViewById(R.id.mobile_shorts_nav_glass);
+        if (bar == null || pill == null
+                || !com.newtube.mobile.ui.browse.NavTabs.shortsNav(this)
+                || (!com.newtube.mobile.ui.browse.MobileBrowseActivity.copyNavTabs(this, bar, false, () -> { })
+                && !com.newtube.mobile.ui.browse.MobileBrowseActivity.populateColdStartShortsNav(this, bar))) {
+            mShortsNav = null;
+            if (pill != null) pill.setVisibility(View.GONE);
+            return;
+        }
+        int shorts = com.newtube.mobile.ui.browse.MobileBrowseActivity.shortsNavItemId();
+        bar.setOnItemSelectedListener(null);
+        bar.setOnItemReselectedListener(null);
+        int lit = mShortsNavLit != 0 && bar.getMenu().findItem(mShortsNavLit) != null ? mShortsNavLit : shorts;
+        if (bar.getMenu().findItem(lit) != null) {
+            bar.setSelectedItemId(lit);
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(bar, (v, insets) -> insets);
+        bar.setPadding(bar.getPaddingLeft(), bar.getPaddingTop(), bar.getPaddingRight(), 0);
+        bar.setLabelVisibilityMode(com.newtube.mobile.ui.common.UiPrefs.isNavLabels(this)
+                ? com.google.android.material.bottomnavigation.BottomNavigationView.LABEL_VISIBILITY_LABELED
+                : com.google.android.material.bottomnavigation.BottomNavigationView.LABEL_VISIBILITY_UNLABELED);
+        com.newtube.mobile.ui.common.Glass.blur(pill, findViewById(R.id.mobile_player_glass));
+        if (pill instanceof android.view.ViewGroup && mShortsLiquidNav == null) {
+            int pageBg = androidx.core.content.ContextCompat.getColor(this, R.color.mobile_color_background);
+            mShortsLiquidNav = new com.newtube.mobile.ui.common.LiquidNav(
+                    bar, (android.view.ViewGroup) pill, null, pageBg);
+            bar.setItemBackground(mShortsLiquidNav.flatPill());
+        }
+        bar.setOnItemSelectedListener(item -> {
+            onShortsNavTab(bar, item.getItemId(), shorts);
+            return false;
+        });
+        bar.setOnItemReselectedListener(item -> onShortsNavTab(bar, item.getItemId(), shorts));
+        if (mShortsNav == null) {
+            mVideoArea.getViewTreeObserver().addOnPreDrawListener(() -> {
+                float scale = mShortLow > 0f ? mVideoArea.getScaleY() : 1f;
+                float y = -mVideoArea.getTranslationY();
+                if (scale != 1f) {
+                    android.graphics.Rect at = new android.graphics.Rect(0, 0, pill.getWidth(), pill.getHeight());
+                    mVideoArea.offsetDescendantRectToMyCoords(pill, at);
+                    y = (at.exactCenterY() + y) / scale - at.exactCenterY();
+                }
+                if (pill.getTranslationY() != y || pill.getScaleY() != 1f / scale) {
+                    pill.setTranslationY(y);
+                    pill.setScaleX(1f / scale);
+                    pill.setScaleY(1f / scale);
+                }
+                return true;
+            });
+            pill.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+                if (b - t != ob - ot) {
+                    reinsetShorts();
+                }
+            });
+        }
+        pill.setVisibility(View.VISIBLE);
+        mShortsNav = pill;
     }
 
     private void onShortsNavTab(View bar, int itemId, int shorts) {

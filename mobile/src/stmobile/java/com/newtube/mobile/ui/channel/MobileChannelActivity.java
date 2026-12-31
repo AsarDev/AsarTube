@@ -1104,7 +1104,42 @@ public class MobileChannelActivity extends MobileActivity
 
     /** MEETUBE(channel nav): Browse's floating tab bar over the channel, as Search has it. None without a Browse. */
     private void setupNavPill() {
-        return;
+        View pill = findViewById(R.id.mobile_nav_glass);
+        com.google.android.material.bottomnavigation.BottomNavigationView bar = findViewById(R.id.mobile_bottom_nav);
+        if (pill == null || bar == null || !com.newtube.mobile.ui.browse.MobileBrowseActivity.copyNavTabs(
+                this, bar, false, () -> { })) {
+            return;
+        }
+        Glass.blur(pill, findViewById(R.id.mobile_channel_glass_source));
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(bar, (v, insets) -> insets);
+        if (pill instanceof android.view.ViewGroup) {
+            int pageBg = androidx.core.content.ContextCompat.getColor(this, R.color.mobile_color_background);
+            mLiquidNav = new com.newtube.mobile.ui.common.LiquidNav(
+                    bar, (android.view.ViewGroup) pill, null, pageBg);
+            bar.setItemBackground(mLiquidNav.flatPill());
+        }
+        int clearance = getResources().getDimensionPixelSize(R.dimen.meetube_nav_clearance);
+        for (RecyclerView list : new RecyclerView[] {mGrid, findViewById(R.id.mobile_channel_peek)}) {
+            list.setPadding(list.getPaddingLeft(), list.getPaddingTop(), list.getPaddingRight(), clearance);
+        }
+        ((android.view.ViewGroup.MarginLayoutParams) findViewById(R.id.mobile_mini_player).getLayoutParams())
+                .bottomMargin = clearance;
+        pill.setVisibility(View.VISIBLE);
+        com.newtube.mobile.ui.common.NavHider navHider = new com.newtube.mobile.ui.common.NavHider(pill);
+        navHider.setOnSlide(navY -> {
+            if (mMiniPlayer != null) {
+                mMiniPlayer.followNav(null, navY);
+            }
+        });
+        mGrid.addOnScrollListener(navHider);
+    }
+
+    @Nullable
+    private com.newtube.mobile.ui.common.LiquidNav mLiquidNav;
+
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent event) {
+        return (mLiquidNav != null && mLiquidNav.onTouch(event)) || super.dispatchTouchEvent(event);
     }
 
     /** MEETUBE(youtube mode): the docked tab bar, there only when the channel came from Browse. */

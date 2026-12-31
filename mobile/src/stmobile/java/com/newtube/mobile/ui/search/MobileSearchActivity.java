@@ -232,7 +232,41 @@ public class MobileSearchActivity extends MobileActivity
      * they scroll down like Browse's. None when no Browse is open to copy the tabs from.
      */
     private void setupNavPill() {
-        return;
+        View pill = findViewById(R.id.mobile_nav_glass);
+        com.google.android.material.bottomnavigation.BottomNavigationView bar = findViewById(R.id.mobile_bottom_nav);
+        if (pill == null || bar == null || !com.newtube.mobile.ui.browse.MobileBrowseActivity.copyNavTabs(
+                this, bar, () -> mGrid.smoothScrollToPosition(0))) {
+            return;
+        }
+        mNavPill = pill;
+        com.newtube.mobile.ui.common.Glass.blur(pill, findViewById(R.id.mobile_search_glass_source));
+        ViewCompat.setOnApplyWindowInsetsListener(bar, (v, insets) -> insets);
+        if (pill instanceof android.view.ViewGroup) {
+            int pageBg = androidx.core.content.ContextCompat.getColor(this, R.color.mobile_color_background);
+            mLiquidNav = new com.newtube.mobile.ui.common.LiquidNav(
+                    bar, (android.view.ViewGroup) pill, null, pageBg);
+            bar.setItemBackground(mLiquidNav.flatPill());
+        }
+        int clearance = getResources().getDimensionPixelSize(R.dimen.meetube_nav_clearance);
+        mGrid.setPadding(mGrid.getPaddingLeft(), mGrid.getPaddingTop(), mGrid.getPaddingRight(), clearance);
+        ((android.view.ViewGroup.MarginLayoutParams) findViewById(R.id.mobile_mini_player).getLayoutParams())
+                .bottomMargin = clearance;
+        com.newtube.mobile.ui.common.NavHider navHider = new com.newtube.mobile.ui.common.NavHider(pill);
+        navHider.setOnSlide(navY -> {
+            if (mMiniPlayer != null) {
+                mMiniPlayer.followNav(null, navY);
+            }
+        });
+        mGrid.addOnScrollListener(navHider);
+        showNavPill();
+    }
+
+    @Nullable
+    private com.newtube.mobile.ui.common.LiquidNav mLiquidNav;
+
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent event) {
+        return (mLiquidNav != null && mLiquidNav.onTouch(event)) || super.dispatchTouchEvent(event);
     }
 
     /** The bar is the results' only: typing has the suggestions and the keyboard there. */
@@ -317,6 +351,7 @@ public class MobileSearchActivity extends MobileActivity
         if (mNavDocked) {
             return; // MEETUBE(youtube mode): the docked bar pads for it itself
         }
+        liftBottom(findViewById(R.id.mobile_nav_glass), px, true);
         liftBottom(findViewById(R.id.mobile_mini_player), px, true);
         liftBottom(mGrid, px, false);
     }

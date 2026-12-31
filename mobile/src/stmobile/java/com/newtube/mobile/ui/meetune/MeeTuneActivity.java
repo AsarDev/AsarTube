@@ -106,6 +106,8 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
     private View mTitleSpace;
     private GlassNavBar mNavBar;
     private BottomNavigationView mNav;
+    @Nullable
+    private com.newtube.mobile.ui.common.LiquidNav mLiquidNav;
     private MobileMiniPlayerController mMiniPlayer;
     private MeeTuneMiniPill mPill;
 
@@ -135,7 +137,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         mSettings = findViewById(R.id.meetune_settings);
         mSort = findViewById(R.id.meetune_sort);
         mTitleSpace = findViewById(R.id.meetune_title_space);
-        mNav = null;
+        mNav = findViewById(R.id.meetune_nav);
 
         View source = findViewById(R.id.meetune_blur);
         mTopFrost = findViewById(R.id.meetune_top_frost);
@@ -145,7 +147,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         if (mYouTubeBar) setUpYouTubeTopBar(); // before the glass gets its source
         // The top pills sit on the top frost (glassOnGlass, as Search's): each live blur re-renders the page
         // every scroll frame, and five more of them made MeeTune scroll with ~4x Home's janky frames.
-        for (int id : new int[] {R.id.meetune_mini, R.id.meetune_mini_tab, R.id.meetune_mini_search}) {
+        for (int id : new int[] {R.id.meetune_nav_glass, R.id.meetune_mini, R.id.meetune_mini_tab, R.id.meetune_mini_search}) {
             Glass.blur(findViewById(id), source);
         }
         com.newtube.mobile.ui.common.GlassView topFrost = mTopFrost;
@@ -279,6 +281,37 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
             return true;
         });
 
+        if (mNav != null) {
+            Menu menu = mNav.getMenu();
+            menu.add(Menu.NONE, HOME, 0, R.string.meetune_home).setIcon(R.drawable.ic_nav_home);
+            menu.add(Menu.NONE, EXPLORE, 1, R.string.meetune_explore).setIcon(R.drawable.ic_meetune_explore);
+            menu.add(Menu.NONE, LIBRARY, 2, R.string.meetune_library).setIcon(R.drawable.ic_meetune_library);
+            menu.add(Menu.NONE, SEARCH, 3, R.string.meetune_search).setIcon(R.drawable.ic_mobile_search);
+            androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(mNav, (v, insets) -> insets);
+            mNav.setLabelVisibilityMode(com.newtube.mobile.ui.common.UiPrefs.isNavLabels(this)
+                    ? BottomNavigationView.LABEL_VISIBILITY_LABELED
+                    : BottomNavigationView.LABEL_VISIBILITY_UNLABELED);
+            View navGlass = findViewById(R.id.meetune_nav_glass);
+            if (navGlass instanceof android.view.ViewGroup) {
+                int pageBg = androidx.core.content.ContextCompat.getColor(this, R.color.mobile_color_background);
+                mLiquidNav = new com.newtube.mobile.ui.common.LiquidNav(
+                        mNav, (android.view.ViewGroup) navGlass, null, pageBg);
+                mNav.setItemBackground(mLiquidNav.flatPill());
+                navGlass.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> placeMiniCard());
+            }
+            mNav.setOnItemSelectedListener(item -> {
+                switchTab(item.getItemId());
+                return true;
+            });
+            mNav.setOnItemReselectedListener(item -> {
+                if (!mStack.isEmpty()) {
+                    mStack.clear();
+                    show(current(), false);
+                } else {
+                    mList.smoothScrollToPosition(0);
+                }
+            });
+        }
         mMiniPlayer = new MobileMiniPlayerController(this);
         mPill = null;
 
@@ -2505,7 +2538,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
             mTapX = event.getRawX();
             mTapY = event.getRawY();
         }
-        return (mNavBar != null && mNavBar.onTouch(event)) || super.dispatchTouchEvent(event);
+        return (mLiquidNav != null && mLiquidNav.onTouch(event)) || super.dispatchTouchEvent(event);
     }
 
     /** MEETUNE(status bar): the page runs up under the status bar, frosted there as MeeTube's Settings. */
@@ -2615,6 +2648,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         if (mYouTubeBar) {
             return;
         }
+        liftBottom(findViewById(R.id.meetune_nav_glass), px, true);
         liftBottom(mList, px, false);
         liftBottom(findViewById(R.id.meetune_suggestions), px, false);
     }
