@@ -125,7 +125,7 @@ public final class ShortsPeekPlayer {
             mPlayer = new ExoPlayer.Builder(mContext)
                     .setTrackSelector(mSelector)
                     .setLoadControl(new DefaultLoadControl.Builder()
-                            .setBufferDurationsMs(1000, 1000, 500, 500).build())
+                            .setBufferDurationsMs(1500, 3000, 250, 500).build())
                     .build();
             mPlayer.setPlayWhenReady(false); // paused: ready means the first frame is on the texture
             mPlayer.setVideoTextureView(mView);

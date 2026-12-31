@@ -2609,6 +2609,13 @@ public class MobileBrowseActivity extends MobileActivity
                 mBottomNav.setSelectedItemId(leaveTo); // a short opened from a card, not the tab
             }
         }
+        if (mNavHider != null) {
+            mNavHider.hold(false);
+            mNavHider.show();
+        }
+        if (mBottomNav != null) {
+            mBottomNav.invalidate();
+        }
         if (mCurrentSectionId == MediaGroup.TYPE_SHORTS && !mShortsLaunchPending && !mYouShowing) {
             mLeaveShortsTab.run();
         }

@@ -155,7 +155,7 @@ public final class NavStyle {
     /** The bar's frost blur in dp, the style's own: Glassy glass is clear glass, the others frost. */
     public static int blur(Context context) {
         int style = style(context);
-        int fallback = style == LIQUID ? 0 : style == GLASSY ? GLASSY_BLUR : BLUR_DEFAULT;
+        int fallback = style == LIQUID ? Math.round(NewTubeLiquidGlass.BLUR_DP) : style == GLASSY ? GLASSY_BLUR : BLUR_DEFAULT;
         return Math.max(0, Math.min(BLUR_MAX, prefs(context).getInt(KEY_BLUR + "_" + style, fallback)));
     }
 
@@ -228,8 +228,8 @@ public final class NavStyle {
                 return ThemeMode.isLight(context) ? 0x66FAFAFA : 0x66121212;
             case JELLY: // milky: mostly the pill's own colour, the page frosted faintly through
                 return ThemeMode.isLight(context) ? 0xB8F4F4F6 : 0xB81C1C1E;
-            case LIQUID: // clear: the page itself, bent
-                return ThemeMode.isLight(context) ? 0x00FAFAFA : 0x00121212;
+            case LIQUID: // NewTube_Plus exact liquid glass tint
+                return NewTubeLiquidGlass.tint(context);
             default:
                 return base;
         }
