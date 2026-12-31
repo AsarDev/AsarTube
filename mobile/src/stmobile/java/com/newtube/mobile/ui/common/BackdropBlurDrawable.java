@@ -289,7 +289,7 @@ public final class BackdropBlurDrawable extends Drawable {
             RecordingCanvas recording = node.beginRecording(width, height);
             int[] at = new int[2];
             try {
-                recording.drawColor(pageColor);
+                recording.drawColor(android.graphics.Color.TRANSPARENT);
                 recording.translate(p, p);
                 for (int i = 0; i < layers.size(); i++) {
                     View layer = layers.get(i);

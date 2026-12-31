@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.9** Asar](#399-asar) | 2026-12-31 | LiquidNav scroll-tuck, smooth Shorts, square cards & Recap morph |
 | [**3.9.8** Asar](#398-asar) | 2026-12-31 | Exact NewTube_Plus LiquidNav bar everywhere |
 | [**3.9.7** Asar](#397-asar) | 2026-12-31 | Unified LiquidNav bar |
 | [**3.9.6** Asar](#396-asar) | 2026-12-31 | Liquid Glass & Atomic Spring |
@@ -69,6 +70,19 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.9 Asar
+
+_2026-12-31_
+
+### 🛠️ Changed & Fixed
+- Improved Home feed **LiquidNav** scroll-tuck responsiveness (`18dp` trigger + `requestLayout()` + `unified_liquid_nav_v2` default reset).
+- Fixed **Shorts** tab nav animation jerk by letting `LiquidNav`'s full glide complete before opening Shorts.
+- Fixed black edge behind the **Home** tab on the Shorts Liquid Glass bar (transparent layer clear in `BackdropBlurDrawable` & `LiquidNav.LensPill`).
+- Removed solid black background flash during Home ↔ Shorts slide transitions (`poseShort`).
+- Defaulted video card thumbnails to square YouTube style (`0dp` corners).
+- Unified **Recap 2026** capsule morph animation (`460ms` open / `340ms` close, shared `PathInterpolator`) across Settings, Notifications, and Search, and removed the left-slide back animation on Settings sub-pages.
+- Tapping a channel icon in the **Subs** tab strip now opens that channel page smoothly.
 
 ## 3.9.8 Asar
 

@@ -161,9 +161,9 @@ public class MobileSettingsActivity extends MobileActivity {
                 current.setExitTransition(new FrostTransition(false));
             }
         }
-        next.setReturnTransition(new FrostTransition(true));
+        next.setReturnTransition(new FrostTransition(false));
         if (current != null) {
-            current.setReenterTransition(new FrostTransition(true));
+            current.setReenterTransition(new FrostTransition(false));
         }
         fragments.beginTransaction()
                 .setReorderingAllowed(true)

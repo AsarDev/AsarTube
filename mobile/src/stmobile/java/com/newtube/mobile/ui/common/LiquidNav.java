@@ -474,7 +474,7 @@ public final class LiquidNav {
             try {
                 // The recording's origin is the pill's top-left less the padding.
                 recording.translate(pad - left, pad - top);
-                recording.drawColor(mPageColor);
+                recording.drawColor(android.graphics.Color.TRANSPARENT);
                 // 1) The page.
                 if (mLayers != null) {
                     mLayerViews.clear();

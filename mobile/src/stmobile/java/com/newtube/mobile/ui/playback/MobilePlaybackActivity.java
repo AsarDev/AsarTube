@@ -1014,7 +1014,7 @@ public class MobilePlaybackActivity extends MobileActivity
         if (moving && mShortGround == null) {
             mShortGround = mVideoArea.getBackground();
             android.graphics.drawable.GradientDrawable card = new android.graphics.drawable.GradientDrawable();
-            card.setColor(0xFF000000);
+            card.setColor(android.graphics.Color.TRANSPARENT);
             mVideoArea.setBackground(card);
             video.setOutlineProvider(new android.view.ViewOutlineProvider() {
                 @Override

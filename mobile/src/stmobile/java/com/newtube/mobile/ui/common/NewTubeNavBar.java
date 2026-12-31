@@ -35,11 +35,11 @@ public final class NewTubeNavBar {
     private static final float NAV_COMPACT_WIDTH = 0.62f;
     private static final float NAV_COMPACT_HEIGHT = 0.74f;
     private static final float NAV_COMPACT_ICON = 0.86f;
-    private static final int NAV_COMPACT_TRIGGER_DP = 24;
+    private static final int NAV_COMPACT_TRIGGER_DP = 18;
     private static final long NAV_COMPACT_MS = 240;
 
     private static final String PREFS_MIGRATION = "newtube_nav_migration";
-    private static final String KEY_MIGRATED_UNIFIED = "unified_liquid_nav_v1";
+    private static final String KEY_MIGRATED_UNIFIED = "unified_liquid_nav_v2";
 
     private NewTubeNavBar() {
     }
@@ -241,6 +241,7 @@ public final class NewTubeNavBar {
                         mlp.setMarginStart(side);
                         mlp.setMarginEnd(side);
                         target.setLayoutParams(mlp);
+                        target.requestLayout();
                     }
                 }
                 ViewGroup.LayoutParams nlp = nav.getLayoutParams();

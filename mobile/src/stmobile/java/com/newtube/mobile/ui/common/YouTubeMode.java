@@ -34,10 +34,10 @@ public final class YouTubeMode {
                 .edit().putBoolean("on", on).apply();
     }
 
-    /** MEETUBE(issue #477): Customization > Video / Shorts corners, in dp; -1 keeps the theme's own. */
+    /** MEETUBE(issue #477): Customization > Video / Shorts corners, in dp; video cards default to 0 (square YouTube style). */
     public static int corner(Context context, boolean shorts) {
         return context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .getInt(shorts ? "short_corner" : "video_corner", -1);
+                .getInt(shorts ? "short_corner" : "video_corner", shorts ? -1 : 0);
     }
 
     public static void setCorner(Context context, boolean shorts, int dp) {

@@ -594,8 +594,9 @@ public class MobileBrowseActivity extends MobileActivity
         mBellButton.setOnClickListener(v -> com.newtube.mobile.ui.notifications.MobileNotificationsActivity.open(this, v));
         // A long press on any top bar button: the settings that add or remove them.
         View.OnLongClickListener barSettings = v -> {
-            startActivity(com.newtube.mobile.ui.settings.MobileSettingsActivity.intent(
-                    this, com.newtube.mobile.ui.settings.SettingsPages.FEEDS_TABS));
+            com.newtube.mobile.ui.common.MorphOrigin.start(this,
+                    com.newtube.mobile.ui.settings.MobileSettingsActivity.intent(
+                            this, com.newtube.mobile.ui.settings.SettingsPages.FEEDS_TABS), v);
             return true;
         };
         mCastButton.setOnLongClickListener(barSettings);
@@ -2295,7 +2296,14 @@ public class MobileBrowseActivity extends MobileActivity
                 mBottomNav.postDelayed(mLaunchShortsLater, navGoneIn);
                 return;
             }
+        } else if (!mShortsGlideDone) {
+            // Let LiquidNav's travelling/lifting lens glide smoothly to Shorts before opening the player.
+            mShortsGlideDone = true;
+            mBottomNav.removeCallbacks(mLaunchShortsLater);
+            mBottomNav.postDelayed(mLaunchShortsLater, 240L);
+            return;
         }
+        mShortsGlideDone = false;
         if (!hasValidatedNetwork()) {
             launchSavedShorts();
             return;
@@ -2366,12 +2374,11 @@ public class MobileBrowseActivity extends MobileActivity
         }
         com.newtube.mobile.ui.playback.MobilePlaybackActivity.sShortsNavLit =
                 mCurrentSectionId == MediaGroup.TYPE_SHORTS ? shortsNavItemId() : mBottomNav.getSelectedItemId();
-        if (mLiquidNav != null) {
-            mLiquidNav.resync();
-        }
         onVideoClicked(video);
         overridePendingTransition(0, R.anim.mobile_stay);
     }
+
+    private boolean mShortsGlideDone;
 
     private final Runnable mLeaveShortsTab = () -> {
         if (mBottomNav.getMenu().findItem(mLastNonShortsNavItem) == null) {
@@ -4369,15 +4376,22 @@ public class MobileBrowseActivity extends MobileActivity
             mSectionFromYou = false;
             onSectionChosen((int) item.id);
         } else if (item.data instanceof Video) {
+            Video channel = (Video) item.data;
+            if (mCurrentSectionId == MediaGroup.TYPE_SUBSCRIPTIONS && channel.hasChannel()) {
+                com.newtube.mobile.ui.common.NewUploads.markSeen(this, channel.channelId);
+                com.liskovsoft.smartyoutubetv2.common.app.presenters.ChannelUploadsPresenter.instance(this)
+                        .openChannel(channel);
+                return;
+            }
             // MEETUBE(issue #87): tapping the picked channel widens to All, like Back.
             if (mSubsChannel != null && item.id == mStrip.selected()) {
                 widenSubs();
                 return;
             }
-            com.newtube.mobile.ui.common.NewUploads.markSeen(this, ((Video) item.data).channelId);
+            com.newtube.mobile.ui.common.NewUploads.markSeen(this, channel.channelId);
             mStrip.select(item.id);
             beginStripSwap();
-            loadSubsChannel((Video) item.data);
+            loadSubsChannel(channel);
         } else if (item.id == PHONE_FEED_ID && mSubsChannel != mPhoneFeed) {
             beginStripSwap();
             loadPhoneFeed();

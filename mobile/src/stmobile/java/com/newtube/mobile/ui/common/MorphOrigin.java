@@ -28,10 +28,10 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
  */
 public final class MorphOrigin {
     public static final String EXTRA_FROM = "asartube:morph_from";
-    private static final long OPEN_MS = 380L;
-    private static final long CLOSE_MS = 280L;
+    private static final long OPEN_MS = 460L;
+    private static final long CLOSE_MS = 340L;
     private static final Interpolator OPEN_CURVE = new PathInterpolator(0.2f, 0f, 0f, 1f);
-    private static final Interpolator CLOSE_CURVE = new PathInterpolator(0.32f, 0f, 0.67f, 0f);
+    private static final Interpolator CLOSE_CURVE = new PathInterpolator(0.2f, 0f, 0f, 1f);
 
     private final View mRoot;
     private final Rect mFrom = new Rect();
