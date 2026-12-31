@@ -156,7 +156,7 @@ public final class NewTubeNavBar {
                 if (dy == 0) {
                     return;
                 }
-                if (!recyclerView.canScrollVertically(-1)) {
+                if (NavHider.isFixed(recyclerView.getContext(), false) || !recyclerView.canScrollVertically(-1)) {
                     setCompact(false);
                     return;
                 }

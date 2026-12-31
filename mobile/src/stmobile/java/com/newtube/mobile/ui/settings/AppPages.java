@@ -935,37 +935,7 @@ public final class AppPages {
             }));
         }
 
-        // MEETUBE(nav style): MeeTube, Glassy glass or Minimal jelly, its size and its side gap.
-        rows.add(navStyle(context).enabledWhen(notOg));
-
-        // MEETUBE(nav lens): the tab switch's lens and wiggle; off by default on a low-end phone.
-        rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_tab_motion),
-                context.getString(R.string.mobile_settings_tab_motion_summary),
-                () -> com.newtube.mobile.ui.common.NavLens.enabled(context),
-                on -> com.newtube.mobile.ui.common.NavLens.setEnabled(context, on)), Tiles.FX_MOTION).enabledWhen(notOg));
-
-        // MEETUBE(stretch, #489): pulled past its ends or up and down, the bar stretches (Android 10+).
-        if (android.os.Build.VERSION.SDK_INT >= 29) {
-            rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_bar_stretch),
-                    context.getString(R.string.mobile_settings_bar_stretch_summary),
-                    () -> com.newtube.mobile.ui.common.Stretch.barOn(context),
-                    on -> com.newtube.mobile.ui.common.Stretch.setBarOn(context, on)).enabledWhen(notOg));
-        }
-
-        // MEETUBE(nav bloom, issue #47): a glow behind the lit tab, with or without Liquid glass.
-        // The plain glow is grey on a light page: named for what it shows there.
-        boolean light = com.newtube.mobile.ui.common.ThemeMode.isLight(context);
-        rows.add(Tiles.of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_tab_glow))
-                .option(context.getString(light ? R.string.mobile_settings_tab_glow_grey : R.string.mobile_settings_tab_glow_white),
-                        context.getString(light ? R.string.mobile_settings_tab_glow_grey_desc : R.string.mobile_settings_tab_glow_white_desc),
-                        com.newtube.mobile.ui.browse.NavBloom.MODE_WHITE)
-                .option(context.getString(R.string.mobile_settings_tab_glow_tabs),
-                        context.getString(R.string.mobile_settings_tab_glow_tabs_desc), com.newtube.mobile.ui.browse.NavBloom.MODE_TABS)
-                .option(context.getString(R.string.mobile_settings_tab_glow_accent),
-                        context.getString(R.string.mobile_settings_tab_glow_accent_desc), com.newtube.mobile.ui.browse.NavBloom.MODE_ACCENT)
-                .option(context.getString(R.string.mobile_settings_tab_glow_off), null, com.newtube.mobile.ui.browse.NavBloom.MODE_OFF)
-                .bind(() -> com.newtube.mobile.ui.browse.NavBloom.mode(context), mode -> com.newtube.mobile.ui.browse.NavBloom.setMode(context, mode)),
-                56, Tiles.GLOW_WHITE, Tiles.GLOW_TABS, Tiles.GLOW_ACCENT, Tiles.GLOW_OFF));
+        // Only keep settings wired to the unified NewTube_Plus LiquidNav bar.
 
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_nav_labels),
                 context.getString(R.string.mobile_settings_nav_labels_summary),
@@ -984,24 +954,6 @@ public final class AppPages {
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_shorts_nav),
                 context.getString(R.string.mobile_settings_shorts_nav_summary),
                 () -> NavTabs.shortsNav(context), on -> NavTabs.setShortsNav(context, on)), Tiles.FX_MOTION));
-
-        // MEETUBE(issue #511): what a scroll down folds the bar into: Search, the open tab and Search, or the tab.
-        rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_scroll_circles))
-                .option(context.getString(R.string.mobile_settings_scroll_circles_search),
-                        context.getString(R.string.mobile_settings_scroll_circles_search_desc), NavTabs.CIRCLES_SEARCH)
-                .option(context.getString(R.string.mobile_settings_scroll_circles_both),
-                        context.getString(R.string.mobile_settings_scroll_circles_both_desc), NavTabs.CIRCLES_BOTH)
-                .option(context.getString(R.string.mobile_settings_scroll_circles_tab),
-                        context.getString(R.string.mobile_settings_scroll_circles_tab_desc), NavTabs.CIRCLES_TAB)
-                .bind(() -> NavTabs.scrollCircles(context), circles -> NavTabs.setScrollCircles(context, circles))
-                .enabledWhen(notOg));
-
-        // MEETUBE(search fab): the corner Search floats to while a scroll has the bar slid away.
-        rows.add(Tiles.of(SettingsRow.<Boolean>choice(context.getString(R.string.mobile_settings_search_fab))
-                .option(context.getString(R.string.mobile_settings_search_fab_right), false)
-                .option(context.getString(R.string.mobile_settings_search_fab_left), true)
-                .bind(() -> NavTabs.searchFabLeft(context), left -> NavTabs.setSearchFabLeft(context, left)),
-                132, Tiles.FAB_RIGHT, Tiles.FAB_LEFT).enabledWhen(notOg));
 
         rows.add(SettingsRow.page(context.getString(R.string.mobile_settings_tabs),
                 () -> context.getString(R.string.mobile_settings_tabs_summary), SettingsPages.FEEDS_TABS));
