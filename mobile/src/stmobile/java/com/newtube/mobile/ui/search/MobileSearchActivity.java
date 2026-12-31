@@ -239,14 +239,8 @@ public class MobileSearchActivity extends MobileActivity
             return;
         }
         mNavPill = pill;
-        com.newtube.mobile.ui.common.Glass.blur(pill, findViewById(R.id.mobile_search_glass_source));
-        ViewCompat.setOnApplyWindowInsetsListener(bar, (v, insets) -> insets);
-        if (pill instanceof android.view.ViewGroup) {
-            int pageBg = androidx.core.content.ContextCompat.getColor(this, R.color.mobile_color_background);
-            mLiquidNav = new com.newtube.mobile.ui.common.LiquidNav(
-                    bar, (android.view.ViewGroup) pill, null, pageBg);
-            bar.setItemBackground(mLiquidNav.flatPill());
-        }
+        mLiquidNav = com.newtube.mobile.ui.common.NewTubeNavBar.attach(
+                this, bar, pill, findViewById(R.id.mobile_search_glass_source));
         int clearance = getResources().getDimensionPixelSize(R.dimen.meetube_nav_clearance);
         mGrid.setPadding(mGrid.getPaddingLeft(), mGrid.getPaddingTop(), mGrid.getPaddingRight(), clearance);
         ((android.view.ViewGroup.MarginLayoutParams) findViewById(R.id.mobile_mini_player).getLayoutParams())

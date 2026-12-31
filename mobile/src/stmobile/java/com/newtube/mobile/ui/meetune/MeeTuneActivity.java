@@ -147,7 +147,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         if (mYouTubeBar) setUpYouTubeTopBar(); // before the glass gets its source
         // The top pills sit on the top frost (glassOnGlass, as Search's): each live blur re-renders the page
         // every scroll frame, and five more of them made MeeTune scroll with ~4x Home's janky frames.
-        for (int id : new int[] {R.id.meetune_nav_glass, R.id.meetune_mini, R.id.meetune_mini_tab, R.id.meetune_mini_search}) {
+        for (int id : new int[] {R.id.meetune_mini, R.id.meetune_mini_tab, R.id.meetune_mini_search}) {
             Glass.blur(findViewById(id), source);
         }
         com.newtube.mobile.ui.common.GlassView topFrost = mTopFrost;
@@ -287,16 +287,10 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
             menu.add(Menu.NONE, EXPLORE, 1, R.string.meetune_explore).setIcon(R.drawable.ic_meetune_explore);
             menu.add(Menu.NONE, LIBRARY, 2, R.string.meetune_library).setIcon(R.drawable.ic_meetune_library);
             menu.add(Menu.NONE, SEARCH, 3, R.string.meetune_search).setIcon(R.drawable.ic_mobile_search);
-            androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(mNav, (v, insets) -> insets);
-            mNav.setLabelVisibilityMode(com.newtube.mobile.ui.common.UiPrefs.isNavLabels(this)
-                    ? BottomNavigationView.LABEL_VISIBILITY_LABELED
-                    : BottomNavigationView.LABEL_VISIBILITY_UNLABELED);
             View navGlass = findViewById(R.id.meetune_nav_glass);
-            if (navGlass instanceof android.view.ViewGroup) {
-                int pageBg = androidx.core.content.ContextCompat.getColor(this, R.color.mobile_color_background);
-                mLiquidNav = new com.newtube.mobile.ui.common.LiquidNav(
-                        mNav, (android.view.ViewGroup) navGlass, null, pageBg);
-                mNav.setItemBackground(mLiquidNav.flatPill());
+            mLiquidNav = com.newtube.mobile.ui.common.NewTubeNavBar.attach(
+                    this, mNav, navGlass, findViewById(R.id.meetune_blur));
+            if (navGlass != null) {
                 navGlass.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> placeMiniCard());
             }
             mNav.setOnItemSelectedListener(item -> {

@@ -604,14 +604,8 @@ public class MobileBrowseActivity extends MobileActivity
         mTopBar = new BrowseTopBar(this, () -> getOnBackPressedDispatcher().onBackPressed());
 
         View navGlass = findViewById(R.id.mobile_nav_glass);
-        com.newtube.mobile.ui.common.Glass.blur(navGlass, findViewById(R.id.mobile_blur_target));
-        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(mBottomNav, (v, insets) -> insets);
-        if (navGlass instanceof android.view.ViewGroup) {
-            int pageBg = androidx.core.content.ContextCompat.getColor(this, R.color.mobile_color_background);
-            mLiquidNav = new com.newtube.mobile.ui.common.LiquidNav(
-                    mBottomNav, (android.view.ViewGroup) navGlass, null, pageBg);
-            mBottomNav.setItemBackground(mLiquidNav.flatPill());
-        }
+        mLiquidNav = com.newtube.mobile.ui.common.NewTubeNavBar.attach(
+                this, mBottomNav, navGlass, findViewById(R.id.mobile_blur_target));
         mSearchFab = findViewById(R.id.mobile_search_fab);
         com.newtube.mobile.ui.common.Stretch.attach(findViewById(R.id.mobile_brand_glass)); // MEETUBE(stretch, #489)
         mSnowCap = com.newtube.mobile.ui.common.SnowCap.install(findViewById(R.id.mobile_brand_glass));
@@ -5559,7 +5553,6 @@ public class MobileBrowseActivity extends MobileActivity
         // MEETUBE(nav style): Settings > Customization's style, size and spacing.
         mNavPill = null;
         if (mLiquidNav != null) {
-            mBottomNav.setItemBackground(mLiquidNav.flatPill());
             mLiquidNav.resync();
         }
         mBottomNav.setLabelVisibilityMode(NavTabs.showLabels(this) // MEETUBE(nav labels)
@@ -5978,10 +5971,6 @@ public class MobileBrowseActivity extends MobileActivity
         bar.setLabelVisibilityMode(NavTabs.showLabels(screen)
                 ? BottomNavigationView.LABEL_VISIBILITY_LABELED
                 : BottomNavigationView.LABEL_VISIBILITY_UNLABELED);
-        if (bar.getParent() instanceof com.newtube.mobile.ui.common.GlassView) {
-            com.newtube.mobile.ui.common.NavStyle.apply((com.newtube.mobile.ui.common.GlassView) bar.getParent(), bar);
-        }
-        NavBloom.attach(bar);
         return menu.size() > 0;
     }
 
@@ -6043,11 +6032,6 @@ public class MobileBrowseActivity extends MobileActivity
             menu.add(Menu.NONE, item.getItemId(), item.getOrder(), item.getTitle()).setIcon(icon);
         }
         bar.setLabelVisibilityMode(browse.mBottomNav.getLabelVisibilityMode());
-        // One bar app-wide: Settings > Customization's style, size and spacing, as Browse's own wears them.
-        if (bar.getParent() instanceof com.newtube.mobile.ui.common.GlassView) {
-            com.newtube.mobile.ui.common.NavStyle.apply((com.newtube.mobile.ui.common.GlassView) bar.getParent(), bar);
-        }
-        NavBloom.attach(bar);
         // Search in the top bar (MEETUBE(search place)): the tab Browse is on stays lit, and a tap on it goes back too.
         boolean hasSearch = searchLit && source.findItem(SEARCH_ITEM_ID) != null;
         bar.setSelectedItemId(hasSearch ? SEARCH_ITEM_ID : browse.mBottomNav.getSelectedItemId());

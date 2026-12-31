@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.8** Asar](#398-asar) | 2026-12-31 | Exact NewTube_Plus LiquidNav bar everywhere |
 | [**3.9.7** Asar](#397-asar) | 2026-12-31 | Unified LiquidNav bar |
 | [**3.9.6** Asar](#396-asar) | 2026-12-31 | Liquid Glass & Atomic Spring |
 | [**3.9.5** Epic](#395-epic) | 2026-12-29 | Make it yours |
@@ -68,6 +69,16 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.8 Asar
+
+_2026-12-31_
+
+### 🛠️ Changed
+- Exact `shteeeb/NewTube_Plus` **LiquidNav** + `BackdropBlurDrawable` + `LiquidGlass` + `Pills.applyToNav` mounting via shared `NewTubeNavBar` helper.
+- Standardized exact `56dp` bar height, `12dp` side margins, `8dp` bottom margin, and zero wrapper padding across all 5 screens (**Browse, Search, Channel, MeeTune, Shorts**).
+- Attached the lifted liquid glass lens to the activity content root so it swells past the bar unclipped.
+- Removed conflicting `NavStyle.apply` and `NavBloom.attach` calls from `copyNavTabs` and `populateColdStartShortsNav`.
 
 ## 3.9.7 Asar
 

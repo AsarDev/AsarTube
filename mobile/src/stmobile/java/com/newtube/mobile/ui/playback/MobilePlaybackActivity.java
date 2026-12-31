@@ -9936,17 +9936,11 @@ public class MobilePlaybackActivity extends MobileActivity
         if (bar.getMenu().findItem(lit) != null) {
             bar.setSelectedItemId(lit);
         }
-        ViewCompat.setOnApplyWindowInsetsListener(bar, (v, insets) -> insets);
-        bar.setPadding(bar.getPaddingLeft(), bar.getPaddingTop(), bar.getPaddingRight(), 0);
-        bar.setLabelVisibilityMode(com.newtube.mobile.ui.common.UiPrefs.isNavLabels(this)
-                ? com.google.android.material.bottomnavigation.BottomNavigationView.LABEL_VISIBILITY_LABELED
-                : com.google.android.material.bottomnavigation.BottomNavigationView.LABEL_VISIBILITY_UNLABELED);
-        com.newtube.mobile.ui.common.Glass.blur(pill, findViewById(R.id.mobile_player_glass));
-        if (pill instanceof android.view.ViewGroup && mShortsLiquidNav == null) {
-            int pageBg = androidx.core.content.ContextCompat.getColor(this, R.color.mobile_color_background);
-            mShortsLiquidNav = new com.newtube.mobile.ui.common.LiquidNav(
-                    bar, (android.view.ViewGroup) pill, null, pageBg);
-            bar.setItemBackground(mShortsLiquidNav.flatPill());
+        if (mShortsLiquidNav == null) {
+            mShortsLiquidNav = com.newtube.mobile.ui.common.NewTubeNavBar.attach(
+                    this, bar, pill, findViewById(R.id.mobile_player_glass));
+        } else {
+            mShortsLiquidNav.resync();
         }
         bar.setOnItemSelectedListener(item -> {
             onShortsNavTab(bar, item.getItemId(), shorts);

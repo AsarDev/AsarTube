@@ -1110,14 +1110,8 @@ public class MobileChannelActivity extends MobileActivity
                 this, bar, false, () -> { })) {
             return;
         }
-        Glass.blur(pill, findViewById(R.id.mobile_channel_glass_source));
-        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(bar, (v, insets) -> insets);
-        if (pill instanceof android.view.ViewGroup) {
-            int pageBg = androidx.core.content.ContextCompat.getColor(this, R.color.mobile_color_background);
-            mLiquidNav = new com.newtube.mobile.ui.common.LiquidNav(
-                    bar, (android.view.ViewGroup) pill, null, pageBg);
-            bar.setItemBackground(mLiquidNav.flatPill());
-        }
+        mLiquidNav = com.newtube.mobile.ui.common.NewTubeNavBar.attach(
+                this, bar, pill, findViewById(R.id.mobile_channel_glass_source));
         int clearance = getResources().getDimensionPixelSize(R.dimen.meetube_nav_clearance);
         for (RecyclerView list : new RecyclerView[] {mGrid, findViewById(R.id.mobile_channel_peek)}) {
             list.setPadding(list.getPaddingLeft(), list.getPaddingTop(), list.getPaddingRight(), clearance);
