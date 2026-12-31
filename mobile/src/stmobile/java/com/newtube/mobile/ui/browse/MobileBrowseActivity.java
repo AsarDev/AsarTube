@@ -550,7 +550,7 @@ public class MobileBrowseActivity extends MobileActivity
         // Its ghost thumbs are the real cards' 16:9, so the cards land exactly where they stood.
         mFeedSkeleton.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> v.post(this::fitSkeletonThumbs));
         setupSwipeRefresh();
-        mBottomNav = findViewById(R.id.mobile_bottom_nav);
+        mBottomNav = new BottomNavigationView(this);
         mYouPanel = findViewById(R.id.mobile_you_panel);
         // The page melts away under the top pills as it scrolls: an eased fade to the page colour,
         // in over the first 64dp, and the status bar strip covered just as much (no seam between).
@@ -601,26 +601,11 @@ public class MobileBrowseActivity extends MobileActivity
         findViewById(R.id.mobile_search_button).setOnLongClickListener(barSettings);
         mTopBar = new BrowseTopBar(this, () -> getOnBackPressedDispatcher().onBackPressed());
 
-        // MEETUBE(glass): the floating nav pill blurs the page scrolling under it (real backdrop
-        // blur via RenderNode on API 31+, BlurView's own fallback below that).
-        com.newtube.mobile.ui.common.Glass.blur(findViewById(R.id.mobile_nav_glass),
-                findViewById(R.id.mobile_blur_target));
         mSearchFab = findViewById(R.id.mobile_search_fab);
         com.newtube.mobile.ui.common.Stretch.attach(findViewById(R.id.mobile_brand_glass)); // MEETUBE(stretch, #489)
         mSnowCap = com.newtube.mobile.ui.common.SnowCap.install(findViewById(R.id.mobile_brand_glass));
         com.newtube.mobile.ui.common.Glass.blur(mSearchFab, findViewById(R.id.mobile_blur_target));
         com.newtube.mobile.ui.common.Glass.blur(findViewById(R.id.mobile_tab_fab), findViewById(R.id.mobile_blur_target));
-        // The pill floats above the system bar (content is already inset), so the bar must not
-        // pad itself by that inset too - Material does, whatever paddingBottomSystemWindowInsets says.
-        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(mBottomNav, (v, insets) -> insets);
-        if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
-            // MEETUBE(youtube mode): docked to the bottom edge; the pages end above its full height.
-            com.newtube.mobile.ui.common.YouTubeMode.dockBar(findViewById(R.id.mobile_nav_glass), height -> {
-                for (int id : new int[] {R.id.mobile_content_grid, R.id.mobile_error_container, R.id.mobile_you_content}) {
-                    com.newtube.mobile.ui.common.YouTubeMode.padBottom(findViewById(id), height);
-                }
-            });
-        }
         // The top pills are glass over the page: the page's lists start under their row, padded by
         // its height.
         View topGlass = findViewById(R.id.mobile_top_glass);
@@ -1142,14 +1127,9 @@ public class MobileBrowseActivity extends MobileActivity
         // onDrawUnderNavigationBar adds); the morph adds its own 12dp margin, so: pill + margin + 10 - 12.
         // A fixed 12dp margin left the gesture bar out: the swipe-down landed that low and jumped up.
         float density = getResources().getDisplayMetrics().density;
-        View pill = findViewById(R.id.mobile_nav_glass);
-        int pillPx = pill != null && pill.getHeight() > 0 ? pill.getHeight() : Math.round(68 * density);
-        int pillMargin = pill != null && pill.getLayoutParams() instanceof android.view.ViewGroup.MarginLayoutParams
-                ? ((android.view.ViewGroup.MarginLayoutParams) pill.getLayoutParams()).bottomMargin
-                : Math.round(12 * density);
         // MEETUBE(issue #125): lower by the card's home offset while a scroll has the nav away.
         float homeY = mMiniSwipe != null ? mMiniSwipe.homeY() : 0f;
-        return Math.max(0, pillPx + pillMargin + Math.round(-2 * density - homeY));
+        return Math.max(0, Math.round(12 * density - homeY));
     }
 
     /**
@@ -1212,7 +1192,6 @@ public class MobileBrowseActivity extends MobileActivity
         if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
             return;
         }
-        liftBottom(findViewById(R.id.mobile_nav_glass), px, true);
         liftBottom(findViewById(R.id.mobile_search_fab), px, true);
         liftBottom(findViewById(R.id.mobile_tab_fab), px, true); // MEETUBE(issue #511): level with Search's
         for (int id : new int[] {R.id.mobile_content_grid, R.id.mobile_error_container, R.id.mobile_you_content}) {
@@ -1693,15 +1672,6 @@ public class MobileBrowseActivity extends MobileActivity
             }
         });
         if (!com.newtube.mobile.ui.common.FocusRing.isTv(this)) { // a remote needs the tabs in reach
-            mNavHider = new com.newtube.mobile.ui.common.NavHider(findViewById(R.id.mobile_nav_glass));
-            mNavHider.setOnSlide(navY -> { // MEETUBE(issue #125): the mini card follows the nav bar down
-                mNavY = navY;
-                followNav();
-            });
-            mNavFold = new NavFold(mNavHider, findViewById(R.id.mobile_nav_glass), mBottomNav, mSearchFab,
-                    findViewById(R.id.mobile_tab_fab), () -> SearchPresenter.instance(this).startSearch(null),
-                    this::showNav, () -> mNavHeld, this::followNav);
-            mContentGrid.addOnScrollListener(mNavHider);
             mTopHider = new com.newtube.mobile.ui.common.NavHider(findViewById(R.id.mobile_top_glass), true);
         }
         if (com.newtube.mobile.ui.common.FocusRing.isTv(this)) {
@@ -1860,7 +1830,7 @@ public class MobileBrowseActivity extends MobileActivity
                     // The page swaps as the lens lands (playNavLens): built under a gliding lens, a
                     // heavy page (You) took the glide's frames and the lens jumped to its tab.
                 } else {
-                    View glass = findViewById(R.id.mobile_nav_glass);
+                    View glass = null;
                     if (!navLeaving && glass != null && glass.getScaleX() == 1f // not while a drag's pop settles (#90)
                             && !com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) { // a docked bar holds still
                         Motion.nudge(glass); // MEETUBE(motion): the bar acknowledges the switch
@@ -1919,7 +1889,7 @@ public class MobileBrowseActivity extends MobileActivity
         com.newtube.mobile.ui.common.NavLens lens = findViewById(R.id.mobile_nav_lens);
         View from = mBottomNav.findViewById(mBottomNav.getSelectedItemId());
         View to = mBottomNav.findViewById(toItemId);
-        View bar = findViewById(R.id.mobile_nav_glass);
+        View bar = null;
         // MEETUBE(youtube mode): no lens and no wiggle on the docked bar.
         if (!com.newtube.mobile.ui.common.NavLens.enabled(this) || com.newtube.mobile.ui.common.YouTubeMode.isOn(this)
                 || from == null || to == null || from == to
@@ -2007,10 +1977,7 @@ public class MobileBrowseActivity extends MobileActivity
             mNavDownX = mBottomNav != null && mBottomNav.isShown() && isOn(mBottomNav, event)
                     && !com.newtube.mobile.ui.common.YouTubeMode.isOn(this) ? event.getRawX() : Float.NaN;
             // MEETUBE(stretch, #489): Bar stretch on, a pull past the ends or up and down stretches it.
-            mNavStretching = !Float.isNaN(mNavDownX) && com.newtube.mobile.ui.common.Stretch.barOn(this)
-                    && (mNavStretch != null || (mNavStretch = com.newtube.mobile.ui.common.Stretch.create(
-                            findViewById(R.id.mobile_nav_glass), findViewById(R.id.mobile_nav_lens))) != null);
-            if (mNavStretching) mNavStretch.onBarTouch(event);
+            mNavStretching = false;
             return false;
         }
         if (mNavStretching) {
@@ -2021,7 +1988,7 @@ public class MobileBrowseActivity extends MobileActivity
             return false;
         }
         boolean end = action == android.view.MotionEvent.ACTION_UP || action == android.view.MotionEvent.ACTION_CANCEL;
-        View bar = findViewById(R.id.mobile_nav_glass);
+        View bar = null;
         if (!mNavDragging) {
             if (end) {
                 mNavDownX = Float.NaN;
@@ -2160,7 +2127,7 @@ public class MobileBrowseActivity extends MobileActivity
             return true;
         }
         View hint = findViewById(R.id.mobile_nav_hint);
-        View bar = findViewById(R.id.mobile_nav_glass);
+        View bar = null;
         if (hint == null || bar == null) {
             return false;
         }
@@ -5566,7 +5533,6 @@ public class MobileBrowseActivity extends MobileActivity
         openShortcut(com.newtube.mobile.ui.common.AppShortcuts.take()); // MEETUBE(issue #378)
         // MEETUBE(nav style): Settings > Customization's style, size and spacing.
         mNavPill = null;
-        com.newtube.mobile.ui.common.NavStyle.apply(findViewById(R.id.mobile_nav_glass), mBottomNav);
         mBottomNav.setLabelVisibilityMode(NavTabs.showLabels(this) // MEETUBE(nav labels)
                 ? BottomNavigationView.LABEL_VISIBILITY_LABELED : BottomNavigationView.LABEL_VISIBILITY_UNLABELED);
         // MEETUBE(search place): Search in the top bar or the bottom one, as Settings > Tabs says.

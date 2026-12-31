@@ -232,50 +232,7 @@ public class MobileSearchActivity extends MobileActivity
      * they scroll down like Browse's. None when no Browse is open to copy the tabs from.
      */
     private void setupNavPill() {
-        View pill = findViewById(R.id.mobile_nav_glass);
-        View bar = findViewById(R.id.mobile_bottom_nav);
-        if (!com.newtube.mobile.ui.browse.MobileBrowseActivity.copyNavTabs(this,
-                (com.google.android.material.bottomnavigation.BottomNavigationView) bar,
-                () -> mGrid.smoothScrollToPosition(0))) {
-            return;
-        }
-        mNavPill = pill;
-        com.newtube.mobile.ui.common.Glass.blur(pill, findViewById(R.id.mobile_search_glass_source));
-        // The pill floats above the system bar already: the bar must not pad itself by it too.
-        ViewCompat.setOnApplyWindowInsetsListener(bar, (v, insets) -> insets);
-        int clearance = getResources().getDimensionPixelSize(R.dimen.meetube_nav_clearance);
-        mGrid.setPadding(mGrid.getPaddingLeft(), mGrid.getPaddingTop(), mGrid.getPaddingRight(), clearance);
-        ((android.view.ViewGroup.MarginLayoutParams) findViewById(R.id.mobile_mini_player).getLayoutParams())
-                .bottomMargin = clearance;
-        if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
-            // MEETUBE(youtube mode): docked to the bottom edge; the results end above it.
-            mNavDocked = true;
-            refreshContentInsets();
-            int gap = Math.round(10 * getResources().getDisplayMetrics().density);
-            com.newtube.mobile.ui.common.YouTubeMode.dockBar(pill, height -> {
-                com.newtube.mobile.ui.common.YouTubeMode.padBottom(mGrid, height);
-                com.newtube.mobile.ui.common.YouTubeMode.marginBottom(findViewById(R.id.mobile_mini_player), height + gap);
-            });
-        }
-        com.newtube.mobile.ui.common.NavHider navHider = new com.newtube.mobile.ui.common.NavHider(pill);
-        // MEETUBE(issue #511): it folds into Home's and Search's bubbles, as Browse's.
-        View searchFab = findViewById(R.id.mobile_search_fab);
-        View tabFab = findViewById(R.id.mobile_tab_fab);
-        com.newtube.mobile.ui.common.Glass.blur(searchFab, findViewById(R.id.mobile_search_glass_source));
-        com.newtube.mobile.ui.common.Glass.blur(tabFab, findViewById(R.id.mobile_search_glass_source));
-        com.google.android.material.bottomnavigation.BottomNavigationView tabs =
-                (com.google.android.material.bottomnavigation.BottomNavigationView) bar;
-        mNavFold = new com.newtube.mobile.ui.browse.NavFold(navHider,
-                (com.newtube.mobile.ui.common.GlassView) pill, tabs, searchFab, tabFab,
-                () -> tabs.setSelectedItemId(com.newtube.mobile.ui.browse.MobileBrowseActivity.SEARCH_ITEM_ID),
-                navHider::show, () -> pill.getVisibility() != View.VISIBLE, () -> { });
-        navHider.setOnSlide(navY -> { // MEETUBE(issue #125): the mini card rides the nav bar, as on Home
-            if (mMiniPlayer != null) { // made after this pill on Search
-                mMiniPlayer.followNav(mNavFold, navY);
-            }
-        });
-        mGrid.addOnScrollListener(navHider);
-        showNavPill();
+        return;
     }
 
     /** The bar is the results' only: typing has the suggestions and the keyboard there. */
@@ -360,9 +317,6 @@ public class MobileSearchActivity extends MobileActivity
         if (mNavDocked) {
             return; // MEETUBE(youtube mode): the docked bar pads for it itself
         }
-        liftBottom(findViewById(R.id.mobile_nav_glass), px, true);
-        liftBottom(findViewById(R.id.mobile_search_fab), px, true); // MEETUBE(issue #511): the bubbles with it
-        liftBottom(findViewById(R.id.mobile_tab_fab), px, true);
         liftBottom(findViewById(R.id.mobile_mini_player), px, true);
         liftBottom(mGrid, px, false);
     }

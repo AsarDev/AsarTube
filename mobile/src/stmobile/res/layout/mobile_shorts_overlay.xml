@@ -364,42 +364,6 @@
         android:thumb="@drawable/meetube_shorts_seek_thumb"
         android:thumbOffset="0dp" />
 
-    <!-- MEETUBE(shorts nav): Browse's floating nav pill under the short, Shorts lit
-         (MobilePlaybackActivity.setupShortsNav); a tap closes the short onto that tab. -->
-    <com.newtube.mobile.ui.common.GlassView
-        android:id="@+id/mobile_shorts_nav_glass"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginHorizontal="?attr/meetubeNavSideMargin"
-        android:layout_marginBottom="?attr/meetubeNavBottomMargin"
-        android:elevation="6dp"
-        android:padding="6dp"
-        android:visibility="gone"
-        app:glassCornerRadius="?attr/meetubeNavCorner"
-        app:glassMaxWidth="?attr/meetubeNavMaxWidth"
-        app:glassLiquid="?attr/meetubeNavLiquid"
-        app:glassTint="?attr/meetubeNavTint">
-
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/mobile_shorts_bottom_nav"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@android:color/transparent"
-            app:elevation="0dp"
-            app:itemBackground="?attr/meetubeNavItemBackground"
-            app:itemIconSize="24dp"
-            app:itemIconTint="@color/mobile_bottom_nav_item"
-            app:itemRippleColor="@android:color/transparent"
-            app:itemTextAppearanceActive="@style/MobileBottomNavText"
-            app:itemTextAppearanceActiveBoldEnabled="false"
-            app:itemTextAppearanceInactive="@style/MobileBottomNavText"
-            app:itemTextColor="@color/mobile_bottom_nav_item"
-            app:labelVisibilityMode="labeled"
-            app:paddingBottomSystemWindowInsets="false" />
-
-    </com.newtube.mobile.ui.common.GlassView>
-
     </FrameLayout>
 
 </FrameLayout>

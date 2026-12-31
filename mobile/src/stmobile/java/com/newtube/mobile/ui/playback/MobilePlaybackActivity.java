@@ -1009,7 +1009,7 @@ public class MobilePlaybackActivity extends MobileActivity
         View decor = getWindow().getDecorView();
         View video = findViewById(R.id.mobile_player_glass);
         ViewGroup chrome = findViewById(R.id.mobile_shorts_chrome);
-        View bar = findViewById(R.id.mobile_shorts_nav_glass);
+        View bar = null;
         boolean moving = low > 0f;
         if (moving && mShortGround == null) {
             mShortGround = mVideoArea.getBackground();
@@ -9915,82 +9915,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     /** MEETUBE(shorts nav): Browse's tab bar under the short, Shorts lit; another tab closes the short onto it. */
     private void setupShortsNav() {
-        com.google.android.material.bottomnavigation.BottomNavigationView bar = findViewById(R.id.mobile_shorts_bottom_nav);
-        View pill = findViewById(R.id.mobile_shorts_nav_glass);
-        if (!com.newtube.mobile.ui.browse.NavTabs.shortsNav(this) // turned off: full screen, as before
-                || (!com.newtube.mobile.ui.browse.MobileBrowseActivity.copyNavTabs(this, bar, false, () -> { })
-                && !com.newtube.mobile.ui.browse.MobileBrowseActivity.populateColdStartShortsNav(this, bar))) {
-            mShortsNav = null;
-            pill.setVisibility(View.GONE);
-            return;
-        }
-        int shorts = com.newtube.mobile.ui.browse.MobileBrowseActivity.shortsNavItemId();
-        bar.setOnItemSelectedListener(null);
-        bar.setOnItemReselectedListener(null);
-        int lit = mShortsNavLit != 0 && bar.getMenu().findItem(mShortsNavLit) != null ? mShortsNavLit : shorts;
-        if (bar.getMenu().findItem(lit) != null) {
-            bar.setSelectedItemId(lit); // as Browse's bar under it, so nothing changes at the swap
-        }
-        // The pill floats above the system bar already: the bar must not pad itself by it too.
-        ViewCompat.setOnApplyWindowInsetsListener(bar, (v, insets) -> insets);
-        // The same bar as Browse's: its glass over the short, and Settings' style, size and spacing.
-        com.newtube.mobile.ui.common.Glass.blur(pill, findViewById(R.id.mobile_player_glass));
-        com.newtube.mobile.ui.common.NavStyle.apply((com.newtube.mobile.ui.common.GlassView) pill, bar);
-        // Frosted on a flagship; see-through on a mid-range phone (a low-end one has no bar here).
-        if (!com.newtube.mobile.ui.common.NavLens.highEnd(this)) {
-            ((com.newtube.mobile.ui.common.GlassView) pill).setSeeThrough();
-            if (com.newtube.mobile.ui.common.ThemeMode.isLight(this) || com.newtube.mobile.ui.common.NavStyle.style(this)
-                    == com.newtube.mobile.ui.common.NavStyle.LIQUID) { // MEETUBE(liquid nav): no tint of its own
-                // A short is dark under the bar whatever the theme: unfrosted, the light theme's grey
-                // icons vanish on it. Light icons on a dark tint; the lit tab keeps its colour.
-                ((com.newtube.mobile.ui.common.GlassView) pill).setTint(0x66000000);
-                int[][] states = {{android.R.attr.state_checked}, {}};
-                for (boolean icons : new boolean[] {true, false}) {
-                    android.content.res.ColorStateList base = icons ? bar.getItemIconTintList() : bar.getItemTextColor();
-                    int litColor = base != null ? base.getColorForState(states[0], 0xFFFFFFFF) : 0xFFFFFFFF;
-                    android.content.res.ColorStateList onDark =
-                            new android.content.res.ColorStateList(states, new int[] {litColor, 0xCCFFFFFF});
-                    if (icons) bar.setItemIconTintList(onDark); else bar.setItemTextColor(onDark);
-                }
-            }
-        }
-        // The pill floats above the system bar: Material pads it by that inset too, whatever
-        // paddingBottomSystemWindowInsets says. From the docked mini player that inset reached it
-        // and squeezed the tab names out.
-        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(bar, (v, insets) -> insets);
-        bar.setPadding(bar.getPaddingLeft(), bar.getPaddingTop(), bar.getPaddingRight(), 0);
-        bar.setOnItemSelectedListener(item -> {
-            onShortsNavTab(bar, item.getItemId(), shorts);
-            return false; // Shorts stays lit while the short closes
-        });
-        bar.setOnItemReselectedListener(item -> onShortsNavTab(bar, item.getItemId(), shorts));
-        if (mShortsNav == null) {
-            // The pill lives in the video area, which slides with a swipe to the next short: undo
-            // that slide on it so the bar stays put, as Browse's does.
-            mVideoArea.getViewTreeObserver().addOnPreDrawListener(() -> {
-                float scale = mShortLow > 0f ? mVideoArea.getScaleY() : 1f; // and the shrink of an opening short
-                float y = -mVideoArea.getTranslationY();
-                if (scale != 1f) {
-                    android.graphics.Rect at = new android.graphics.Rect(0, 0, pill.getWidth(), pill.getHeight());
-                    mVideoArea.offsetDescendantRectToMyCoords(pill, at);
-                    y = (at.exactCenterY() + y) / scale - at.exactCenterY();
-                }
-                if (pill.getTranslationY() != y || pill.getScaleY() != 1f / scale) {
-                    pill.setTranslationY(y);
-                    pill.setScaleX(1f / scale);
-                    pill.setScaleY(1f / scale);
-                }
-                return true;
-            });
-        }
-        if (mShortsNav == null) { // first layout (or a new height): re-place everything over the real pill
-            pill.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-                if (b - t != ob - ot) {
-                    reinsetShorts();
-                }
-            });
-        }
-        mShortsNav = pill;
+        mShortsNav = null;
     }
 
     private void onShortsNavTab(View bar, int itemId, int shorts) {
