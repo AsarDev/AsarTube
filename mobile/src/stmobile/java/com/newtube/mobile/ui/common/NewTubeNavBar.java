@@ -104,11 +104,20 @@ public final class NewTubeNavBar {
                 ? (ViewGroup) contentRoot
                 : (nav.getParent() instanceof ViewGroup ? (ViewGroup) nav.getParent() : nav);
 
-        LiquidNav liquidNav = new LiquidNav(nav, overlayRoot, null, pageColor);
+        BackdropBlurDrawable.Layers layers = source != null
+                ? out -> {
+                    if (source.isShown() && source.getWidth() > 0 && source.getHeight() > 0) {
+                        out.add(source);
+                    }
+                }
+                : null;
+
+        LiquidNav liquidNav = new LiquidNav(nav, overlayRoot, layers, pageColor);
 
         Drawable surface;
-        if (source != null) {
+        if (layers != null) {
             BackdropBlurDrawable glass = new BackdropBlurDrawable(source, nav, pageColor, tint);
+            glass.setLayers(layers);
             glass.setLiquid(LiquidGlass.isSupported());
             surface = new LayerDrawable(new Drawable[] { glass, liquidNav.flatPill() });
         } else {

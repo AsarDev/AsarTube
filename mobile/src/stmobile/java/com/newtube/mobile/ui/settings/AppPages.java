@@ -922,18 +922,6 @@ public final class AppPages {
      */
     static SettingsPages.Page customizeNav(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
-        // MEETUBE(youtube mode): its docked bar ignores the style, the lens and the Search bubble (it has
-        // no Search tab to fold into); the glow, names and hiding still apply. A switch restarts the app.
-        java.util.function.BooleanSupplier notOg = () -> !com.newtube.mobile.ui.common.YouTubeMode.isOn(context);
-        if (!notOg.getAsBoolean()) { // a note's look, in sight (a note row waits behind its i)
-            String note = context.getString(R.string.mobile_settings_nav_og_note);
-            rows.add(SettingsRow.custom(note, (parent, page) -> {
-                android.widget.TextView text = (android.widget.TextView) android.view.LayoutInflater.from(parent.getContext())
-                        .inflate(R.layout.item_mobile_settings_note, parent, false);
-                text.setText(note);
-                return text;
-            }));
-        }
 
         // Only keep settings wired to the unified NewTube_Plus LiquidNav bar.
 
@@ -957,13 +945,6 @@ public final class AppPages {
 
         rows.add(SettingsRow.page(context.getString(R.string.mobile_settings_tabs),
                 () -> context.getString(R.string.mobile_settings_tabs_summary), SettingsPages.FEEDS_TABS));
-
-        // MEETUBE(nav reset): the bar as older versions had it, every size at its default.
-        rows.add(SettingsRow.action(context.getString(R.string.mobile_settings_nav_reset),
-                context.getString(R.string.mobile_settings_nav_reset_summary), page -> {
-                    NavStyle.reset(context);
-                    page.rebuild();
-                }));
 
         return new SettingsPages.Page(context.getString(R.string.mobile_settings_customize_nav), rows);
     }
