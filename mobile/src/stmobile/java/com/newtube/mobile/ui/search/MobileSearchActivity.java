@@ -245,13 +245,7 @@ public class MobileSearchActivity extends MobileActivity
         mGrid.setPadding(mGrid.getPaddingLeft(), mGrid.getPaddingTop(), mGrid.getPaddingRight(), clearance);
         ((android.view.ViewGroup.MarginLayoutParams) findViewById(R.id.mobile_mini_player).getLayoutParams())
                 .bottomMargin = clearance;
-        com.newtube.mobile.ui.common.NavHider navHider = new com.newtube.mobile.ui.common.NavHider(pill);
-        navHider.setOnSlide(navY -> {
-            if (mMiniPlayer != null) {
-                mMiniPlayer.followNav(null, navY);
-            }
-        });
-        mGrid.addOnScrollListener(navHider);
+        com.newtube.mobile.ui.common.NewTubeNavBar.attachScrollTuck(mGrid, bar, pill);
         showNavPill();
     }
 

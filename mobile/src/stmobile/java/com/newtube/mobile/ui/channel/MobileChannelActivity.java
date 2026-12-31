@@ -1119,13 +1119,7 @@ public class MobileChannelActivity extends MobileActivity
         ((android.view.ViewGroup.MarginLayoutParams) findViewById(R.id.mobile_mini_player).getLayoutParams())
                 .bottomMargin = clearance;
         pill.setVisibility(View.VISIBLE);
-        com.newtube.mobile.ui.common.NavHider navHider = new com.newtube.mobile.ui.common.NavHider(pill);
-        navHider.setOnSlide(navY -> {
-            if (mMiniPlayer != null) {
-                mMiniPlayer.followNav(null, navY);
-            }
-        });
-        mGrid.addOnScrollListener(navHider);
+        com.newtube.mobile.ui.common.NewTubeNavBar.attachScrollTuck(mGrid, bar, pill);
     }
 
     @Nullable

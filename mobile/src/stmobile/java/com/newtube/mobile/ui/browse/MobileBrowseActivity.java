@@ -1682,15 +1682,8 @@ public class MobileBrowseActivity extends MobileActivity
             }
         });
         if (!com.newtube.mobile.ui.common.FocusRing.isTv(this)) { // a remote needs the tabs in reach
-            mNavHider = new com.newtube.mobile.ui.common.NavHider(findViewById(R.id.mobile_nav_glass));
-            mNavHider.setOnSlide(navY -> {
-                mNavY = navY;
-                followNav();
-            });
-            mNavFold = new NavFold(mNavHider, findViewById(R.id.mobile_nav_glass), mBottomNav, mSearchFab,
-                    findViewById(R.id.mobile_tab_fab), () -> SearchPresenter.instance(this).startSearch(null),
-                    this::showNav, () -> mNavHeld, this::followNav);
-            mContentGrid.addOnScrollListener(mNavHider);
+            com.newtube.mobile.ui.common.NewTubeNavBar.attachScrollTuck(
+                    mContentGrid, mBottomNav, findViewById(R.id.mobile_nav_glass));
             mTopHider = new com.newtube.mobile.ui.common.NavHider(findViewById(R.id.mobile_top_glass), true);
         }
         if (com.newtube.mobile.ui.common.FocusRing.isTv(this)) {
