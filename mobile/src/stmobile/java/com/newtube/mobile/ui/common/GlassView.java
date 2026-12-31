@@ -177,6 +177,11 @@ public class GlassView extends FrameLayout {
     private final Paint mTintPaint = new Paint();
     private final Paint mNoisePaint = new Paint();
     private final Paint mRimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint mGlowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private float mGlowX;
+    private float mGlowY;
+    private float mGlowAlpha;
+    @Nullable private android.animation.ValueAnimator mGlowAnim;
     private final RectF mRimRect = new RectF();
     private final int[] mLoc = new int[2];
     private final int[] mSourceLoc = new int[2];
@@ -669,10 +674,61 @@ public class GlassView extends FrameLayout {
             canvas.drawRect(0, getHeight() - mFadeBottom, getWidth(), getHeight(), mFadePaint);
             canvas.restoreToCount(faded);
         }
+        if (mGlowAlpha > 0.004f && !BatterySaver.lite()) {
+            float glowR = Math.max(88f * mDensity, Math.max(getWidth(), getHeight()) * 0.55f);
+            int centerA = Math.round(0x46 * mGlowAlpha);
+            int midA = Math.round(0x1C * mGlowAlpha);
+            mGlowPaint.setShader(new android.graphics.RadialGradient(
+                    mGlowX, mGlowY, glowR,
+                    new int[] {(centerA << 24) | 0x00FFFFFF, (midA << 24) | 0x00FFFFFF, 0x00FFFFFF},
+                    new float[] {0f, 0.45f, 1f},
+                    Shader.TileMode.CLAMP));
+            float r = radius(getWidth(), getHeight());
+            canvas.drawRoundRect(0, 0, getWidth(), getHeight(), r, r, mGlowPaint);
+        }
         if (veiled >= 0) {
             canvas.restoreToCount(veiled);
         }
         super.onDraw(canvas);
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent ev) {
+        if (!BatterySaver.lite() && mGlassShown) {
+            switch (ev.getActionMasked()) {
+                case android.view.MotionEvent.ACTION_DOWN:
+                    mGlowX = ev.getX();
+                    mGlowY = ev.getY();
+                    animateGlow(1f, 100L);
+                    break;
+                case android.view.MotionEvent.ACTION_MOVE:
+                    mGlowX = ev.getX();
+                    mGlowY = ev.getY();
+                    invalidate();
+                    break;
+                case android.view.MotionEvent.ACTION_UP:
+                case android.view.MotionEvent.ACTION_CANCEL:
+                    animateGlow(0f, 260L);
+                    break;
+                default:
+                    break;
+            }
+        }
+        return super.dispatchTouchEvent(ev);
+    }
+
+    private void animateGlow(float target, long durationMs) {
+        if (mGlowAnim != null) {
+            mGlowAnim.cancel();
+        }
+        mGlowAnim = android.animation.ValueAnimator.ofFloat(mGlowAlpha, target);
+        mGlowAnim.setDuration(durationMs);
+        mGlowAnim.setInterpolator(new android.view.animation.DecelerateInterpolator());
+        mGlowAnim.addUpdateListener(a -> {
+            mGlowAlpha = (float) a.getAnimatedValue();
+            invalidate();
+        });
+        mGlowAnim.start();
     }
 
     /** How much of a top bar's fade hangs below its own row (the pages' 20dp). */

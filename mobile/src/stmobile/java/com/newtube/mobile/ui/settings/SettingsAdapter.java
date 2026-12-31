@@ -278,6 +278,13 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 return true;
             } : null);
             itemView.setClickable(enabled);
+            if (enabled) {
+                com.newtube.mobile.ui.common.AtomicSpring.attachPressPhysics(itemView);
+            } else {
+                itemView.setOnTouchListener(null);
+                itemView.setScaleX(1f);
+                itemView.setScaleY(1f);
+            }
         }
     }
 

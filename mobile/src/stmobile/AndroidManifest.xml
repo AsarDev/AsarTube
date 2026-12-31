@@ -838,7 +838,7 @@
             android:exported="false"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.NewTube.Dialog" />
         <activity
             android:name="com.newtube.mobile.ui.channel.MobileChannelPostsActivity"
             android:exported="false"
@@ -899,7 +899,7 @@
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.NewTube.Dialog" />
 
         <!--
           Touch device-code sign-in screen (Wave 5, ARCHITECTURE.md section 7). Same
@@ -972,7 +972,7 @@
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.NewTube.Dialog" />
 
         <!-- MEETUBE(setup): the first-run setup, also opened from Settings > General. -->
         <activity

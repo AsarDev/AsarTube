@@ -22,4 +22,5 @@
     <item name="atomic_spring_trans_x" type="id" />
     <item name="atomic_spring_trans_y" type="id" />
     <item name="atomic_spring_alpha" type="id" />
+    <item name="morph_origin_controller" type="id" />
 </resources>

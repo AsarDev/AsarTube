@@ -107,6 +107,12 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
         context.startActivity(new Intent(context, MobileNotificationsActivity.class));
     }
 
+    /** Opens Notifications morphing out of the tapped bell button (Recap 2026 animation). */
+    public static void open(android.app.Activity activity, View from) {
+        com.newtube.mobile.ui.common.MorphOrigin.start(activity,
+                new Intent(activity, MobileNotificationsActivity.class), from);
+    }
+
     /** The history page, for the new-uploads summary notification. */
     public static Intent historyIntent(Context context) {
         return new Intent(context, MobileNotificationsActivity.class).putExtra(EXTRA_HISTORY, true);
@@ -116,6 +122,7 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
     protected void onCreate(@Nullable Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_mobile_notifications);
+        com.newtube.mobile.ui.common.MorphOrigin.attach(findViewById(android.R.id.content), getIntent(), state == null);
         // With a parent: without one, addTop() clears the back stack and Back closes the app.
         ViewManager.instance(this).register(MobileNotificationsActivity.class, MobileNotificationsActivity.class,
                 com.newtube.mobile.ui.browse.MobileBrowseActivity.class);
@@ -728,6 +735,19 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
     @Override protected void onStop() {
         super.onStop();
         if (mMiniPlayer != null) mMiniPlayer.onHostStop();
+    }
+
+    @Override
+    public void finish() {
+        View content = findViewById(android.R.id.content);
+        if (content != null && com.newtube.mobile.ui.common.MorphOrigin.close(content, () -> {
+            MobileNotificationsActivity.super.finish();
+            overridePendingTransition(0, 0);
+        })) {
+            return;
+        }
+        super.finish();
+        overridePendingTransition(0, 0);
     }
 
     @Override protected void onDestroy() {

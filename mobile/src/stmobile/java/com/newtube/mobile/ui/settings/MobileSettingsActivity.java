@@ -64,6 +64,7 @@ public class MobileSettingsActivity extends MobileActivity {
         registerBackHandler(this::finish, () -> true);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mobile_settings);
+        com.newtube.mobile.ui.common.MorphOrigin.attach(findViewById(android.R.id.content), getIntent(), savedInstanceState == null);
 
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction()
@@ -76,6 +77,19 @@ public class MobileSettingsActivity extends MobileActivity {
             }
         }
         askKidsPin(savedInstanceState != null && sKidsPinTyped);
+    }
+
+    @Override
+    public void finish() {
+        View content = findViewById(android.R.id.content);
+        if (content != null && com.newtube.mobile.ui.common.MorphOrigin.close(content, () -> {
+            MobileSettingsActivity.super.finish();
+            overridePendingTransition(0, 0);
+        })) {
+            return;
+        }
+        super.finish();
+        overridePendingTransition(0, 0);
     }
 
     /** MEETUBE(profiles): here and not at each way in: Settings open from a dozen places. */

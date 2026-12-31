@@ -87,18 +87,18 @@ public final class Haptics {
     private Haptics() {
     }
 
-    /** MEETUBE(haptics): Settings > App > Haptics. Every vibration of the app asks this first. */
+    /** Settings > App > Haptics. Off by default. */
     public static boolean isOn(@NonNull Context context) {
-        return context.getSharedPreferences("meetube_app", Context.MODE_PRIVATE).getBoolean("haptics", true);
+        return context.getSharedPreferences("meetube_app", Context.MODE_PRIVATE).getBoolean("haptics", false);
     }
 
     public static void setOn(@NonNull Context context, boolean on) {
         context.getSharedPreferences("meetube_app", Context.MODE_PRIVATE).edit().putBoolean("haptics", on).apply();
     }
 
-    /** A tick as a swipe pages to the next or previous short; on by default, its own switch under Haptics. */
+    /** A tick as a swipe pages to the next or previous short; off by default. */
     public static boolean shortsSwipe(@NonNull Context context) {
-        return context.getSharedPreferences("meetube_app", Context.MODE_PRIVATE).getBoolean("haptics_shorts", true);
+        return context.getSharedPreferences("meetube_app", Context.MODE_PRIVATE).getBoolean("haptics_shorts", false);
     }
 
     public static void setShortsSwipe(@NonNull Context context, boolean on) {

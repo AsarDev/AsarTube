@@ -89,10 +89,10 @@ public final class NavBloom extends Drawable {
         });
     }
 
-    /** Until the user picks one: the accent (red) in the light theme, the plain white in the dark. */
+    /** Default Tab glow: Tab colors (MODE_TABS). */
     public static int mode(Context context) {
         if (sMode == -1) {
-            sMode = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(KEY_MODE, UNSET);
+            sMode = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(KEY_MODE, MODE_TABS);
         }
         // MEETUBE(nav style): untouched, Glassy glass and Liquid mark the tab with their capsule alone and Minimal
         // jelly with a plain spotlight (drawn wide in draw()); a pick wins on every style.

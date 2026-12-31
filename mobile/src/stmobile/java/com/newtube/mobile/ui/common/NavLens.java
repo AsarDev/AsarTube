@@ -37,8 +37,8 @@ public final class NavLens extends View {
     private static final long GLIDE_DELAY_MS = 16;
     private static final float GROW_MS = 90f;
     private static final float SETTLE_MS = 140f;
-    private static final float GLIDE_STIFFNESS = 1000f;
-    private static final float GLIDE_DAMPING = 0.82f;
+    private static final float GLIDE_STIFFNESS = 380f;
+    private static final float GLIDE_DAMPING = 0.72f;
     public static final long JIGGLE_MS = 700;
     private static final float JIGGLE_LEAN_DP = 6f;
     static final long JELLY_JIGGLE_MS = 550;

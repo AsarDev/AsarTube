@@ -173,6 +173,7 @@ public class MobileSearchActivity extends MobileActivity
         setContentView(R.layout.activity_mobile_search);
 
         registerBackHandler(this::handleBack, () -> !coversResults());
+        com.newtube.mobile.ui.common.MorphOrigin.attach(findViewById(android.R.id.content), getIntent(), savedInstanceState == null);
 
         bindViews();
         mMiniPlayer = new MobileMiniPlayerController(this);
@@ -1075,6 +1076,19 @@ public class MobileSearchActivity extends MobileActivity
         if (mMiniPlayer != null) {
             mMiniPlayer.onHostStop();
         }
+    }
+
+    @Override
+    public void finish() {
+        View content = findViewById(android.R.id.content);
+        if (content != null && com.newtube.mobile.ui.common.MorphOrigin.close(content, () -> {
+            MobileSearchActivity.super.finish();
+            overridePendingTransition(0, 0);
+        })) {
+            return;
+        }
+        super.finish();
+        overridePendingTransition(0, 0);
     }
 
     @Override

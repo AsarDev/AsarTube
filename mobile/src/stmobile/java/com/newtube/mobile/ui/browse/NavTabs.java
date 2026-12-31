@@ -53,8 +53,8 @@ public final class NavTabs {
             String.valueOf(MediaGroup.TYPE_USER_PLAYLISTS),
             String.valueOf(MediaGroup.TYPE_PLAYBACK_QUEUE), String.valueOf(MediaGroup.TYPE_NOTIFICATIONS),
             String.valueOf(MediaGroup.TYPE_BLOCKED_CHANNELS));
-    /** The bar as it was before the tabs could be picked. */
-    private static final int[] DEFAULTS = {MediaGroup.TYPE_SHORTS, VideoDownloads.SECTION_ID};
+    /** Default bottom bar tabs: Shorts and Subscriptions (Downloads stays in You tab). */
+    private static final int[] DEFAULTS = {MediaGroup.TYPE_SHORTS, MediaGroup.TYPE_SUBSCRIPTIONS};
 
     private NavTabs() {
     }
@@ -253,9 +253,9 @@ public final class NavTabs {
         prefs(context).edit().putBoolean(KEY_SHORTS_NAV, shown).apply();
     }
 
-    /** Issue #645: the Shorts tab's icon as YouTube draws it, slanted. Off by default. */
+    /** Issue #645: the Shorts tab's icon as YouTube draws it, slanted. On by default. */
     public static boolean youTubeShortsIcon(Context context) {
-        return prefs(context).getBoolean(KEY_SHORTS_ICON, false);
+        return prefs(context).getBoolean(KEY_SHORTS_ICON, true);
     }
 
     public static void setYouTubeShortsIcon(Context context, boolean on) {

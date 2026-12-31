@@ -32,14 +32,14 @@ public final class FrostTransition extends Visibility {
     @Override
     public Animator onAppear(@NonNull ViewGroup sceneRoot, @NonNull View view,
             @Nullable TransitionValues startValues, @Nullable TransitionValues endValues) {
-        return mBack ? backAnimator(view, true) : animator(view, true);
+        return (mBack && BackPeek.sSwiping) ? backAnimator(view, true) : animator(view, true);
     }
 
     @Nullable
     @Override
     public Animator onDisappear(@NonNull ViewGroup sceneRoot, @NonNull View view,
             @Nullable TransitionValues startValues, @Nullable TransitionValues endValues) {
-        return mBack ? backAnimator(view, false) : animator(view, false);
+        return (mBack && BackPeek.sSwiping) ? backAnimator(view, false) : animator(view, false);
     }
 
     /** Linear under a swipe, whose progress is the animation's; eased after a tap on the arrow. */
@@ -95,6 +95,9 @@ public final class FrostTransition extends Visibility {
 
     private static void apply(View view, float alpha, float radius) {
         view.setAlpha(alpha);
+        float scale = 0.96f + 0.04f * alpha;
+        view.setScaleX(scale);
+        view.setScaleY(scale);
         if (Build.VERSION.SDK_INT >= 31) {
             float blur = radius * (1f - alpha);
             view.setRenderEffect(blur < 0.5f ? null : RenderEffect.createBlurEffect(
@@ -104,6 +107,8 @@ public final class FrostTransition extends Visibility {
 
     private static void reset(View view) {
         view.setAlpha(1f);
+        view.setScaleX(1f);
+        view.setScaleY(1f);
         if (Build.VERSION.SDK_INT >= 31) {
             view.setRenderEffect(null);
         }

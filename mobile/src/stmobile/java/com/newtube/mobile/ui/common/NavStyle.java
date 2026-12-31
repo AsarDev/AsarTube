@@ -40,8 +40,8 @@ public final class NavStyle {
     public static final int SIZE_MIN = 80;
     public static final int SIZE_MAX = 125;
     public static final int SPACING_MAX = 40;
-    private static final int SIZE_DEFAULT = 100;
-    private static final int SPACING_DEFAULT = 16;
+    private static final int SIZE_DEFAULT = 85;
+    private static final int SPACING_DEFAULT = 7;
     private static final String PREFS = "meetube_app";
     private static final String KEY_STYLE = "nav_style";
     private static final String KEY_SIZE = "nav_size";
@@ -108,7 +108,7 @@ public final class NavStyle {
         edit.apply();
         com.newtube.mobile.ui.browse.NavBloom.resetMode(context);
         com.newtube.mobile.ui.browse.NavTabs.resetNavLook(context);
-        NavHider.setFixed(context, false, false);
+        NavHider.setFixed(context, false, true);
     }
 
     public static void setStyle(Context context, int style) {
@@ -134,8 +134,7 @@ public final class NavStyle {
     }
 
     /**
-     * How see-through the bar is, 0 (solid) to 100 (blur only); unset, the style's own design. Each
-     * style keeps its own (shared, they made every style the same bar).
+     * How see-through the bar is, 0 (solid) to 100 (blur only); unset, 60% default.
      */
     public static int clear(Context context) {
         return clear(context, style(context));
@@ -144,10 +143,9 @@ public final class NavStyle {
     private static int clear(Context context, int style) {
         String key = KEY_CLEAR + "_" + style;
         if (!prefs(context).contains(key)) {
-            int design = styleTint(context, style, ContextCompat.getColor(context, R.color.meetube_glass_tint)) >>> 24;
-            return CLEAR_MAX - Math.round(design * CLEAR_MAX / 255f);
+            return style == MEETUBE ? 60 : CLEAR_MAX - Math.round((styleTint(context, style, ContextCompat.getColor(context, R.color.meetube_glass_tint)) >>> 24) * CLEAR_MAX / 255f);
         }
-        return Math.max(0, Math.min(CLEAR_MAX, prefs(context).getInt(key, 0)));
+        return Math.max(0, Math.min(CLEAR_MAX, prefs(context).getInt(key, 60)));
     }
 
     public static void setClear(Context context, int percent) {
@@ -175,7 +173,7 @@ public final class NavStyle {
     }
 
     public static int lensSize(Context context) {
-        return lensValue(context, KEY_LENS_SIZE, LENS_SIZE_MIN, LENS_SIZE_MAX, 100);
+        return lensValue(context, KEY_LENS_SIZE, LENS_SIZE_MIN, LENS_SIZE_MAX, 90);
     }
 
     public static void setLensSize(Context context, int percent) {
@@ -183,7 +181,7 @@ public final class NavStyle {
     }
 
     public static int lensZoom(Context context) {
-        return lensValue(context, KEY_LENS_ZOOM, LENS_ZOOM_MIN, LENS_ZOOM_MAX, 112);
+        return lensValue(context, KEY_LENS_ZOOM, LENS_ZOOM_MIN, LENS_ZOOM_MAX, 100);
     }
 
     public static void setLensZoom(Context context, int percent) {
@@ -191,7 +189,7 @@ public final class NavStyle {
     }
 
     public static int lensRefraction(Context context) {
-        return lensValue(context, KEY_LENS_REFRACTION, 0, LENS_REFRACTION_MAX, 16);
+        return lensValue(context, KEY_LENS_REFRACTION, 0, LENS_REFRACTION_MAX, 0);
     }
 
     public static void setLensRefraction(Context context, int dp) {
@@ -199,7 +197,7 @@ public final class NavStyle {
     }
 
     public static int lensFrost(Context context) {
-        return lensValue(context, KEY_LENS_FROST, 0, LENS_FROST_MAX, 6);
+        return lensValue(context, KEY_LENS_FROST, 0, LENS_FROST_MAX, 0);
     }
 
     public static void setLensFrost(Context context, int percent) {
@@ -218,7 +216,8 @@ public final class NavStyle {
     /** The bar's frost colour for a style, over the layout's own ({@code base}), with that style's transparency. */
     static int tint(Context context, int style, int base) {
         int tint = styleTint(context, style, base);
-        if (Glass.isSolid() || !prefs(context).contains(KEY_CLEAR + "_" + style)) return tint;
+        if (Glass.isSolid()) return tint;
+        if (!prefs(context).contains(KEY_CLEAR + "_" + style) && style != MEETUBE) return tint;
         int alpha = Math.round(255f * (CLEAR_MAX - clear(context, style)) / CLEAR_MAX);
         return (tint & 0x00FFFFFF) | (alpha << 24);
     }

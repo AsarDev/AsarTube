@@ -1,0 +1,166 @@
+package com.newtube.mobile.ui.common;
+
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.Outline;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+import android.view.animation.Interpolator;
+import android.view.animation.PathInterpolator;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.liskovsoft.smartyoutubetv2.tv.R;
+
+/**
+ * Shared-origin zero-flicker capsule morph animation modeled directly after Recap 2026
+ * ({@code MobileRecapActivity}).
+ *
+ * <p>Records the exact screen bounds of the tapped button ({@link #putBounds}), grows the new
+ * screen cleanly out of that button via {@link ViewOutlineProvider} rounded-capsule clipping
+ * with {@code overridePendingTransition(0, 0)}, and shrinks back into the exact same button on
+ * close.
+ */
+public final class MorphOrigin {
+    public static final String EXTRA_FROM = "asartube:morph_from";
+    private static final long OPEN_MS = 380L;
+    private static final long CLOSE_MS = 280L;
+    private static final Interpolator OPEN_CURVE = new PathInterpolator(0.2f, 0f, 0f, 1f);
+    private static final Interpolator CLOSE_CURVE = new PathInterpolator(0.32f, 0f, 0.67f, 0f);
+
+    private final View mRoot;
+    private final Rect mFrom = new Rect();
+    private float mMorph = 1f;
+    private boolean mClosing;
+    @Nullable private ValueAnimator mAnimator;
+
+    private MorphOrigin(@NonNull View root, @NonNull int[] rawBounds) {
+        mRoot = root;
+        mFrom.set(rawBounds[0], rawBounds[1], rawBounds[2], rawBounds[3]);
+    }
+
+    /** Stores the tapped button's screen bounds into {@code intent}. */
+    public static void putBounds(@NonNull Intent intent, @Nullable View from) {
+        if (from == null || from.getWidth() == 0 || from.getHeight() == 0) {
+            return;
+        }
+        int[] at = new int[2];
+        from.getLocationOnScreen(at);
+        intent.putExtra(EXTRA_FROM, new int[] {
+                at[0], at[1], at[0] + from.getWidth(), at[1] + from.getHeight()
+        });
+    }
+
+    /**
+     * Launches {@code intent} growing out of {@code from} with zero window transition flicker.
+     */
+    public static void start(@NonNull Activity activity, @NonNull Intent intent, @Nullable View from) {
+        putBounds(intent, from);
+        activity.startActivity(intent);
+        activity.overridePendingTransition(0, 0);
+    }
+
+    /**
+     * Attaches the capsule morph opening animation to {@code root} if {@code intent} carries
+     * {@link #EXTRA_FROM}. Returns the controller (stored as a tag on {@code root}) or {@code null}.
+     */
+    @Nullable
+    public static MorphOrigin attach(@NonNull View root, @Nullable Intent intent, boolean isFreshCreate) {
+        if (!isFreshCreate || intent == null) {
+            return null;
+        }
+        int[] raw = intent.getIntArrayExtra(EXTRA_FROM);
+        if (raw == null || raw.length != 4) {
+            return null;
+        }
+        MorphOrigin controller = new MorphOrigin(root, raw);
+        controller.mMorph = 0f;
+        root.setTag(R.id.morph_origin_controller, controller);
+        root.setAlpha(0f);
+        root.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View view, Outline outline) {
+                int w = view.getWidth();
+                int h = view.getHeight();
+                if (w <= 0 || h <= 0) {
+                    return;
+                }
+                float m = controller.mMorph;
+                int left = Math.round(controller.mFrom.left * (1f - m));
+                int top = Math.round(controller.mFrom.top * (1f - m));
+                int right = Math.round(controller.mFrom.right + (w - controller.mFrom.right) * m);
+                int bottom = Math.round(controller.mFrom.bottom + (h - controller.mFrom.bottom) * m);
+                float square = Math.max(0f, (m - 0.72f) / 0.28f);
+                square = square * square * (3f - 2f * square);
+                float round = Math.min(right - left, bottom - top) * 0.5f;
+                outline.setRoundRect(left, top, right, bottom, round * (1f - square));
+            }
+        });
+        root.setClipToOutline(true);
+        root.post(() -> {
+            int[] at = new int[2];
+            root.getLocationOnScreen(at);
+            controller.mFrom.offset(-at[0], -at[1]);
+            controller.animateTo(1f, OPEN_MS, OPEN_CURVE, () -> {
+                root.setClipToOutline(false);
+                root.setAlpha(1f);
+            });
+        });
+        return controller;
+    }
+
+    /**
+     * Shrinks {@code root} back into the originating button before invoking {@code onDone}.
+     * Returns {@code true} if an animated close started, {@code false} if caller should finish immediately.
+     */
+    public static boolean close(@NonNull View root, @NonNull Runnable onDone) {
+        Object tag = root.getTag(R.id.morph_origin_controller);
+        if (!(tag instanceof MorphOrigin)) {
+            return false;
+        }
+        MorphOrigin controller = (MorphOrigin) tag;
+        if (controller.mClosing) {
+            return true;
+        }
+        controller.mClosing = true;
+        root.setClipToOutline(true);
+        controller.animateTo(0f, CLOSE_MS, CLOSE_CURVE, onDone);
+        return true;
+    }
+
+    private void animateTo(float target, long durationMs, @NonNull Interpolator interpolator,
+                           @Nullable Runnable onEnd) {
+        if (mAnimator != null) {
+            mAnimator.cancel();
+        }
+        mAnimator = ValueAnimator.ofFloat(mMorph, target);
+        mAnimator.setDuration(durationMs);
+        mAnimator.setInterpolator(interpolator);
+        mAnimator.addUpdateListener(a -> {
+            mMorph = (float) a.getAnimatedValue();
+            mRoot.setAlpha(Math.min(1f, mMorph * 2.2f));
+            mRoot.invalidateOutline();
+        });
+        mAnimator.addListener(new AnimatorListenerAdapter() {
+            private boolean cancelled;
+
+            @Override
+            public void onAnimationCancel(Animator animation) {
+                cancelled = true;
+            }
+
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                if (!cancelled && onEnd != null) {
+                    onEnd.run();
+                }
+            }
+        });
+        mAnimator.start();
+    }
+}

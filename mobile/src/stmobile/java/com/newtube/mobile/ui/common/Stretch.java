@@ -82,9 +82,9 @@ public final class Stretch {
         return Build.VERSION.SDK_INT >= 29 ? new Stretch(view, followers) : null;
     }
 
-    /** Customization's Bar stretch: off unless picked. */
+    /** Customization's Bar stretch: on by default. */
     public static boolean barOn(Context context) {
-        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("bar", false);
+        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("bar", true);
     }
 
     public static void setBarOn(Context context, boolean on) {

@@ -589,7 +589,7 @@ public class MobileBrowseActivity extends MobileActivity
                 v -> com.newtube.mobile.downloads.DownloadMenu.confirmDeleteAll(this));
         // MEETUBE(notifications): the bell opens YouTube's inbox, read with the web sign-in (the TV
         // sign-in is refused it, issue #326); the upload alerts' channels stay in Settings > Notifications.
-        mBellButton.setOnClickListener(v -> com.newtube.mobile.ui.notifications.MobileNotificationsActivity.open(this));
+        mBellButton.setOnClickListener(v -> com.newtube.mobile.ui.notifications.MobileNotificationsActivity.open(this, v));
         // A long press on any top bar button: the settings that add or remove them.
         View.OnLongClickListener barSettings = v -> {
             startActivity(com.newtube.mobile.ui.settings.MobileSettingsActivity.intent(
@@ -1824,7 +1824,12 @@ public class MobileBrowseActivity extends MobileActivity
      * {@link com.newtube.mobile.ui.settings.SettingsPages}.
      */
     private void openSettings() {
-        startActivity(com.newtube.mobile.ui.settings.MobileSettingsActivity.intent(this, null));
+        View from = findViewById(R.id.mobile_you_settings);
+        if (from == null || !from.isShown()) {
+            from = findViewById(R.id.mobile_brand_glass);
+        }
+        com.newtube.mobile.ui.common.MorphOrigin.start(this,
+                com.newtube.mobile.ui.settings.MobileSettingsActivity.intent(this, null), from);
     }
 
     private void setupBottomNav() {
@@ -4125,13 +4130,6 @@ public class MobileBrowseActivity extends MobileActivity
                 loadHomeChips();
             }
             long selected = mCurrentSectionId;
-            // MEETUBE(issue #618): with Subscriptions moved into You, a chip for it first, not a dig through You.
-            if (mBottomNav.getMenu().findItem(toMenuItemId(MediaGroup.TYPE_SUBSCRIPTIONS)) == null) {
-                BrowseSection subs = findKnownSection(MediaGroup.TYPE_SUBSCRIPTIONS);
-                if (subs != null) {
-                    chips.add(new FeedStrip.Item(MediaGroup.TYPE_SUBSCRIPTIONS, subs.getTitle(), null, null));
-                }
-            }
             for (int chip : HOME_CHIPS) {
                 if (com.newtube.mobile.Profiles.hidesHomeFeed()) {
                     break; // MEETUBE(profiles): its topics are feeds too
