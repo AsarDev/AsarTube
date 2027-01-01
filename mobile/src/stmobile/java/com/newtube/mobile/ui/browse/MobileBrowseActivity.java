@@ -786,6 +786,13 @@ public class MobileBrowseActivity extends MobileActivity
         com.newtube.mobile.ui.common.SkeletonReveal.trace("skeleton " + (visible ? "show" : "hide") + " shows=" + mSkeletonShows
                 + " videos=" + mCurrentVideos.size() + " children=" + mContentGrid.getChildCount());
         if (visible) {
+            if (!mCurrentVideos.isEmpty() && mContentGrid != null && mContentGrid.getChildCount() > 0) {
+                mFeedSkeleton.animate().cancel();
+                mFeedSkeleton.setVisibility(View.GONE);
+                mFeedSkeleton.setAlpha(1f);
+                showGridUnderSkeleton();
+                return;
+            }
             mSkeletonShows++;
             mFeedSkeleton.removeCallbacks(mSkeletonLeaveDeadline);
             mFeedSkeleton.animate().cancel();
@@ -2290,7 +2297,7 @@ public class MobileBrowseActivity extends MobileActivity
     private int mLastNonShortsNavItem = MediaGroup.TYPE_HOME + ITEM_ID_OFFSET;
 
     private void maybeLaunchShorts() {
-        if (!mShortsLaunchPending || mCurrentSectionId != MediaGroup.TYPE_SHORTS || mYouShowing || mNavLensGliding
+        if (!mShortsLaunchPending || mCurrentSectionId != MediaGroup.TYPE_SHORTS || mYouShowing
                 || !getLifecycle().getCurrentState().isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
             return;
         }
@@ -3616,6 +3623,7 @@ public class MobileBrowseActivity extends MobileActivity
                 mScrollToRestore = null;
             }
             com.newtube.mobile.LaunchMilestones.onFeedSnapshotPainted(sectionId, mCurrentVideos.size());
+            mContentGrid.post(com.newtube.mobile.ui.common.LaunchSplash::markContentReady);
         } else if (mLastSessionFallback != null) {
             setSkeletonVisible(true);
         }

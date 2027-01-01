@@ -2768,18 +2768,40 @@ public class MobilePlaybackActivity extends MobileActivity
         });
     }
 
-    /** Smoothly toggles video Fit vs Zoom/Fill when tapping the top-bar Resize button. */
+    private static final int[] PLAYER_RESIZE_MODES = {
+            PlayerConstants.RESIZE_MODE_DEFAULT,
+            PlayerConstants.RESIZE_MODE_FIT_WIDTH,
+            PlayerConstants.RESIZE_MODE_FIT_HEIGHT,
+            PlayerConstants.RESIZE_MODE_FIT_BOTH,
+            PlayerConstants.RESIZE_MODE_STRETCH
+    };
+    @Nullable
+    private android.widget.Toast mResizeToast;
+
+    /** Smoothly cycles through all 5 Settings Video Zoom/Resize options from the player Zoom button. */
     private void toggleVideoResizeSmooth(@Nullable View button) {
         if (button != null) {
             com.newtube.mobile.ui.common.Haptics.click(button);
-            button.animate().scaleX(0.84f).scaleY(0.84f).setDuration(90)
-                    .withEndAction(() -> button.animate().scaleX(1f).scaleY(1f).setDuration(140).start()).start();
+            button.animate().scaleX(0.84f).scaleY(0.84f).setDuration(80)
+                    .withEndAction(() -> button.animate().scaleX(1f).scaleY(1f).setDuration(130).start()).start();
         }
         PlayerData playerData = PlayerData.instance(this);
-        int next = playerData.getResizeMode() == RESIZE_MODE_FIT_BOTH
-                ? RESIZE_MODE_DEFAULT : RESIZE_MODE_FIT_BOTH;
+        int current = playerData.getResizeMode();
+        int idx = 0;
+        for (int i = 0; i < PLAYER_RESIZE_MODES.length; i++) {
+            if (PLAYER_RESIZE_MODES[i] == current) {
+                idx = i;
+                break;
+            }
+        }
+        int next = PLAYER_RESIZE_MODES[(idx + 1) % PLAYER_RESIZE_MODES.length];
         playerData.setResizeMode(next);
         animateResizeMode(next);
+        if (mResizeToast != null) {
+            mResizeToast.cancel();
+        }
+        mResizeToast = android.widget.Toast.makeText(this, zoomLabel(), android.widget.Toast.LENGTH_SHORT);
+        mResizeToast.show();
     }
 
     /** Whether long-video auto-rotate on phone tilt is enabled in Playback settings. */

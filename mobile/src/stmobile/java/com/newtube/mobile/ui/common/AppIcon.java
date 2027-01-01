@@ -64,7 +64,9 @@ public final class AppIcon {
      * Icon backgrounds, as alias suffixes; "" is Black, the default. Only the first {@link #PLAIN} icons
      * float on a background (each has an alias per background, e.g. RubyWhite); the rest are full pictures.
      */
-    public static final String[] BACKGROUNDS = {"", "White", "Red", "Glass"};
+    public static final String[] BACKGROUNDS = {
+            "", "White", "Red", "Glass", "IosGlass", "Samsung", "PrismBlur", "Obsidian"
+    };
     private static final int PLAIN = 8;
     private static final String[] ALIASES = new String[ICONS.length + PLAIN * (BACKGROUNDS.length - 1)];
     static {

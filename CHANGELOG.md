@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.21** Asar](#3921-asar) | 2027-01-01 | Fixed skeleton overlay over live cards, 4 new icon backgrounds (iOS Glass, Samsung One UI, Prism Blur, Obsidian Glass), 4 new animated spinners, all 5 player Zoom modes on Zoom button, faster Home↔Shorts, YouTube-style launch preload |
 | [**3.9.20** Asar](#3920-asar) | 2026-12-31 | Slightly higher floating nav bar gap (12dp) for cleaner spacing on both gesture and 3-button nav |
 | [**3.9.19** Asar](#3919-asar) | 2026-12-31 | Exact NewTube_Plus scroll-tuck everywhere (including You tab & MeeTune), YouTube-style launch splash that waits for Home preload |
 | [**3.9.18** Asar](#3918-asar) | 2026-12-31 | Smoother downward nav scroll-tuck, lag-free Settings scrolling, true 144Hz display mode support |
@@ -81,6 +82,23 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.21 Asar
+*2027-01-01*
+
+### 🐛 Fixed
+- **Skeleton overlay over loaded video cards:** Added an opaque background to `mobile_feed_skeleton.xml` and guarded `MobileBrowseActivity.setSkeletonVisible(true)` so populated feeds (like switching Subs → Home) never get grey skeleton blocks rendered over real videos.
+
+### ✨ New
+- **4 new icon background styles:** Added **iOS Glass**, **Samsung One UI**, **Prism Blur**, and **Obsidian Glass** icon backgrounds across all 8 adaptive icon variants (32 new adaptive mipmaps + manifest aliases).
+- **4 new animated loading spinners:** Added **Helix Wave**, **Prism Spin**, **Comet Trail**, and **Ripple Bloom** (`16` total spinners in Settings → Customization).
+
+### 🛠️ Changed
+- **All 5 player Zoom/Resize options:** Tapping the video player top-bar Zoom button now cycles smoothly through all 5 Settings options (**Default**, **Fit width**, **Fit height**, **Fit both / Zoom**, **Stretch**) with an instant mode label.
+- **Faster Home ↔ Shorts switching:** Removed the `mNavLensGliding` launch wait in `maybeLaunchShorts()` so Shorts opens immediately and smoothly.
+- **YouTube-style launch preload:** Wired `LaunchSplash.markContentReady()` to cached Home snapshot painting and tuned the preload hold window (`2.4s` max cap).
+
+---
 
 ## 3.9.20 Asar
 *2026-12-31*

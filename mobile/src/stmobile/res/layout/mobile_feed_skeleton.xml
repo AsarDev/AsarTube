@@ -9,6 +9,7 @@
     android:id="@+id/mobile_feed_skeleton"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/mobile_color_background"
     android:orientation="vertical"
     android:paddingHorizontal="0dp"
     android:paddingTop="@dimen/mobile_card_spacing"

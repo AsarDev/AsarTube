@@ -785,6 +785,18 @@
     <style name="ThemeOverlay.MeeTube.Loader.AuroraGlow" parent="">
         <item name="meetubeLoader">@drawable/avd_aurora_glow</item>
     </style>
+    <style name="ThemeOverlay.MeeTube.Loader.HelixWave" parent="">
+        <item name="meetubeLoader">@drawable/avd_helix_wave</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Loader.PrismSpin" parent="">
+        <item name="meetubeLoader">@drawable/avd_prism_spin</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Loader.CometTrail" parent="">
+        <item name="meetubeLoader">@drawable/avd_comet_trail</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Loader.RippleBloom" parent="">
+        <item name="meetubeLoader">@drawable/avd_ripple_bloom</item>
+    </style>
 
     <style name="Widget.MeeTube.Loader" parent="android:Widget.Material.ProgressBar">
         <item name="android:indeterminateDrawable">?attr/meetubeLoader</item>

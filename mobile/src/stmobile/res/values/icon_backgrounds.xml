@@ -26,4 +26,36 @@
     <item name="app_icon_blaze_white" type="mipmap">@mipmap/app_icon_blaze</item>
     <item name="app_icon_blaze_red" type="mipmap">@mipmap/app_icon_blaze</item>
     <item name="app_icon_blaze_glass" type="mipmap">@mipmap/app_icon_blaze</item>
+    <item name="app_icon_iosglass" type="mipmap">@mipmap/app_icon</item>
+    <item name="app_icon_samsung" type="mipmap">@mipmap/app_icon</item>
+    <item name="app_icon_prismblur" type="mipmap">@mipmap/app_icon</item>
+    <item name="app_icon_obsidian" type="mipmap">@mipmap/app_icon</item>
+    <item name="app_icon_classic_iosglass" type="mipmap">@mipmap/app_icon_classic</item>
+    <item name="app_icon_classic_samsung" type="mipmap">@mipmap/app_icon_classic</item>
+    <item name="app_icon_classic_prismblur" type="mipmap">@mipmap/app_icon_classic</item>
+    <item name="app_icon_classic_obsidian" type="mipmap">@mipmap/app_icon_classic</item>
+    <item name="app_icon_fantasy_iosglass" type="mipmap">@mipmap/app_icon_fantasy</item>
+    <item name="app_icon_fantasy_samsung" type="mipmap">@mipmap/app_icon_fantasy</item>
+    <item name="app_icon_fantasy_prismblur" type="mipmap">@mipmap/app_icon_fantasy</item>
+    <item name="app_icon_fantasy_obsidian" type="mipmap">@mipmap/app_icon_fantasy</item>
+    <item name="app_icon_glass_heart_iosglass" type="mipmap">@mipmap/app_icon_glass_heart</item>
+    <item name="app_icon_glass_heart_samsung" type="mipmap">@mipmap/app_icon_glass_heart</item>
+    <item name="app_icon_glass_heart_prismblur" type="mipmap">@mipmap/app_icon_glass_heart</item>
+    <item name="app_icon_glass_heart_obsidian" type="mipmap">@mipmap/app_icon_glass_heart</item>
+    <item name="app_icon_ruby_iosglass" type="mipmap">@mipmap/app_icon_ruby</item>
+    <item name="app_icon_ruby_samsung" type="mipmap">@mipmap/app_icon_ruby</item>
+    <item name="app_icon_ruby_prismblur" type="mipmap">@mipmap/app_icon_ruby</item>
+    <item name="app_icon_ruby_obsidian" type="mipmap">@mipmap/app_icon_ruby</item>
+    <item name="app_icon_play_iosglass" type="mipmap">@mipmap/app_icon_play</item>
+    <item name="app_icon_play_samsung" type="mipmap">@mipmap/app_icon_play</item>
+    <item name="app_icon_play_prismblur" type="mipmap">@mipmap/app_icon_play</item>
+    <item name="app_icon_play_obsidian" type="mipmap">@mipmap/app_icon_play</item>
+    <item name="app_icon_play_dark_iosglass" type="mipmap">@mipmap/app_icon_play_dark</item>
+    <item name="app_icon_play_dark_samsung" type="mipmap">@mipmap/app_icon_play_dark</item>
+    <item name="app_icon_play_dark_prismblur" type="mipmap">@mipmap/app_icon_play_dark</item>
+    <item name="app_icon_play_dark_obsidian" type="mipmap">@mipmap/app_icon_play_dark</item>
+    <item name="app_icon_blaze_iosglass" type="mipmap">@mipmap/app_icon_blaze</item>
+    <item name="app_icon_blaze_samsung" type="mipmap">@mipmap/app_icon_blaze</item>
+    <item name="app_icon_blaze_prismblur" type="mipmap">@mipmap/app_icon_blaze</item>
+    <item name="app_icon_blaze_obsidian" type="mipmap">@mipmap/app_icon_blaze</item>
 </resources>

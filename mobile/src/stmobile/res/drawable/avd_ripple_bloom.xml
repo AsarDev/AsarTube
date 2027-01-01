@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="48dp"
+            android:height="48dp"
+            android:viewportWidth="48"
+            android:viewportHeight="48">
+            <group
+                android:name="ripple_a"
+                android:pivotX="24"
+                android:pivotY="24">
+                <path
+                    android:name="ring_a"
+                    android:pathData="M24,10 A14,14 0 1,1 23.99,10"
+                    android:strokeWidth="2.8"
+                    android:strokeColor="#00E5FF" />
+            </group>
+            <group
+                android:name="ripple_b"
+                android:pivotX="24"
+                android:pivotY="24">
+                <path
+                    android:name="ring_b"
+                    android:pathData="M24,16 A8,8 0 1,1 23.99,16"
+                    android:strokeWidth="2.6"
+                    android:strokeColor="#FF4081" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="ripple_a">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.35"
+                    android:valueTo="1.25"
+                    android:duration="1100"
+                    android:repeatCount="infinite"
+                    android:interpolator="@android:interpolator/decelerate_quad" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:valueFrom="0.35"
+                    android:valueTo="1.25"
+                    android:duration="1100"
+                    android:repeatCount="infinite"
+                    android:interpolator="@android:interpolator/decelerate_quad" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="ring_a">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="strokeAlpha"
+                android:valueFrom="1"
+                android:valueTo="0"
+                android:duration="1100"
+                android:repeatCount="infinite"
+                android:interpolator="@android:interpolator/decelerate_quad" />
+        </aapt:attr>
+    </target>
+    <target android:name="ripple_b">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.4"
+                    android:valueTo="1.45"
+                    android:duration="1100"
+                    android:startOffset="550"
+                    android:repeatCount="infinite"
+                    android:interpolator="@android:interpolator/decelerate_quad" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:valueFrom="0.4"
+                    android:valueTo="1.45"
+                    android:duration="1100"
+                    android:startOffset="550"
+                    android:repeatCount="infinite"
+                    android:interpolator="@android:interpolator/decelerate_quad" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="ring_b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="strokeAlpha"
+                android:valueFrom="1"
+                android:valueTo="0"
+                android:duration="1100"
+                android:startOffset="550"
+                android:repeatCount="infinite"
+                android:interpolator="@android:interpolator/decelerate_quad" />
+        </aapt:attr>
+    </target>
+</animated-vector>

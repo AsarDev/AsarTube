@@ -27,7 +27,7 @@ public final class LaunchSplash {
     private static final String PREFS = "launch_splash";
     private static final String STYLE = "style";
     private static final long PLAY_MS = 480; // every avd_splash_*'s length
-    private static final long MAX_WAIT_MS = 1800; // cap wait so offline/slow networks never stall
+    private static final long MAX_WAIT_MS = 2400; // cap wait so offline/slow networks never stall
     private static final long FADE_MS = 180;
     private static boolean sPlayed;
     private static boolean sAnimDone;

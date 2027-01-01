@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- iOS Liquid Glass icon background: crystalline frosted white-ice gradient with luminous sheen. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <gradient
+                android:angle="315"
+                android:startColor="#F8FBFF"
+                android:centerColor="#DDE7F4"
+                android:endColor="#B8C8DC" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient
+                android:type="radial"
+                android:gradientRadius="68%p"
+                android:centerX="0.28"
+                android:centerY="0.22"
+                android:startColor="#CCFFFFFF"
+                android:endColor="#00FFFFFF" />
+        </shape>
+    </item>
+</layer-list>

@@ -247,6 +247,10 @@ public final class AppPages {
                 .option(context.getString(R.string.mobile_icon_background_white), R.mipmap.app_icon_white, AppIcon.BACKGROUNDS[1])
                 .option(context.getString(R.string.mobile_icon_background_red), R.mipmap.app_icon_red, AppIcon.BACKGROUNDS[2])
                 .option(context.getString(R.string.mobile_icon_background_glass), R.mipmap.app_icon_glass, AppIcon.BACKGROUNDS[3])
+                .option("iOS Glass", R.mipmap.app_icon_iosglass, AppIcon.BACKGROUNDS[4])
+                .option("Samsung One UI", R.mipmap.app_icon_samsung, AppIcon.BACKGROUNDS[5])
+                .option("Prism Blur", R.mipmap.app_icon_prismblur, AppIcon.BACKGROUNDS[6])
+                .option("Obsidian Glass", R.mipmap.app_icon_obsidian, AppIcon.BACKGROUNDS[7])
                 .bind(() -> AppIcon.background(context), bg -> AppIcon.setBackground(context, bg)));
 
         // MEETUBE(loader): every spinner in the app, from this list; each tile spins its own.
@@ -267,8 +271,13 @@ public final class AppPages {
                 .option("Wave Bars", Loader.drawable(Loader.WAVE_BARS), Loader.WAVE_BARS)
                 .option("Dual Arc", Loader.drawable(Loader.DUAL_ARC), Loader.DUAL_ARC)
                 .option("Aurora Glow", Loader.drawable(Loader.AURORA_GLOW), Loader.AURORA_GLOW)
+                .option("Helix Wave", Loader.drawable(Loader.HELIX_WAVE), Loader.HELIX_WAVE)
+                .option("Prism Spin", Loader.drawable(Loader.PRISM_SPIN), Loader.PRISM_SPIN)
+                .option("Comet Trail", Loader.drawable(Loader.COMET_TRAIL), Loader.COMET_TRAIL)
+                .option("Ripple Bloom", Loader.drawable(Loader.RIPPLE_BLOOM), Loader.RIPPLE_BLOOM)
                 .bind(() -> Loader.current(context), loader -> Loader.set(context, loader)),
                 80, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER,
+                Tiles.LOADER, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER,
                 Tiles.LOADER, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER,
                 Tiles.LOADER, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER));
 

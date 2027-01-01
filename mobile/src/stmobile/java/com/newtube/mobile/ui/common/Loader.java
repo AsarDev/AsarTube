@@ -28,6 +28,10 @@ public final class Loader {
     public static final String WAVE_BARS = "wave_bars";
     public static final String DUAL_ARC = "dual_arc";
     public static final String AURORA_GLOW = "aurora_glow";
+    public static final String HELIX_WAVE = "helix_wave";
+    public static final String PRISM_SPIN = "prism_spin";
+    public static final String COMET_TRAIL = "comet_trail";
+    public static final String RIPPLE_BLOOM = "ripple_bloom";
     private static final String PREFS = "meetube_loader";
     private static final String KEY = "loader";
 
@@ -55,7 +59,11 @@ public final class Loader {
                 : PULSE_DOTS.equals(loader) ? R.drawable.avd_pulse_dots
                 : WAVE_BARS.equals(loader) ? R.drawable.avd_wave_bars
                 : DUAL_ARC.equals(loader) ? R.drawable.avd_dual_arc
-                : AURORA_GLOW.equals(loader) ? R.drawable.avd_aurora_glow : R.drawable.avd_neon_ring;
+                : AURORA_GLOW.equals(loader) ? R.drawable.avd_aurora_glow
+                : HELIX_WAVE.equals(loader) ? R.drawable.avd_helix_wave
+                : PRISM_SPIN.equals(loader) ? R.drawable.avd_prism_spin
+                : COMET_TRAIL.equals(loader) ? R.drawable.avd_comet_trail
+                : RIPPLE_BLOOM.equals(loader) ? R.drawable.avd_ripple_bloom : R.drawable.avd_neon_ring;
     }
 
     /** Puts the picked loader into {@code theme}; the neon ring is the base theme's own. */
@@ -71,7 +79,11 @@ public final class Loader {
                 : PULSE_DOTS.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_PulseDots
                 : WAVE_BARS.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_WaveBars
                 : DUAL_ARC.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_DualArc
-                : AURORA_GLOW.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_AuroraGlow : 0;
+                : AURORA_GLOW.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_AuroraGlow
+                : HELIX_WAVE.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_HelixWave
+                : PRISM_SPIN.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_PrismSpin
+                : COMET_TRAIL.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_CometTrail
+                : RIPPLE_BLOOM.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_RippleBloom : 0;
         if (overlay != 0) {
             theme.applyStyle(overlay, true);
         }
