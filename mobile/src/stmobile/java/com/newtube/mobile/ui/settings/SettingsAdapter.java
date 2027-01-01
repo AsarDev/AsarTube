@@ -174,7 +174,8 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             View content = row.custom.create(host, mListener);
             if (host.getChildCount() != 1 || host.getChildAt(0) != content) {
                 host.removeAllViews();
-                host.addView(content);
+                host.addView(content, new android.widget.FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
         }
     }

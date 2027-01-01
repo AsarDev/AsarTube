@@ -104,7 +104,7 @@ public final class MorphOrigin {
         MorphOrigin controller = new MorphOrigin(root, raw);
         controller.mMorph = 0f;
         root.setTag(R.id.morph_origin_controller, controller);
-        root.setAlpha(0f);
+        root.setAlpha(1f);
         root.setOutlineProvider(new ViewOutlineProvider() {
             @Override
             public void getOutline(View view, Outline outline) {
@@ -118,6 +118,7 @@ public final class MorphOrigin {
                 int top = Math.round(controller.mFrom.top * (1f - m));
                 int right = Math.round(controller.mFrom.right + (w - controller.mFrom.right) * m);
                 int bottom = Math.round(controller.mFrom.bottom + (h - controller.mFrom.bottom) * m);
+                // Exact Recap 2026 capsule smoothstep: fully round pill squaring at the very end.
                 float square = Math.max(0f, (m - 0.72f) / 0.28f);
                 square = square * square * (3f - 2f * square);
                 float round = Math.min(right - left, bottom - top) * 0.5f;
@@ -129,17 +130,14 @@ public final class MorphOrigin {
             int[] at = new int[2];
             root.getLocationOnScreen(at);
             controller.mFrom.offset(-at[0], -at[1]);
-            controller.animateTo(1f, OPEN_MS, OPEN_CURVE, () -> {
-                root.setClipToOutline(false);
-                root.setAlpha(1f);
-            });
+            controller.animateTo(1f, OPEN_MS, OPEN_CURVE, () -> root.setClipToOutline(false));
         });
         return controller;
     }
 
     /**
-     * Shrinks {@code root} back into the originating button before invoking {@code onDone}.
-     * Returns {@code true} if an animated close started, {@code false} if caller should finish immediately.
+     * Shrinks {@code root} back into the originating button before invoking {@code onDone},
+     * matching {@code MobileRecapActivity.closeAnimated()} identically.
      */
     public static boolean close(@NonNull View root, @NonNull Runnable onDone) {
         Object tag = root.getTag(R.id.morph_origin_controller);
@@ -162,6 +160,15 @@ public final class MorphOrigin {
             finishOnce.run();
             return true;
         }
+        // Subtle child content scale/fade matching Recap 2026 while capsule shrinks cleanly.
+        if (root instanceof android.view.ViewGroup) {
+            android.view.ViewGroup group = (android.view.ViewGroup) root;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View child = group.getChildAt(i);
+                child.animate().alpha(0f).scaleX(0.94f).scaleY(0.94f).setDuration(240).start();
+            }
+        }
+        root.setAlpha(1f);
         root.setClipToOutline(true);
         root.postDelayed(finishOnce, CLOSE_MS + 120L);
         controller.animateTo(0f, CLOSE_MS, CLOSE_CURVE, finishOnce);
@@ -178,7 +185,6 @@ public final class MorphOrigin {
         mAnimator.setInterpolator(interpolator);
         mAnimator.addUpdateListener(a -> {
             mMorph = (float) a.getAnimatedValue();
-            mRoot.setAlpha(Math.min(1f, mMorph * 2.2f));
             mRoot.invalidateOutline();
         });
         mAnimator.addListener(new AnimatorListenerAdapter() {

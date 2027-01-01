@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.24** Asar](#3924-asar) | 2027-01-01 | Permanent full-width Settings tile fix (`MATCH_PARENT`), completely rebuilt distinct Soundwave Pop & YouTube Launch animations, exact 1:1 Recap 2026 MorphOrigin open/close |
 | [**3.9.23** Asar](#3923-asar) | 2027-01-01 | Zero-delay first-time Home→Shorts launch synced with nav bar animation via background Shorts preload |
 | [**3.9.22** Asar](#3922-asar) | 2027-01-01 | 2 new AsarTube logo launch animations (Asar Beat & YouTube Flow), fixed narrow Settings tile layout everywhere, permanently removed Disable transparency |
 | [**3.9.21** Asar](#3921-asar) | 2027-01-01 | Fixed skeleton overlay over live cards, 4 new icon backgrounds (iOS Glass, Samsung One UI, Prism Blur, Obsidian Glass), 4 new animated spinners, all 5 player Zoom modes on Zoom button, faster Home↔Shorts, YouTube-style launch preload |
@@ -84,6 +85,20 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.24 Asar
+*2027-01-01*
+
+### 🐛 Fixed
+- **Permanent full-width Settings tile fix:** Explicitly passed `FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT)` when adding custom Settings views in `SettingsAdapter.java` and on `Tiles.column()`, fixing the collapsed skinny tiles (`Gla/ss`, `Trac/e`, `Rippl/e`, `YouT/ub...`) permanently across all Settings screens.
+
+### ✨ Changed
+- **Rebuilt both AsarTube logo launch animations so they are completely distinct:**
+  - **Soundwave Pop:** Live equalizer wave bounce (vertical dot kick, VU-style stretching middle bar, rotating play triangle, expanding halo ring).
+  - **YouTube Launch:** Authentic YouTube cold-start style horizontal red pill unfold → elastic white parts reveal → subtle settle pulse.
+- **Exact 1:1 Recap 2026 `MorphOrigin` animation:** Removed premature `mRoot.setAlpha()` fading on open/close so the capsule stays crisp all the way out and all the way back into the tapped button (`560ms` open / `500ms` close, exact smoothstep rounding, subtle child scale/fade on close), identical to `MobileRecapActivity`.
+
+---
 
 ## 3.9.23 Asar
 *2027-01-01*

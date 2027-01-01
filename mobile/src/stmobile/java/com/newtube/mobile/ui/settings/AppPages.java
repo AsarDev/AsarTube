@@ -328,8 +328,8 @@ public final class AppPages {
                 .option(context.getString(R.string.mobile_launch_trace), context.getString(R.string.mobile_launch_trace_desc), R.drawable.avd_splash_trace, com.newtube.mobile.ui.common.LaunchSplash.TRACE)
                 .option(context.getString(R.string.mobile_launch_pill), context.getString(R.string.mobile_launch_pill_desc), R.drawable.avd_splash_pill, com.newtube.mobile.ui.common.LaunchSplash.PILL)
                 .option(context.getString(R.string.mobile_launch_ripple), context.getString(R.string.mobile_launch_ripple_desc), R.drawable.avd_splash_ripple, com.newtube.mobile.ui.common.LaunchSplash.RIPPLE)
-                .option("Asar Beat", "AsarTube logo with bouncing white wave bars", R.drawable.avd_splash_asar_beat, com.newtube.mobile.ui.common.LaunchSplash.ASAR_BEAT)
-                .option("YouTube Flow", "YouTube-style reveal on AsarTube logo white parts", R.drawable.avd_splash_youtube_flow, com.newtube.mobile.ui.common.LaunchSplash.YOUTUBE_FLOW)
+                .option("Soundwave Pop", "Equalizer bounce on AsarTube logo white parts with halo ring", R.drawable.avd_splash_asar_beat, com.newtube.mobile.ui.common.LaunchSplash.ASAR_BEAT)
+                .option("YouTube Launch", "Authentic YouTube-style pill unfold and logo reveal", R.drawable.avd_splash_youtube_flow, com.newtube.mobile.ui.common.LaunchSplash.YOUTUBE_FLOW)
                 .option(context.getString(R.string.mobile_launch_off), context.getString(R.string.mobile_launch_off_desc), R.drawable.ic_nav_home_outline, com.newtube.mobile.ui.common.LaunchSplash.OFF)
                 .bind(() -> com.newtube.mobile.ui.common.LaunchSplash.style(context),
                         style -> com.newtube.mobile.ui.common.LaunchSplash.setStyle(context, style)),

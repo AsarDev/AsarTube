@@ -687,6 +687,8 @@ public final class Tiles {
     static LinearLayout column(Context context) {
         LinearLayout root = new LinearLayout(context);
         root.setOrientation(LinearLayout.VERTICAL);
+        root.setLayoutParams(new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         int inset = context.getResources().getDimensionPixelSize(R.dimen.mobile_settings_row_inset);
         root.setPadding(inset, dp(context, 12), inset, dp(context, 12));
         return root;
