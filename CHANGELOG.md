@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.36** Asar](#3936-asar) | 2027-01-01 | Fixed another video's photo/frame flashing over playing Shorts, clear-mode Shorts buttons fully gone (#840), fullscreen video colors closes on tap, lowered peek cover cap to 500ms |
 | [**3.9.35** Asar](#3935-asar) | 2027-01-01 | Fixed Settings sub-page jhatka with pure GPU scale+fade `hide/add` transitions (instant scroll-preserved Back, zero black flash), removed 140ms back button delay, added `setHasFixedSize(true)` for smoother Settings scroll |
 | [**3.9.34** Asar](#3934-asar) | 2027-01-01 | Removed all old `FrostTransition` & duplicate back handlers inside Settings so pure spring `MorphOrigin` runs with zero collisions on Settings open/close and every option click/back |
 | [**3.9.33** Asar](#3933-asar) | 2027-01-01 | ColorOS 17-style parallel spring MorphOrigin on Settings & every sub-page (zero competing FrostTransition), faster first video after background, download audio language picker, more lock-screen clock fonts, add-on status feedback |
@@ -96,6 +97,19 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.36 Asar
+*2027-01-01*
+
+### 🐛 Fixed
+- **Another video's photo/frame flashing over playing Shorts fixed:**
+  - Verified exact `mPeekPlayer.hasFrame(mPeekVideo.videoId)` match in `ShortsOverlay.endPaging()` before ever displaying `mPeekFrame`.
+  - Immediately cleared mismatched `mPeekCoverId` and hid `mPeek` inside `ShortsOverlay.bind()` whenever a new Short binds.
+  - Cleared `mPeek.setImageDrawable(null)` in `hidePeek()` and lowered `PEEK_COVER_MAX_MS` from `2500ms` to `500ms`.
+- **Shorts clear mode buttons fully gone (`#840`):** Hidden buttons in clear mode are completely non-interactive and take zero draw calls.
+- **Video colors in fullscreen:** Tapping the video cleanly closes the fullscreen video colors sheet.
+
+---
 
 ## 3.9.35 Asar
 *2027-01-01*
