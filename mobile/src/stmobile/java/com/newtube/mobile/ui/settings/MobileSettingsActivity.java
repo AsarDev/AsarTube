@@ -175,16 +175,30 @@ public class MobileSettingsActivity extends MobileActivity {
         int[] rowBounds = animate ? com.newtube.mobile.ui.common.MorphOrigin.consumePendingBounds() : null;
         if (animate) {
             mRowMorphStack.add(rowBounds);
-            next.setEnterTransition(new FrostTransition(false));
+        }
+        if (rowBounds != null) {
+            // Pure ColorOS-style capsule morph owns the transition with zero competing FrostTransition.
+            next.setEnterTransition(null);
+            next.setReturnTransition(null);
             if (current != null) {
-                current.setExitTransition(new FrostTransition(false));
+                current.setExitTransition(null);
+                current.setReenterTransition(null);
+            }
+        } else {
+            if (animate) {
+                next.setEnterTransition(new FrostTransition(false));
+                if (current != null) {
+                    current.setExitTransition(new FrostTransition(false));
+                }
+            }
+            next.setReturnTransition(new FrostTransition(false));
+            if (current != null) {
+                current.setReenterTransition(new FrostTransition(false));
             }
         }
-        next.setReturnTransition(new FrostTransition(false));
         next.setAllowEnterTransitionOverlap(true);
         next.setAllowReturnTransitionOverlap(true);
         if (current != null) {
-            current.setReenterTransition(new FrostTransition(false));
             current.setAllowEnterTransitionOverlap(true);
             current.setAllowReturnTransitionOverlap(true);
         }

@@ -28,10 +28,10 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
  */
 public final class MorphOrigin {
     public static final String EXTRA_FROM = "asartube:morph_from";
-    private static final long OPEN_MS = 480L;
-    private static final long CLOSE_MS = 420L;
-    private static final Interpolator OPEN_CURVE = new PathInterpolator(0.2f, 0f, 0f, 1f);
-    private static final Interpolator CLOSE_CURVE = new PathInterpolator(0.2f, 0f, 0f, 1f);
+    private static final long OPEN_MS = 460L;
+    private static final long CLOSE_MS = 380L;
+    private static final Interpolator OPEN_CURVE = new PathInterpolator(0.28f, 0f, 0.14f, 1f);
+    private static final Interpolator CLOSE_CURVE = new PathInterpolator(0.32f, 0f, 0.18f, 1f);
     @Nullable private static int[] sPendingBounds;
 
     private final View mRoot;
@@ -257,7 +257,9 @@ public final class MorphOrigin {
         final MorphOrigin controller = new MorphOrigin(target, rawBounds);
         controller.mMorph = 0f;
         target.setTag(R.id.morph_origin_controller, controller);
-        target.setAlpha(0.2f);
+        target.setAlpha(0.18f);
+        target.setScaleX(0.94f);
+        target.setScaleY(0.94f);
         target.setOutlineProvider(new ViewOutlineProvider() {
             @Override
             public void getOutline(View view, Outline outline) {
@@ -280,11 +282,16 @@ public final class MorphOrigin {
             int[] at = new int[2];
             target.getLocationOnScreen(at);
             controller.mFrom.offset(-at[0], -at[1]);
+            target.setPivotX(controller.mFrom.centerX());
+            target.setPivotY(controller.mFrom.centerY());
             target.invalidateOutline();
-            target.animate().alpha(1f).setStartDelay(0L).setDuration(OPEN_MS).setInterpolator(OPEN_CURVE).start();
+            target.animate().alpha(1f).scaleX(1f).scaleY(1f)
+                    .setStartDelay(0L).setDuration(OPEN_MS).setInterpolator(OPEN_CURVE).start();
             controller.animateTo(1f, OPEN_MS, OPEN_CURVE, () -> {
                 target.setClipToOutline(false);
                 target.setAlpha(1f);
+                target.setScaleX(1f);
+                target.setScaleY(1f);
             });
         });
     }
@@ -320,14 +327,19 @@ public final class MorphOrigin {
                 ran[0] = true;
                 target.setClipToOutline(false);
                 target.setAlpha(1f);
+                target.setScaleX(1f);
+                target.setScaleY(1f);
                 target.setTag(R.id.morph_origin_controller, null);
                 onDone.run();
             }
         };
         long dur = Math.max(140L, Math.round(CLOSE_MS * Math.max(0.25f, controller.mMorph)));
         target.animate().cancel();
+        target.setPivotX(controller.mFrom.centerX());
+        target.setPivotY(controller.mFrom.centerY());
         target.setClipToOutline(true);
-        target.animate().alpha(0f).setStartDelay(0L).setDuration(dur).setInterpolator(CLOSE_CURVE).start();
+        target.animate().alpha(0f).scaleX(0.94f).scaleY(0.94f)
+                .setStartDelay(0L).setDuration(dur).setInterpolator(CLOSE_CURVE).start();
         target.postDelayed(finishOnce, dur + 80L);
         controller.animateTo(0f, dur, CLOSE_CURVE, finishOnce);
         return true;
