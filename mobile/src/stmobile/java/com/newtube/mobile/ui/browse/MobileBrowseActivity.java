@@ -5783,7 +5783,7 @@ public class MobileBrowseActivity extends MobileActivity
             return;
         }
         mNavAvatarUrl = null;
-        you.setIcon(com.newtube.mobile.ui.common.Meedot.navIcon(this));
+        you.setIcon(R.drawable.ic_you_avatar);
         com.newtube.mobile.ui.common.NewTubeNavBar.clearItemTint(mBottomNav, YOU_ITEM_ID);
     }
 

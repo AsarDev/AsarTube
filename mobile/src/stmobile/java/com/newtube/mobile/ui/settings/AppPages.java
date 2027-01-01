@@ -328,13 +328,12 @@ public final class AppPages {
                 .option(context.getString(R.string.mobile_launch_trace), context.getString(R.string.mobile_launch_trace_desc), R.drawable.avd_splash_trace, com.newtube.mobile.ui.common.LaunchSplash.TRACE)
                 .option(context.getString(R.string.mobile_launch_pill), context.getString(R.string.mobile_launch_pill_desc), R.drawable.avd_splash_pill, com.newtube.mobile.ui.common.LaunchSplash.PILL)
                 .option(context.getString(R.string.mobile_launch_ripple), context.getString(R.string.mobile_launch_ripple_desc), R.drawable.avd_splash_ripple, com.newtube.mobile.ui.common.LaunchSplash.RIPPLE)
-                .option("Soundwave Pop", "Equalizer bounce on AsarTube logo white parts with halo ring", R.drawable.avd_splash_asar_beat, com.newtube.mobile.ui.common.LaunchSplash.ASAR_BEAT)
-                .option("YouTube Launch", "Authentic YouTube-style pill unfold and logo reveal", R.drawable.avd_splash_youtube_flow, com.newtube.mobile.ui.common.LaunchSplash.YOUTUBE_FLOW)
+                .option("AsarTube Launch", "Exact YouTube-style 3-phase shrink and fade reveal (Default)", R.drawable.ic_asartube_logo_transparent, com.newtube.mobile.ui.common.LaunchSplash.ASARTUBE_LAUNCH)
                 .option(context.getString(R.string.mobile_launch_off), context.getString(R.string.mobile_launch_off_desc), R.drawable.ic_nav_home_outline, com.newtube.mobile.ui.common.LaunchSplash.OFF)
                 .bind(() -> com.newtube.mobile.ui.common.LaunchSplash.style(context),
                         style -> com.newtube.mobile.ui.common.LaunchSplash.setStyle(context, style)),
                 88, Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH,
-                Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH));
+                Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH));
 
         // MEETUBE(rgb glow): the light in the You page's top left, the accent's by default.
         rows.add(Tiles.of(SettingsRow.<Boolean>choice(context.getString(R.string.mobile_settings_you_glow))

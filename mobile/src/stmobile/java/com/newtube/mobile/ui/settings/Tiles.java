@@ -379,10 +379,13 @@ public final class Tiles {
                 picture.setBackground(new android.graphics.drawable.InsetDrawable(stage, dp(context, 4)));
                 if (drawable instanceof android.graphics.drawable.Animatable) {
                     picture.post(((android.graphics.drawable.Animatable) drawable)::start);
-                } else { // Off: a plain icon, in the theme's text colour
+                } else if (option.icon == R.drawable.ic_nav_home_outline) { // Off: a plain icon, in the theme's text colour
                     picture.setImageTintList(android.content.res.ColorStateList.valueOf(
                             ContextCompat.getColor(context, R.color.mobile_color_on_surface_secondary)));
                     int iconPad = dp(context, 26);
+                    picture.setPadding(iconPad, iconPad, iconPad, iconPad);
+                } else {
+                    int iconPad = dp(context, 10);
                     picture.setPadding(iconPad, iconPad, iconPad, iconPad);
                 }
             }

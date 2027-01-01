@@ -185,14 +185,23 @@ public final class Meedot extends View {
             canvas.drawCircle(cx, cy, outerR, mRingPaint);
             mRingPaint.setShader(null);
 
-            // Counter-rotating inner red orbit arc for smooth circular motion.
-            float innerR = outerR - stroke * 1.45f;
-            if (innerR > 4f) {
-                mOrbitPaint.setStrokeWidth(Math.max(1.5f, stroke * 0.45f));
-                mRect.set(cx - innerR, cy - innerR, cx + innerR, cy + innerR);
-                float orbitStart = -(t * 115f) % 360f;
-                canvas.drawArc(mRect, orbitStart, 110f, false, mOrbitPaint);
-                canvas.drawArc(mRect, orbitStart + 180f, 70f, false, mOrbitPaint);
+            // Animated circular Soundwave equalizer bars around the ring.
+            int barCount = 24;
+            float baseR = outerR - stroke * 0.95f;
+            float barStroke = Math.max(1.5f, stroke * 0.42f);
+            mOrbitPaint.setStrokeWidth(barStroke);
+            for (int b = 0; b < barCount; b++) {
+                double angle = (b * Math.PI * 2.0) / barCount + (t * 0.45);
+                float wave = 0.5f + 0.5f * (float) Math.sin(t * 5.2f + b * 0.78f);
+                float wave2 = 0.5f + 0.5f * (float) Math.cos(t * 3.1f - b * 0.52f);
+                float len = stroke * (0.45f + 1.15f * wave * wave2);
+                float cos = (float) Math.cos(angle);
+                float sin = (float) Math.sin(angle);
+                float r0 = Math.max(4f, baseR - len * 0.35f);
+                float r1 = baseR + len * 0.65f;
+                int alpha = Math.round(135 + 115 * wave);
+                mOrbitPaint.setColor((alpha << 24) | 0x00FF2E4D);
+                canvas.drawLine(cx + cos * r0, cy + sin * r0, cx + cos * r1, cy + sin * r1, mOrbitPaint);
             }
         }
 

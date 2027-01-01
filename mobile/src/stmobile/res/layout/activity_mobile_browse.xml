@@ -186,13 +186,13 @@
                     android:paddingTop="16dp"
                     android:paddingBottom="12dp">
 
-                    <!-- Original avatar/logo at the top of the You tab. -->
+                    <!-- Animated Meedot inside You tab profile header with circular Soundwave ring. -->
                     <com.newtube.mobile.ui.common.GlassView
                         android:id="@+id/mobile_you_avatar_glass"
                         android:layout_width="96dp"
                         android:layout_height="96dp"
                         app:glassCornerRadius="48dp"
-                        app:glassTint="@color/meetube_glass_tint">
+                        app:glassTint="@android:color/transparent">
 
                         <com.newtube.mobile.ui.common.Meedot
                             android:id="@+id/mobile_you_meedot"
@@ -201,16 +201,16 @@
                             android:clickable="false"
                             android:contentDescription="@string/dialog_add_account"
                             android:focusable="false"
-                            android:visibility="gone" />
+                            android:visibility="visible" />
 
                         <ImageView
                             android:id="@+id/mobile_you_avatar"
                             android:layout_width="80dp"
                             android:layout_height="80dp"
                             android:layout_gravity="center"
-                            android:contentDescription="@string/dialog_add_account"
+                            android:contentDescription="@null"
                             android:src="@drawable/ic_you_avatar"
-                            android:visibility="visible" />
+                            android:visibility="gone" />
 
                     </com.newtube.mobile.ui.common.GlassView>
 

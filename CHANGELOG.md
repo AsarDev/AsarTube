@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.27** Asar](#3927-asar) | 2027-01-01 | 100% transparent AsarTube vector logo (`ic_asartube_logo_transparent`), exact 3-phase YouTube launch animation (**AsarTube Launch** default), updated adaptive launcher & Android 12+ splash icon, removed Soundwave Pop |
 | [**3.9.26** Asar](#3926-asar) | 2027-01-01 | Exact Recap 2026 capsule morph with opaque backdrop & zero Search top-right flicker, Recap-style morph on Accounts button, restored original You tab avatar logo |
 | [**3.9.25** Asar](#3925-asar) | 2027-01-01 | Fixed root-cause Settings tile width bug (`MATCH_PARENT` check), full 850ms launch logo animation playback, zero-flash `OnPreDrawListener` Recap 2026 MorphOrigin |
 | [**3.9.24** Asar](#3924-asar) | 2027-01-01 | Permanent full-width Settings tile fix (`MATCH_PARENT`), completely rebuilt distinct Soundwave Pop & YouTube Launch animations, exact 1:1 Recap 2026 MorphOrigin open/close |
@@ -87,6 +88,21 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.27 Asar
+*2027-01-01*
+
+### ✨ New
+- **100% transparent AsarTube vector logo (`ic_asartube_logo_transparent.xml`):** Crisp `108dp × 108dp` `VectorDrawable` traced cleanly inside the `66dp` safe zone with zero black square, blending seamlessly onto `#000000` (Dark Mode) and `#FFFFFF` (Light Mode).
+- **Exact YouTube 3-phase open animation (`AsarTube Launch` default):** Full-screen theme-matched overlay (`#000000` dark / `#FFFFFF` light) with centered `112dp × 112dp` transparent logo: `0–350ms` static hold at `1.0f` → `350–650ms` smooth shrink `1.0f → 0.82f` (`FastOutSlowInInterpolator`, zero bounce/overshoot) → `650–830ms` clean fade-out.
+- **Circular Soundwave ring behind Meedot:** Upgraded the You tab profile header's Meedot ring to an animated 24-bar radial Soundwave equalizer ring.
+
+### 🛠️ Changed
+- **Adaptive launcher & Android 12+ splash icon:** Switched `app_icon.xml` foreground and `windowSplashScreenAnimatedIcon` to `@drawable/ic_asartube_logo_transparent` over `#0F0F0F` for seamless launch with zero double-splash.
+- **Settings > Launch animation:** Renamed **YouTube Launch** → **AsarTube Launch** (now default) and removed **Soundwave Pop**.
+- **Original nav bar You icon / Meedot inside You tab:** Restored the original `ic_you_avatar` icon on the bottom navigation bar while keeping animated Meedot + Soundwave ring inside the You tab header.
+
+---
 
 ## 3.9.26 Asar
 *2027-01-01*
