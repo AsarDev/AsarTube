@@ -118,9 +118,9 @@ final class ShortsOverlay {
         ImageView avatar;
     }
 
-    private static final long OUT_MS = 220;
+    private static final long OUT_MS = 200;
     /** Issue #612: a flick's slide away takes the finger's speed, up to this long. */
-    private static final long OUT_MAX_MS = 320;
+    private static final long OUT_MAX_MS = 290;
     /** A flick this soon after the last one is rapid swiping: it takes the quick slide, not the finger's. */
     private static final long RAPID_MS = 1000;
     private long mPagedAt = -RAPID_MS;
@@ -129,10 +129,10 @@ final class ShortsOverlay {
      * far at once. The finger's travel until the claim is left out, so the short starts from where it is.
      */
     private float mDragFrom = Float.NaN;
-    private static final long IN_MS = 220;
-    private static final float FLING_PX_PER_S = 900f;
+    private static final long IN_MS = 190;
+    private static final float FLING_PX_PER_S = 800f;
     private static final android.view.animation.Interpolator SILKY_SWIPE =
-            new android.view.animation.PathInterpolator(0.22f, 1f, 0.36f, 1f);
+            new android.view.animation.PathInterpolator(0.18f, 0.96f, 0.28f, 1f);
     /** No neighbour to page to: the drag gives a quarter of the finger's travel. */
     private static final float RUBBER_BAND = 0.25f;
     /**
@@ -847,7 +847,7 @@ final class ShortsOverlay {
             pageQueueIfLow(); // MEETUBE(issue #781): a swipe at the queue's end asks again, or it stays the end
         }
         if (dy == 0 || mPeekVideo == null || !(far || fling)) {
-            mVideo.animate().withLayer().translationY(0f).setDuration(IN_MS).setInterpolator(SILKY_SWIPE)
+            mVideo.animate().translationY(0f).setDuration(IN_MS).setInterpolator(SILKY_SWIPE)
                     .withEndAction(this::hidePeek).start();
             return;
         }
@@ -875,7 +875,7 @@ final class ShortsOverlay {
         mPagingNext = next;
         mPagedOpen = false;
         mOverlay.postDelayed(mOpenPaged, (long) (duration * OPEN_AT_SLIDE));
-        mVideo.animate().withLayer().translationY(next ? -height : height).setDuration(duration)
+        mVideo.animate().translationY(next ? -height : height).setDuration(duration)
                 .setInterpolator(SILKY_SWIPE)
                 .withEndAction(this::endPaging).start();
     }
@@ -953,8 +953,7 @@ final class ShortsOverlay {
         mPendingBind = null;
         if (pending != null) {
             bind(pending);
-            // Its still (or already its video) has been under the frozen frame since the open.
-            hidePeek();
+            // Let bind()'s short delay (or onPictureVisible) drop the peek so the new frame/still is already drawn.
         }
     }
 

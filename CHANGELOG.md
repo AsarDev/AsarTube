@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.29** Asar](#3929-asar) | 2027-01-01 | Fixed black screen during Shorts vertical scroll (removed `.withLayer()` on video surface), kept peek cover through handoff, tuned even smoother swipe curve & flick response |
 | [**3.9.28** Asar](#3928-asar) | 2027-01-01 | Shorts zoom locked to Fit either width or height, modern full-size You nav bar icon matching Home/Shorts/Subs, buttery smooth GPU-layered Shorts swipe up/down |
 | [**3.9.27** Asar](#3927-asar) | 2027-01-01 | 100% transparent AsarTube vector logo (`ic_asartube_logo_transparent`), exact 3-phase YouTube launch animation (**AsarTube Launch** default), updated adaptive launcher & Android 12+ splash icon, removed Soundwave Pop |
 | [**3.9.26** Asar](#3926-asar) | 2027-01-01 | Exact Recap 2026 capsule morph with opaque backdrop & zero Search top-right flicker, Recap-style morph on Accounts button, restored original You tab avatar logo |
@@ -89,6 +90,18 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.29 Asar
+*2027-01-01*
+
+### 🐛 Fixed
+- **Shorts scroll black screen fixed:** Removed `.withLayer()` from `mVideo.animate()` in `ShortsOverlay.release()`, which forced a hardware layer over the video surface and caused black flashes while swiping up/down.
+- **Zero-flash peek handoff:** Removed the premature `hidePeek()` call in `ShortsOverlay.endPaging()` so the neighbour thumbnail stays in place until `bind()`'s short delay or `onPictureVisible()` reveals the live frame.
+
+### 🛠️ Changed
+- **Smoother Shorts vertical swipe:** Tuned `ShortsOverlay` with a silkier `PathInterpolator(0.18f, 0.96f, 0.28f, 1f)`, faster snap/page timings (`IN_MS = 190`, `OUT_MS = 200`, `OUT_MAX_MS = 290`), and more responsive flick detection (`800px/s`).
+
+---
 
 ## 3.9.28 Asar
 *2027-01-01*
