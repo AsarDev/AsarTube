@@ -143,7 +143,7 @@ final class ShortsOverlay {
     /** MEETUBE(shorts-rest): this long in Shorts without a break, and the next swipe gets a nudge. */
     private static final long REST_NUDGE_MS = 30 * 60 * 1000;
     /** The peek stays over a paged-to short until it is bound, or this long at most. */
-    private static final long PEEK_COVER_MAX_MS = 2500;
+    private static final long PEEK_COVER_MAX_MS = 500;
     private static final int PORTRAIT_W = 720;
     private static final int PORTRAIT_H = 1280;
     /** Shorts left in the queue when the next page is asked for. */
@@ -935,7 +935,9 @@ final class ShortsOverlay {
         // MEETUBE(shorts peek): a real frame that came in with the swipe stays over the paged-to
         // short until the player's own first frame of it (onPictureVisible). A frame still standing
         // in for the LAST paged-to short (a swipe inside its open) is not this one: park it.
-        boolean frame = mPeekCoverId == null && mPeekVideo != null && mPeekFrame.getTranslationY() != PARKED
+        boolean frame = mPeekCoverId == null && mPeekVideo != null
+                && mPeekPlayer.hasFrame(mPeekVideo.videoId)
+                && mPeekFrame.getTranslationY() != PARKED
                 && needsCover(mPeekVideo.videoId, mPictureUpId);
         com.liskovsoft.smartyoutubetv2.common.misc.NetPath.log("shorts-paged cover=" + (frame ? "peek" : mPictureUpId != null ? "none" : "thumb"));
         mPictureUpId = null;
@@ -1154,6 +1156,7 @@ final class ShortsOverlay {
         mPeekDir = 0;
         mPeekVideo = null;
         mPeek.setVisibility(View.GONE);
+        mPeek.setImageDrawable(null);
         syncPeekFrame(); // parks the frame, unless it stands in for the paged-to short
     }
 
