@@ -131,13 +131,17 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             case SettingsRow.KIND_NOTE:
                 return new NoteHolder(inflater.inflate(R.layout.item_mobile_settings_note, parent, false), parent);
             case SettingsRow.KIND_CUSTOM:
-            case SettingsRow.KIND_CUSTOM_CARDED:
-                return new RecyclerView.ViewHolder(new android.widget.FrameLayout(parent.getContext()) {
+            case SettingsRow.KIND_CUSTOM_CARDED: {
+                android.widget.FrameLayout customHost = new android.widget.FrameLayout(parent.getContext()) {
                     @Override
                     public boolean onInterceptTouchEvent(android.view.MotionEvent event) {
                         return !isEnabled() || super.onInterceptTouchEvent(event); // greyed out: no taps, the list still scrolls
                     }
-                }) {};
+                };
+                customHost.setLayoutParams(new RecyclerView.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                return new RecyclerView.ViewHolder(customHost) {};
+            }
             case SettingsRow.KIND_DIVIDER:
                 return new RecyclerView.ViewHolder(inflater.inflate(R.layout.item_mobile_settings_divider, parent, false)) {};
             default:
@@ -166,7 +170,9 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             host.setAlpha(enabled ? 1f : 0.38f);
             host.setImportantForAccessibility(enabled ? View.IMPORTANT_FOR_ACCESSIBILITY_AUTO
                     : View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-            if (!(host.getLayoutParams() instanceof RecyclerView.LayoutParams)) {
+            ViewGroup.LayoutParams hlp = host.getLayoutParams();
+            if (!(hlp instanceof RecyclerView.LayoutParams)
+                    || hlp.width != ViewGroup.LayoutParams.MATCH_PARENT) {
                 host.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                         ViewGroup.LayoutParams.WRAP_CONTENT));
             }

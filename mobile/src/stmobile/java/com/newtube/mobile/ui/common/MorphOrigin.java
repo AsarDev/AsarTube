@@ -126,18 +126,25 @@ public final class MorphOrigin {
             }
         });
         root.setClipToOutline(true);
-        root.post(() -> {
-            int[] at = new int[2];
-            root.getLocationOnScreen(at);
-            controller.mFrom.offset(-at[0], -at[1]);
-            controller.animateTo(1f, OPEN_MS, OPEN_CURVE, () -> root.setClipToOutline(false));
+        root.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                root.getViewTreeObserver().removeOnPreDrawListener(this);
+                int[] at = new int[2];
+                root.getLocationOnScreen(at);
+                controller.mFrom.offset(-at[0], -at[1]);
+                root.invalidateOutline();
+                controller.animateTo(1f, OPEN_MS, OPEN_CURVE, () -> root.setClipToOutline(false));
+                return true;
+            }
         });
         return controller;
     }
 
     /**
      * Shrinks {@code root} back into the originating button before invoking {@code onDone},
-     * matching {@code MobileRecapActivity.closeAnimated()} identically.
+     * matching {@code MobileRecapActivity.closeAnimated()} identically without fading out the
+     * shrinking capsule prematurely.
      */
     public static boolean close(@NonNull View root, @NonNull Runnable onDone) {
         Object tag = root.getTag(R.id.morph_origin_controller);
@@ -160,17 +167,14 @@ public final class MorphOrigin {
             finishOnce.run();
             return true;
         }
-        // Subtle child content scale/fade matching Recap 2026 while capsule shrinks cleanly.
-        if (root instanceof android.view.ViewGroup) {
-            android.view.ViewGroup group = (android.view.ViewGroup) root;
-            for (int i = 0; i < group.getChildCount(); i++) {
-                View child = group.getChildAt(i);
-                child.animate().alpha(0f).scaleX(0.94f).scaleY(0.94f).setDuration(240).start();
-            }
-        }
         root.setAlpha(1f);
         root.setClipToOutline(true);
-        root.postDelayed(finishOnce, CLOSE_MS + 120L);
+        if (root instanceof android.view.ViewGroup && ((android.view.ViewGroup) root).getChildCount() > 0) {
+            View child = ((android.view.ViewGroup) root).getChildAt(0);
+            child.animate().scaleX(0.95f).scaleY(0.95f).setDuration(CLOSE_MS)
+                    .setInterpolator(CLOSE_CURVE).start();
+        }
+        root.postDelayed(finishOnce, CLOSE_MS + 100L);
         controller.animateTo(0f, CLOSE_MS, CLOSE_CURVE, finishOnce);
         return true;
     }

@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.25** Asar](#3925-asar) | 2027-01-01 | Fixed root-cause Settings tile width bug (`MATCH_PARENT` check), full 850ms launch logo animation playback, zero-flash `OnPreDrawListener` Recap 2026 MorphOrigin |
 | [**3.9.24** Asar](#3924-asar) | 2027-01-01 | Permanent full-width Settings tile fix (`MATCH_PARENT`), completely rebuilt distinct Soundwave Pop & YouTube Launch animations, exact 1:1 Recap 2026 MorphOrigin open/close |
 | [**3.9.23** Asar](#3923-asar) | 2027-01-01 | Zero-delay first-time Home→Shorts launch synced with nav bar animation via background Shorts preload |
 | [**3.9.22** Asar](#3922-asar) | 2027-01-01 | 2 new AsarTube logo launch animations (Asar Beat & YouTube Flow), fixed narrow Settings tile layout everywhere, permanently removed Disable transparency |
@@ -85,6 +86,16 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.25 Asar
+*2027-01-01*
+
+### 🐛 Fixed
+- **Root-cause Settings tile width fix:** `SettingsAdapter` previously checked `!(host.getLayoutParams() instanceof RecyclerView.LayoutParams)`, which skipped fixing `width = WRAP_CONTENT` created by `RecyclerView.generateDefaultLayoutParams()`. Now `MATCH_PARENT` is enforced both in `onCreateViewHolder` and `onBindViewHolder`, fixing narrow/collapsed tiles (`Gla/ss`, `Trac/e`, `Rippl/e`) everywhere in Settings.
+- **Full launch logo animation playback:** Extended `LaunchSplash` playback hold to `850ms` for **Soundwave Pop** and **YouTube Launch** so the full animation plays cleanly before fading out.
+- **Zero-flash Recap 2026 `MorphOrigin`:** Replaced `root.post(...)` with `OnPreDrawListener` so there is no unclipped full-screen flash on open, and stopped fading child content to `alpha = 0` during close so the capsule shrinks crisply all the way back into the tapped button.
+
+---
 
 ## 3.9.24 Asar
 *2027-01-01*

@@ -120,10 +120,11 @@ public final class LaunchSplash {
         ((ViewGroup) activity.getWindow().getDecorView()).addView(splash,
                 new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         ((Animatable) splash.getDrawable()).start();
+        long playMs = (style == ASAR_BEAT || style == YOUTUBE_FLOW) ? 850L : PLAY_MS;
         splash.postDelayed(() -> {
             sAnimDone = true;
             tryDismiss();
-        }, PLAY_MS);
+        }, playMs);
         sMaxWait = () -> {
             sContentReady = true;
             sAnimDone = true;
