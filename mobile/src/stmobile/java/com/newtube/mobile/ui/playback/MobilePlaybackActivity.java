@@ -1324,6 +1324,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // video's frame is far taller than the portrait box and spilled over the page.
         mPlayerView.setOutlineProvider(android.view.ViewOutlineProvider.BOUNDS);
         mPlayerView.setClipToOutline(true);
+        mPlayerView.setShutterBackgroundColor(android.graphics.Color.TRANSPARENT);
         mYouTubeOverlay = findViewById(R.id.mobile_player_yt_overlay);
         mControlsRoot = findViewById(R.id.mobile_controls_root);
         mTopScrim = findViewById(R.id.mobile_player_top_scrim);
@@ -2726,6 +2727,9 @@ public class MobilePlaybackActivity extends MobileActivity
      * PlayerUIController restore-on-init all stay one setting.
      */
     private boolean onPinchZoom(boolean zoomIn) {
+        if (isShortsMode()) {
+            return false; // Shorts are locked to native FIT aspect ratio; no manual pinch-zoom.
+        }
         int mode = zoomIn ? RESIZE_MODE_FIT_BOTH : RESIZE_MODE_DEFAULT;
         if (mode == getResizeMode()) {
             return false; // already there: a pinch out zooms on (issue #55)

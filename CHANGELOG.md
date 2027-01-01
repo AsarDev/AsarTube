@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.38** Asar](#3938-asar) | 2027-01-01 | Locked all Shorts formats to native `RESIZE_MODE_FIT` (zero side-cropping), removed Zoom option from Shorts 3-dot menu, disabled pinch-to-zoom on Shorts, set transparent shutter background alongside persistent `TextureView`, `versionCode 30938` for seamless in-app updates |
 | [**3.8.99** Asar](#3899-asar) | 2027-01-01 | Clean AsarTube `3.8.99 Asar` release with 18 new themes, optional offline voice search, faster startup baseline profile, compact Greeting overlay, Notifications-style MorphOrigin on every Settings option, clean repo history |
 | [**3.9.37** Asar](#3937-asar) | 2027-01-01 | Compact Greeting/Today overlay that fits every phone without scrolling, exact Notifications `MorphOrigin` Activity animation on every Settings option click & back |
 | [**3.9.36** Asar](#3936-asar) | 2027-01-01 | Fixed another video's photo/frame flashing over playing Shorts, clear-mode Shorts buttons fully gone (#840), fullscreen video colors closes on tap, lowered peek cover cap to 500ms |
@@ -99,6 +100,20 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.38 Asar
+*2027-01-01*
+
+### 🛠️ Changed
+- **All Shorts formats locked to native aspect ratio (zero side-cropping):**
+  - `MobilePlaybackActivity.shortResizeMode()` now unconditionally returns `AspectRatioFrameLayout.RESIZE_MODE_FIT` so 9:16, 4:5, 1:1, 16:9, 21:9, and custom Shorts display completely in their true proportions over `#000000`.
+  - Default `ShortsPeekPlayer` crop changed from `true` to `false`, and `mobile_shorts_peek` `scaleType` updated from `centerCrop` to `fitCenter`.
+- **Zoom/Resize removed from Shorts 3-dot menu only:** Wrapped the `mobile_menu_zoom` row in `if (!isShortsMode())` inside `openPlayerMenu()`, leaving regular long-form video player controls untouched.
+- **Manual pinch-to-zoom disabled in Shorts:** `onPinchZoom()` returns `false` immediately when `isShortsMode()` is active.
+- **Zero black flash on Shorts transitions:** Set transparent shutter background (`setShutterBackgroundColor(Color.TRANSPARENT)`) on `mPlayerView` alongside the persistent `TextureView`.
+- **Seamless in-app updater:** Bumped `versionCode` to `30938` (`3.9.38 Asar`) so existing `3.9.37` installs receive this update automatically.
+
+---
 
 ## 3.8.99 Asar
 *2027-01-01*

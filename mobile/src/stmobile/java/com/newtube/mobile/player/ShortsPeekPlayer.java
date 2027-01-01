@@ -43,7 +43,7 @@ public final class ShortsPeekPlayer {
     @Nullable private String mVideoId;
     private boolean mHasFrame;
     private int mGeneration;
-    private boolean mCrop = true;
+    private boolean mCrop = false;
     private int mVideoW;
     private int mVideoH;
 
