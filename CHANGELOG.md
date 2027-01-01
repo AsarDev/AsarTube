@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.28** Asar](#3928-asar) | 2027-01-01 | Shorts zoom locked to Fit either width or height, modern full-size You nav bar icon matching Home/Shorts/Subs, buttery smooth GPU-layered Shorts swipe up/down |
 | [**3.9.27** Asar](#3927-asar) | 2027-01-01 | 100% transparent AsarTube vector logo (`ic_asartube_logo_transparent`), exact 3-phase YouTube launch animation (**AsarTube Launch** default), updated adaptive launcher & Android 12+ splash icon, removed Soundwave Pop |
 | [**3.9.26** Asar](#3926-asar) | 2027-01-01 | Exact Recap 2026 capsule morph with opaque backdrop & zero Search top-right flicker, Recap-style morph on Accounts button, restored original You tab avatar logo |
 | [**3.9.25** Asar](#3925-asar) | 2027-01-01 | Fixed root-cause Settings tile width bug (`MATCH_PARENT` check), full 850ms launch logo animation playback, zero-flash `OnPreDrawListener` Recap 2026 MorphOrigin |
@@ -88,6 +89,16 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.28 Asar
+*2027-01-01*
+
+### 🛠️ Changed
+- **Shorts zoom locked to Fit either width or height:** Locked upright Shorts in `MobilePlaybackActivity.shortResizeMode()` to `RESIZE_MODE_ZOOM` (**Fit either width or height**) so Shorts always frame identically regardless of long-video zoom changes.
+- **Modern full-size You nav bar icon:** Upgraded `ic_nav_you_outline.xml` and `ic_nav_you_fill.xml` to crisp `24dp` YouTube-style circle profile icons matching Home, Shorts, and Subs, and switched the bottom nav bar You tab from the shrunken `0.75×` `ic_you_avatar` to `ic_nav_you`.
+- **Buttery smooth Shorts swipe up & down:** Upgraded `ShortsOverlay` snap-back and paging animations to a silky `PathInterpolator(0.22f, 1f, 0.36f, 1f)` curve with GPU hardware layers (`withLayer()`) and more responsive flick detection (`900px/s`).
+
+---
 
 ## 3.9.27 Asar
 *2027-01-01*

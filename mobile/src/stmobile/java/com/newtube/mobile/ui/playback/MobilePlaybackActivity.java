@@ -16908,22 +16908,14 @@ public class MobilePlaybackActivity extends MobileActivity
         applyControlsInsets(); // fill/zoom: the controls span the width (controlsStrip)
     }
 
-    /** How a short of this shape (width / height) is framed under the zoom setting {@code mode}. */
+    /** How a short of this shape (width / height) is framed: locked to Fit either width or height upright. */
     private int shortResizeMode(int mode, float aspect) {
-        // A tall short upright follows the zoom setting (whole by default, a pinch or the Zoom
-        // dialog fills): forcing zoom cut a 9:16 short's sides on a taller phone and made the
-        // setting do nothing.
-        if (ShortsOverlay.fillsScreen(this) && aspect >= SHORTS_FILL_MAX_ASPECT) {
-            // A square or wide "short" zoomed to the screen kept a strip of its middle: whole,
-            // like YouTube, with the ambient glow in the bands.
-            return androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT;
-        }
         if (isLandscape()) {
             // MEETUBE(issue #265): sideways the zoom setting cropped a short to a band of its
             // middle; it shows whole, 9:16 in the centre, the ambient glow blurred in the sides.
             return androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT;
         }
-        return shortsEdgeToEdge() ? androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_ZOOM : mode; // issue #672: fill, cropped
+        return androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_ZOOM;
     }
 
     /** MEETUBE(issue #672): Settings' edge to edge Shorts, upright on a phone, outside PiP. */

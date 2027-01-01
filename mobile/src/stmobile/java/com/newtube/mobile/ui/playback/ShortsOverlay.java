@@ -129,8 +129,10 @@ final class ShortsOverlay {
      * far at once. The finger's travel until the claim is left out, so the short starts from where it is.
      */
     private float mDragFrom = Float.NaN;
-    private static final long IN_MS = 240;
-    private static final float FLING_PX_PER_S = 1200f;
+    private static final long IN_MS = 220;
+    private static final float FLING_PX_PER_S = 900f;
+    private static final android.view.animation.Interpolator SILKY_SWIPE =
+            new android.view.animation.PathInterpolator(0.22f, 1f, 0.36f, 1f);
     /** No neighbour to page to: the drag gives a quarter of the finger's travel. */
     private static final float RUBBER_BAND = 0.25f;
     /**
@@ -845,7 +847,7 @@ final class ShortsOverlay {
             pageQueueIfLow(); // MEETUBE(issue #781): a swipe at the queue's end asks again, or it stays the end
         }
         if (dy == 0 || mPeekVideo == null || !(far || fling)) {
-            mVideo.animate().translationY(0f).setDuration(IN_MS).setInterpolator(new DecelerateInterpolator())
+            mVideo.animate().withLayer().translationY(0f).setDuration(IN_MS).setInterpolator(SILKY_SWIPE)
                     .withEndAction(this::hidePeek).start();
             return;
         }
@@ -873,8 +875,8 @@ final class ShortsOverlay {
         mPagingNext = next;
         mPagedOpen = false;
         mOverlay.postDelayed(mOpenPaged, (long) (duration * OPEN_AT_SLIDE));
-        mVideo.animate().translationY(next ? -height : height).setDuration(duration)
-                .setInterpolator(new DecelerateInterpolator())
+        mVideo.animate().withLayer().translationY(next ? -height : height).setDuration(duration)
+                .setInterpolator(SILKY_SWIPE)
                 .withEndAction(this::endPaging).start();
     }
 
