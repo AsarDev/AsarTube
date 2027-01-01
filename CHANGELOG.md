@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.22** Asar](#3922-asar) | 2027-01-01 | 2 new AsarTube logo launch animations (Asar Beat & YouTube Flow), fixed narrow Settings tile layout everywhere, permanently removed Disable transparency |
 | [**3.9.21** Asar](#3921-asar) | 2027-01-01 | Fixed skeleton overlay over live cards, 4 new icon backgrounds (iOS Glass, Samsung One UI, Prism Blur, Obsidian Glass), 4 new animated spinners, all 5 player Zoom modes on Zoom button, faster Home↔Shorts, YouTube-style launch preload |
 | [**3.9.20** Asar](#3920-asar) | 2026-12-31 | Slightly higher floating nav bar gap (12dp) for cleaner spacing on both gesture and 3-button nav |
 | [**3.9.19** Asar](#3919-asar) | 2026-12-31 | Exact NewTube_Plus scroll-tuck everywhere (including You tab & MeeTune), YouTube-style launch splash that waits for Home preload |
@@ -82,6 +83,20 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.22 Asar
+*2027-01-01*
+
+### ✨ New
+- **2 new AsarTube logo launch animations:** Added **Asar Beat** (sequential equalizer pop on the logo's 3 white shapes) and **YouTube Flow** (smooth YouTube-inspired plate reveal with staggered slide-in on the white shapes) using a transparent vector recreation of the official AsarTube icon — now 8 balanced tiles (`2×4`) in Settings → Customization → Launch animation.
+
+### 🐛 Fixed
+- **Settings tile layout fix:** Replaced `GridLayout` weighted `width = 0` columns in `Tiles.java` with guaranteed equal-width horizontal `LinearLayout` rows (plus trailing spacers) so labels like `Glass`, `Trace`, and `Ripple` never collapse into skinny capsules or wrap mid-word anywhere in Settings.
+
+### 🛠️ Changed
+- **Removed Disable transparency:** Permanently removed the **Disable transparency** toggle from Settings & search and locked glass/transparency always on in `Glass.java`.
+
+---
 
 ## 3.9.21 Asar
 *2027-01-01*

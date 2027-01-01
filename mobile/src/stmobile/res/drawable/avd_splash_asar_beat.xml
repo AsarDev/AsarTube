@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Asar Beat launch animation: transparent AsarTube logo with sequential equalizer pop on the white parts. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="120dp"
+            android:height="120dp"
+            android:viewportWidth="160"
+            android:viewportHeight="160">
+            <group
+                android:name="red_plate"
+                android:pivotX="80"
+                android:pivotY="80">
+                <path
+                    android:pathData="M28,44 C30,30 42,26 80,26 C118,26 130,30 132,44 C134,58 134,102 132,116 C130,130 118,134 80,134 C42,134 30,130 28,116 C26,102 26,58 28,44 Z"
+                    android:fillColor="#FF0000" />
+            </group>
+            <group
+                android:name="white_dot"
+                android:pivotX="48"
+                android:pivotY="86">
+                <path
+                    android:name="dot_path"
+                    android:pathData="M48,74 C53,74 56,79 54,87 C52,93 47,96 43,95 C38,93 36,88 38,81 C40,76 44,74 48,74 Z"
+                    android:fillColor="#FFFFFF" />
+            </group>
+            <group
+                android:name="white_bar"
+                android:pivotX="65"
+                android:pivotY="82">
+                <path
+                    android:name="bar_path"
+                    android:pathData="M71,55 C76,56 78,61 76,68 L66,103 C64,109 59,112 54,110 C49,108 47,103 49,96 L59,62 C61,56 66,54 71,55 Z"
+                    android:fillColor="#FFFFFF" />
+            </group>
+            <group
+                android:name="white_play"
+                android:pivotX="98"
+                android:pivotY="80">
+                <path
+                    android:name="play_path"
+                    android:pathData="M88,43 C93,42 98,45 103,50 L121,71 C126,76 126,84 120,89 L91,111 C84,116 76,112 78,103 L84,52 C85,46 86,44 88,43 Z"
+                    android:fillColor="#FFFFFF" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="red_plate">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.6"
+                    android:valueTo="1"
+                    android:duration="280"
+                    android:interpolator="@android:interpolator/overshoot" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:valueFrom="0.6"
+                    android:valueTo="1"
+                    android:duration="280"
+                    android:interpolator="@android:interpolator/overshoot" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="white_dot">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:duration="200"
+                    android:startOffset="90"
+                    android:interpolator="@android:interpolator/overshoot" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:duration="200"
+                    android:startOffset="90"
+                    android:interpolator="@android:interpolator/overshoot" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="white_bar">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:duration="220"
+                    android:startOffset="160"
+                    android:interpolator="@android:interpolator/overshoot" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:valueFrom="0.2"
+                    android:valueTo="1"
+                    android:duration="220"
+                    android:startOffset="160"
+                    android:interpolator="@android:interpolator/overshoot" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="white_play">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:duration="240"
+                    android:startOffset="230"
+                    android:interpolator="@android:interpolator/overshoot" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:duration="240"
+                    android:startOffset="230"
+                    android:interpolator="@android:interpolator/overshoot" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

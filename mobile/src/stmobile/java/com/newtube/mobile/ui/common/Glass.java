@@ -24,19 +24,18 @@ public final class Glass {
         return sSolid;
     }
 
-    /** The switch itself; it takes a restart. */
+    /** Disable transparency permanently removed: transparency/glass is always enabled. */
     public static boolean solidPref(android.content.Context context) {
-        return context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).getBoolean(KEY_SOLID, false);
+        return false;
     }
 
     public static void setSolidPref(android.content.Context context, boolean on) {
-        // commit: the restart kills the process
-        context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).edit().putBoolean(KEY_SOLID, on).commit();
+        // Removed permanently.
     }
 
     /** Once, at app start: every screen of one run then looks the same. */
     public static void loadSolid(android.content.Context context) {
-        sSolid = solidPref(context);
+        sSolid = false;
         sBlur = isBlur(context);
     }
 

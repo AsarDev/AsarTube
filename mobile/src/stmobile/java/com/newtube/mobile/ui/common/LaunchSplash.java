@@ -24,9 +24,11 @@ public final class LaunchSplash {
     public static final int TRACE = 3;
     public static final int PILL = 4;
     public static final int RIPPLE = 5;
+    public static final int ASAR_BEAT = 6;
+    public static final int YOUTUBE_FLOW = 7;
     private static final String PREFS = "launch_splash";
     private static final String STYLE = "style";
-    private static final long PLAY_MS = 480; // every avd_splash_*'s length
+    private static final long PLAY_MS = 520; // covers avd_splash_* and new logo animations
     private static final long MAX_WAIT_MS = 2400; // cap wait so offline/slow networks never stall
     private static final long FADE_MS = 180;
     private static boolean sPlayed;
@@ -59,6 +61,8 @@ public final class LaunchSplash {
             case TRACE: return R.drawable.avd_splash_trace;
             case PILL: return R.drawable.avd_splash_pill;
             case RIPPLE: return R.drawable.avd_splash_ripple;
+            case ASAR_BEAT: return R.drawable.avd_splash_asar_beat;
+            case YOUTUBE_FLOW: return R.drawable.avd_splash_youtube_flow;
             default: return R.drawable.avd_splash_glass;
         }
     }

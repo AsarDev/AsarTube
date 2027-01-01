@@ -324,11 +324,12 @@ public final class Tiles {
         TextView summary = heading(root, row.title);
         summary.setTag(SettingsHint.attach((TextView) root.getChildAt(root.indexOfChild(summary) - 1)));
 
-        // Four tiles a row at most: the loader picker has eight.
+        // Equal-width horizontal rows: avoids Android GridLayout collapsing width=0 weighted
+        // columns to narrow capsules ("Gla / ss", "Trac / e") on some phones.
         int count = row.options.size();
         int columns = Math.min(4, count);
-        GridLayout strip = new GridLayout(context);
-        strip.setColumnCount(columns);
+        LinearLayout strip = new LinearLayout(context);
+        strip.setOrientation(LinearLayout.VERTICAL);
         strip.setClipChildren(false);
         root.setClipChildren(false);
         LinearLayout.LayoutParams stripParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
@@ -336,7 +337,18 @@ public final class Tiles {
         stripParams.topMargin = dp(context, 12);
         root.addView(strip, stripParams);
 
+        LinearLayout currentRow = null;
         for (int i = 0; i < count; i++) {
+            int column = i % columns;
+            if (column == 0) {
+                currentRow = new LinearLayout(context);
+                currentRow.setOrientation(LinearLayout.HORIZONTAL);
+                currentRow.setClipChildren(false);
+                LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                rowParams.topMargin = i == 0 ? 0 : dp(context, 12);
+                strip.addView(currentRow, rowParams);
+            }
             SettingsRow.Option option = row.options.get(i);
             LinearLayout tile = new LinearLayout(context);
             tile.setOrientation(LinearLayout.VERTICAL);
@@ -346,7 +358,7 @@ public final class Tiles {
             FrameLayout frame = new FrameLayout(context);
             ImageView picture = new ImageView(context);
             boolean own = pictures[i] == ICON || pictures[i] == LOADER || pictures[i] == SPLASH;
-            int picturePad = dp(context, pictures[i] == SPLASH ? 0 : own ? 14 : pictures[i] >= GLOW_WHITE ? 6 : 8);
+            int picturePad = dp(context, pictures[i] == SPLASH ? 6 : own ? 14 : pictures[i] >= GLOW_WHITE ? 6 : 8);
             picture.setPadding(picturePad, picturePad, picturePad, picturePad);
             picture.setScaleType(ImageView.ScaleType.FIT_CENTER);
             Drawable drawable = own ? ContextCompat.getDrawable(context, option.icon) : new Picture(context, pictures[i]);
@@ -370,7 +382,7 @@ public final class Tiles {
                 } else { // Off: a plain icon, in the theme's text colour
                     picture.setImageTintList(android.content.res.ColorStateList.valueOf(
                             ContextCompat.getColor(context, R.color.mobile_color_on_surface_secondary)));
-                    int iconPad = dp(context, 30);
+                    int iconPad = dp(context, 26);
                     picture.setPadding(iconPad, iconPad, iconPad, iconPad);
                 }
             }
@@ -394,21 +406,20 @@ public final class Tiles {
             TextView label = new TextView(context);
             label.setText(option.label);
             label.setGravity(Gravity.CENTER_HORIZONTAL);
-            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
             label.setMaxLines(2);
-            LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+            label.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            label.setPadding(dp(context, 2), 0, dp(context, 2), 0);
+            LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT);
             labelParams.topMargin = dp(context, 6);
             tile.addView(label, labelParams);
 
-            int column = i % columns;
-            GridLayout.LayoutParams tileParams = new GridLayout.LayoutParams(GridLayout.spec(i / columns),
-                    GridLayout.spec(column, 1f));
-            tileParams.width = 0;
+            LinearLayout.LayoutParams tileParams = new LinearLayout.LayoutParams(0,
+                    ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
             tileParams.setMarginStart(column == 0 ? 0 : dp(context, 5));
             tileParams.setMarginEnd(column == columns - 1 ? 0 : dp(context, 5));
-            tileParams.topMargin = i < columns ? 0 : dp(context, 12);
-            strip.addView(tile, tileParams);
+            currentRow.addView(tile, tileParams);
 
             int which = i;
             pressScale(tile, tile);
@@ -437,9 +448,23 @@ public final class Tiles {
                 }, 160);
             });
         }
+        int remainder = count % columns;
+        if (remainder != 0 && currentRow != null) {
+            for (int k = remainder; k < columns; k++) {
+                View spacer = new View(context);
+                LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(0, 0, 1f);
+                sp.setMarginStart(dp(context, 5));
+                sp.setMarginEnd(k == columns - 1 ? 0 : dp(context, 5));
+                currentRow.addView(spacer, sp);
+            }
+        }
         if (shown > 0 && shown < count && row.currentIndex() < shown) {
             for (int i = shown; i < count; i++) {
-                strip.getChildAt(i).setVisibility(View.GONE);
+                tileAt(strip, i).setVisibility(View.GONE);
+            }
+            // Hide whole rows that contain only hidden tiles.
+            for (int r = (shown + columns - 1) / columns; r < strip.getChildCount(); r++) {
+                strip.getChildAt(r).setVisibility(View.GONE);
             }
             TextView more = new TextView(context);
             more.setText(R.string.mobile_settings_more);
@@ -457,8 +482,11 @@ public final class Tiles {
             pressScale(more, more);
             more.setOnClickListener(v -> {
                 Haptics.click(v);
+                for (int r = 0; r < strip.getChildCount(); r++) {
+                    strip.getChildAt(r).setVisibility(View.VISIBLE);
+                }
                 for (int i = shown; i < count; i++) {
-                    strip.getChildAt(i).setVisibility(View.VISIBLE);
+                    tileAt(strip, i).setVisibility(View.VISIBLE);
                 }
                 root.removeView(more);
             });
@@ -467,15 +495,41 @@ public final class Tiles {
         return root;
     }
 
+    /** Returns the i-th real tile inside the multi-row horizontal LinearLayout strip. */
+    private static ViewGroup tileAt(ViewGroup strip, int index) {
+        int seen = 0;
+        for (int r = 0; r < strip.getChildCount(); r++) {
+            ViewGroup row = (ViewGroup) strip.getChildAt(r);
+            for (int c = 0; c < row.getChildCount(); c++) {
+                View child = row.getChildAt(c);
+                if (!(child instanceof ViewGroup)) {
+                    continue; // trailing spacer
+                }
+                if (seen == index) {
+                    return (ViewGroup) child;
+                }
+                seen++;
+            }
+        }
+        throw new IndexOutOfBoundsException("Tile index " + index);
+    }
+
     /** Lights the picked tile: a red ring, a check that pops in, its name in red. */
     private static void select(ViewGroup strip, int index, SettingsRow row, TextView summary, boolean animate) {
         Context context = strip.getContext();
-        for (int i = 0; i < strip.getChildCount(); i++) {
-            ViewGroup tile = (ViewGroup) strip.getChildAt(i);
-            FrameLayout frame = (FrameLayout) tile.getChildAt(0);
-            TextView label = (TextView) tile.getChildAt(1);
-            View check = frame.getChildAt(1);
-            boolean on = i == index;
+        int i = 0;
+        for (int r = 0; r < strip.getChildCount(); r++) {
+            ViewGroup rowView = (ViewGroup) strip.getChildAt(r);
+            for (int c = 0; c < rowView.getChildCount(); c++) {
+                View child = rowView.getChildAt(c);
+                if (!(child instanceof ViewGroup)) {
+                    continue; // trailing spacer
+                }
+                ViewGroup tile = (ViewGroup) child;
+                FrameLayout frame = (FrameLayout) tile.getChildAt(0);
+                TextView label = (TextView) tile.getChildAt(1);
+                View check = frame.getChildAt(1);
+                boolean on = i == index;
             GradientDrawable background = new GradientDrawable();
             background.setCornerRadius(dp(context, 16));
             background.setColor(ContextCompat.getColor(context, R.color.mobile_color_card));
@@ -497,6 +551,8 @@ public final class Tiles {
                 check.setScaleX(1f);
                 check.setScaleY(1f);
                 check.setVisibility(on ? View.VISIBLE : View.GONE);
+            }
+            i++;
             }
         }
         CharSequence description = index >= 0 ? row.options.get(index).description : null;

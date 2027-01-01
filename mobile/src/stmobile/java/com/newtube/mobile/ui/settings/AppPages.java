@@ -199,10 +199,6 @@ public final class AppPages {
         MainUIData mainUIData = MainUIData.instance(context);
 
         // MEETUBE(issue #740): every bar, button and sheet opaque, with OG Mode or without it.
-        rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_solid),
-                context.getString(R.string.mobile_settings_solid_summary),
-                () -> com.newtube.mobile.ui.common.Glass.solidPref(context),
-                on -> com.newtube.mobile.ui.common.Glass.setSolidPref(context, on)).needsRestart(), Tiles.SOLID));
 
         rows.add(Tiles.of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_theme))
                 .option(context.getString(R.string.mobile_theme_system), ThemeMode.SYSTEM)
@@ -332,10 +328,13 @@ public final class AppPages {
                 .option(context.getString(R.string.mobile_launch_trace), context.getString(R.string.mobile_launch_trace_desc), R.drawable.avd_splash_trace, com.newtube.mobile.ui.common.LaunchSplash.TRACE)
                 .option(context.getString(R.string.mobile_launch_pill), context.getString(R.string.mobile_launch_pill_desc), R.drawable.avd_splash_pill, com.newtube.mobile.ui.common.LaunchSplash.PILL)
                 .option(context.getString(R.string.mobile_launch_ripple), context.getString(R.string.mobile_launch_ripple_desc), R.drawable.avd_splash_ripple, com.newtube.mobile.ui.common.LaunchSplash.RIPPLE)
+                .option("Asar Beat", "AsarTube logo with bouncing white wave bars", R.drawable.avd_splash_asar_beat, com.newtube.mobile.ui.common.LaunchSplash.ASAR_BEAT)
+                .option("YouTube Flow", "YouTube-style reveal on AsarTube logo white parts", R.drawable.avd_splash_youtube_flow, com.newtube.mobile.ui.common.LaunchSplash.YOUTUBE_FLOW)
                 .option(context.getString(R.string.mobile_launch_off), context.getString(R.string.mobile_launch_off_desc), R.drawable.ic_nav_home_outline, com.newtube.mobile.ui.common.LaunchSplash.OFF)
                 .bind(() -> com.newtube.mobile.ui.common.LaunchSplash.style(context),
                         style -> com.newtube.mobile.ui.common.LaunchSplash.setStyle(context, style)),
-                96, Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH));
+                88, Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH,
+                Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH));
 
         // MEETUBE(rgb glow): the light in the You page's top left, the accent's by default.
         rows.add(Tiles.of(SettingsRow.<Boolean>choice(context.getString(R.string.mobile_settings_you_glow))
