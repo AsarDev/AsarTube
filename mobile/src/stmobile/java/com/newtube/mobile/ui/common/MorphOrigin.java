@@ -101,10 +101,23 @@ public final class MorphOrigin {
         if (raw == null || raw.length != 4) {
             return null;
         }
+        final int bgColor = androidx.core.content.ContextCompat.getColor(
+                root.getContext(), R.color.mobile_color_background);
+        final android.graphics.drawable.Drawable prevBg = root.getBackground();
+        final View child = (root instanceof android.view.ViewGroup
+                && ((android.view.ViewGroup) root).getChildCount() > 0)
+                ? ((android.view.ViewGroup) root).getChildAt(0) : null;
+
         MorphOrigin controller = new MorphOrigin(root, raw);
         controller.mMorph = 0f;
         root.setTag(R.id.morph_origin_controller, controller);
+        root.setBackground(new android.graphics.drawable.ColorDrawable(bgColor));
         root.setAlpha(1f);
+        if (child != null) {
+            child.setAlpha(0f);
+            child.setScaleX(0.96f);
+            child.setScaleY(0.96f);
+        }
         root.setOutlineProvider(new ViewOutlineProvider() {
             @Override
             public void getOutline(View view, Outline outline) {
@@ -134,7 +147,19 @@ public final class MorphOrigin {
                 root.getLocationOnScreen(at);
                 controller.mFrom.offset(-at[0], -at[1]);
                 root.invalidateOutline();
-                controller.animateTo(1f, OPEN_MS, OPEN_CURVE, () -> root.setClipToOutline(false));
+                if (child != null) {
+                    child.animate().alpha(1f).scaleX(1f).scaleY(1f)
+                            .setStartDelay(80L).setDuration(300L).setInterpolator(OPEN_CURVE).start();
+                }
+                controller.animateTo(1f, OPEN_MS, OPEN_CURVE, () -> {
+                    root.setClipToOutline(false);
+                    root.setBackground(prevBg);
+                    if (child != null) {
+                        child.setAlpha(1f);
+                        child.setScaleX(1f);
+                        child.setScaleY(1f);
+                    }
+                });
                 return true;
             }
         });
@@ -143,8 +168,9 @@ public final class MorphOrigin {
 
     /**
      * Shrinks {@code root} back into the originating button before invoking {@code onDone},
-     * matching {@code MobileRecapActivity.closeAnimated()} identically without fading out the
-     * shrinking capsule prematurely.
+     * matching {@code MobileRecapActivity.closeAnimated()} identically: inner content fades out
+     * first (no top-right flicker inside the tiny circle) while the opaque capsule shrinks cleanly
+     * all the way back into the tapped button.
      */
     public static boolean close(@NonNull View root, @NonNull Runnable onDone) {
         Object tag = root.getTag(R.id.morph_origin_controller);
@@ -167,12 +193,16 @@ public final class MorphOrigin {
             finishOnce.run();
             return true;
         }
+        int bgColor = androidx.core.content.ContextCompat.getColor(
+                root.getContext(), R.color.mobile_color_background);
+        root.setBackground(new android.graphics.drawable.ColorDrawable(bgColor));
         root.setAlpha(1f);
         root.setClipToOutline(true);
         if (root instanceof android.view.ViewGroup && ((android.view.ViewGroup) root).getChildCount() > 0) {
             View child = ((android.view.ViewGroup) root).getChildAt(0);
-            child.animate().scaleX(0.95f).scaleY(0.95f).setDuration(CLOSE_MS)
-                    .setInterpolator(CLOSE_CURVE).start();
+            child.animate().cancel();
+            child.animate().alpha(0f).scaleX(0.94f).scaleY(0.94f)
+                    .setDuration(200L).setInterpolator(CLOSE_CURVE).start();
         }
         root.postDelayed(finishOnce, CLOSE_MS + 100L);
         controller.animateTo(0f, CLOSE_MS, CLOSE_CURVE, finishOnce);

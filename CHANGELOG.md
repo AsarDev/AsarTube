@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.26** Asar](#3926-asar) | 2027-01-01 | Exact Recap 2026 capsule morph with opaque backdrop & zero Search top-right flicker, Recap-style morph on Accounts button, restored original You tab avatar logo |
 | [**3.9.25** Asar](#3925-asar) | 2027-01-01 | Fixed root-cause Settings tile width bug (`MATCH_PARENT` check), full 850ms launch logo animation playback, zero-flash `OnPreDrawListener` Recap 2026 MorphOrigin |
 | [**3.9.24** Asar](#3924-asar) | 2027-01-01 | Permanent full-width Settings tile fix (`MATCH_PARENT`), completely rebuilt distinct Soundwave Pop & YouTube Launch animations, exact 1:1 Recap 2026 MorphOrigin open/close |
 | [**3.9.23** Asar](#3923-asar) | 2027-01-01 | Zero-delay first-time Home→Shorts launch synced with nav bar animation via background Shorts preload |
@@ -86,6 +87,18 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.26 Asar
+*2027-01-01*
+
+### 🐛 Fixed
+- **Exact Recap 2026 capsule morph & Search top-right flicker fix:** `MorphOrigin` now paints an opaque capsule backdrop during open/close, fades & scales inner content smoothly in after the capsule starts expanding (`80ms` delay / `300ms` duration), and fades inner content out first (`200ms`) while the opaque capsule shrinks cleanly all the way back into the tapped button (`500ms`) — eliminating the Search top-right flicker and matching `MobileRecapActivity` on Settings, Notifications, and Search.
+
+### 🛠️ Changed
+- **Accounts button morph animation:** Added `AccountsSheet.showFrom()` so tapping **Accounts** or the You tab avatar opens the sheet with a smooth Recap-style origin morph.
+- **Restored original You tab avatar/logo:** Restored the original glass disc and account avatar (`mobile_you_avatar`) at the top of the You tab (hiding `mobile_you_meedot`).
+
+---
 
 ## 3.9.25 Asar
 *2027-01-01*

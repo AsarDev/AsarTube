@@ -2760,11 +2760,8 @@ public class MobileBrowseActivity extends MobileActivity
         View accountRow = findViewById(R.id.mobile_you_account_row);
         accountRow.setClickable(false);
         accountRow.setBackground(null);
-        findViewById(R.id.mobile_you_avatar_glass).setOnClickListener(v -> {
-            com.newtube.mobile.ui.common.Meedot meedot = findViewById(R.id.mobile_you_meedot);
-            if (meedot != null) meedot.hop();
-            AccountsSheet.show(this, this::updateAccountRow);
-        });
+        findViewById(R.id.mobile_you_avatar_glass).setOnClickListener(v ->
+                AccountsSheet.showFrom(this, v, this::updateAccountRow));
         // MEETUBE(recap): three quick taps on the name bring back a Recap thrown away.
         mRecapPill = RecapPill.attach(findViewById(R.id.mobile_you_recap));
         findViewById(R.id.mobile_you_account_text).setOnClickListener(v -> {
@@ -2772,18 +2769,13 @@ public class MobileBrowseActivity extends MobileActivity
             mRecapPill.onNameTapped(com.newtube.mobile.ui.signin.MobileRecapActivity.isAvailable(this));
         });
         findViewById(R.id.mobile_you_account_sub).setOnClickListener(this::popText);
-        findViewById(R.id.mobile_you_accounts).setOnClickListener(v -> AccountsSheet.show(this, this::updateAccountRow));
+        findViewById(R.id.mobile_you_accounts).setOnClickListener(v ->
+                AccountsSheet.showFrom(this, v, this::updateAccountRow));
         findViewById(R.id.mobile_you_settings).setOnClickListener(v -> openSettings());
         findViewById(R.id.mobile_you_recap).setOnClickListener(v -> // MEETUBE(recap, #487)
                 com.newtube.mobile.ui.signin.MobileRecapActivity.open(this, v));
         findViewById(R.id.mobile_you_actions).setBackground(new com.newtube.mobile.ui.common.AccentCard(this,
                 com.newtube.mobile.ui.common.AccentCard.YOU_GLASS));
-        com.newtube.mobile.ui.common.GlassView youGlass = findViewById(R.id.mobile_you_avatar_glass);
-        if (youGlass != null) {
-            youGlass.setPlain();
-            youGlass.setTint(0x00000000);
-            youGlass.setBlur(0f);
-        }
         findViewById(R.id.mobile_you_history_title).setOnClickListener(v -> openFromYou(MediaGroup.TYPE_HISTORY));
         // MEETUBE(you page): the avatar leans with the phone, as the About photo does.
         com.newtube.mobile.ui.settings.TiltParallax.attach((ViewGroup) findViewById(R.id.mobile_you_avatar_glass), 0.4f,

@@ -52,23 +52,57 @@ public final class AccountsSheet {
      * re-selectable. In a Kids profile its PIN comes first.
      */
     public static void show(Activity activity, Runnable onAccountsChanged) {
-        Profiles.guard(activity, () -> open(activity, onAccountsChanged));
+        showFrom(activity, null, onAccountsChanged);
+    }
+
+    /** Opens Accounts with a smooth Recap-style morph growing from {@code from}. */
+    public static void showFrom(Activity activity, @androidx.annotation.Nullable View from, Runnable onAccountsChanged) {
+        int[] origin = null;
+        if (from != null && from.getWidth() > 0 && from.getHeight() > 0) {
+            int[] at = new int[2];
+            from.getLocationOnScreen(at);
+            origin = new int[] {at[0] + from.getWidth() / 2, at[1] + from.getHeight() / 2};
+        }
+        final int[] savedOrigin = origin;
+        Profiles.guard(activity, () -> openWithOrigin(activity, savedOrigin, onAccountsChanged));
     }
 
     /** MEETUBE(profiles): for a screen that asked for the Kids PIN itself. */
     public static void open(Activity activity, Runnable onAccountsChanged) {
+        openWithOrigin(activity, null, onAccountsChanged);
+    }
+
+    private static void openWithOrigin(Activity activity, @androidx.annotation.Nullable int[] origin,
+                                       Runnable onAccountsChanged) {
         MediaServiceManager.instance().loadAccounts(accounts -> {
             if (activity.isFinishing() || activity.isDestroyed()) {
                 return;
             }
 
-            buildAndShow(activity, accounts != null ? accounts : java.util.Collections.emptyList(), onAccountsChanged);
+            buildAndShow(activity, accounts != null ? accounts : java.util.Collections.emptyList(),
+                    origin, onAccountsChanged);
         });
     }
 
-    private static void buildAndShow(Activity activity, List<Account> accounts, Runnable onAccountsChanged) {
+    private static void buildAndShow(Activity activity, List<Account> accounts,
+                                     @androidx.annotation.Nullable int[] origin, Runnable onAccountsChanged) {
         BottomSheetDialog sheet = Haptics.watch(new BottomSheetDialog(activity));
         View content = LayoutInflater.from(activity).inflate(R.layout.sheet_mobile_accounts, null);
+        if (origin != null) {
+            content.setAlpha(0f);
+            content.setScaleX(0.86f);
+            content.setScaleY(0.86f);
+            content.post(() -> {
+                int[] at = new int[2];
+                content.getLocationOnScreen(at);
+                content.setPivotX(Math.max(0f, Math.min(content.getWidth(), origin[0] - at[0])));
+                content.setPivotY(Math.max(0f, Math.min(content.getHeight(), origin[1] - at[1])));
+                content.animate().alpha(1f).scaleX(1f).scaleY(1f)
+                        .setDuration(420L)
+                        .setInterpolator(new android.view.animation.PathInterpolator(0.2f, 0f, 0f, 1f))
+                        .start();
+            });
+        }
         LinearLayout list = content.findViewById(R.id.accounts_sheet_list);
         LinearLayout actions = content.findViewById(R.id.accounts_sheet_actions);
 
