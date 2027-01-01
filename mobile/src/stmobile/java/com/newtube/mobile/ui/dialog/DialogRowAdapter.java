@@ -166,7 +166,6 @@ class DialogRowAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             {R.string.remove_from_history, R.drawable.ic_mobile_history},
             {R.string.play_video, R.drawable.ic_player_play},
             {R.string.play_from_start, R.drawable.ic_player_replay},
-            {R.string.play_video_incognito, R.drawable.ic_settings_privacy},
             {R.string.return_to_background_video, R.drawable.ic_player_background},
             {R.string.action_video_info, R.drawable.ic_settings_about},
             {R.string.set_stream_reminder, R.drawable.ic_menu_bell},

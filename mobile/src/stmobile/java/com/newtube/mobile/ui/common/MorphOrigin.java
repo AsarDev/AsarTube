@@ -28,10 +28,10 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
  */
 public final class MorphOrigin {
     public static final String EXTRA_FROM = "asartube:morph_from";
-    private static final long OPEN_MS = 560L;
-    private static final long CLOSE_MS = 500L;
-    private static final Interpolator OPEN_CURVE = new PathInterpolator(0.2f, 0f, 0f, 1f);
-    private static final Interpolator CLOSE_CURVE = new PathInterpolator(0.4f, 0f, 0.2f, 1f);
+    private static final long OPEN_MS = 380L;
+    private static final long CLOSE_MS = 360L;
+    private static final Interpolator OPEN_CURVE = new PathInterpolator(0.22f, 1f, 0.36f, 1f);
+    private static final Interpolator CLOSE_CURVE = new PathInterpolator(0.22f, 1f, 0.36f, 1f);
     @Nullable private static int[] sPendingBounds;
 
     private final View mRoot;
@@ -149,7 +149,7 @@ public final class MorphOrigin {
                 root.invalidateOutline();
                 if (child != null) {
                     child.animate().alpha(1f).scaleX(1f).scaleY(1f)
-                            .setStartDelay(80L).setDuration(300L).setInterpolator(OPEN_CURVE).start();
+                            .setStartDelay(0L).setDuration(OPEN_MS).setInterpolator(OPEN_CURVE).start();
                 }
                 controller.animateTo(1f, OPEN_MS, OPEN_CURVE, () -> {
                     root.setClipToOutline(false);
@@ -201,8 +201,8 @@ public final class MorphOrigin {
         if (root instanceof android.view.ViewGroup && ((android.view.ViewGroup) root).getChildCount() > 0) {
             View child = ((android.view.ViewGroup) root).getChildAt(0);
             child.animate().cancel();
-            child.animate().alpha(0f).scaleX(0.94f).scaleY(0.94f)
-                    .setDuration(200L).setInterpolator(CLOSE_CURVE).start();
+            child.animate().alpha(0f).scaleX(0.96f).scaleY(0.96f)
+                    .setDuration(CLOSE_MS).setInterpolator(CLOSE_CURVE).start();
         }
         root.postDelayed(finishOnce, CLOSE_MS + 100L);
         controller.animateTo(0f, CLOSE_MS, CLOSE_CURVE, finishOnce);

@@ -145,14 +145,11 @@ public final class PhoneOnlyPrefs implements AppPrefs.ProfileChangeListener {
                 .putBoolean("hide_music", hide).apply();
     }
 
-    /** The app-wide incognito mode (the accounts sheet, Settings > History and privacy). */
+    /** Incognito permanently removed from AsarTube. */
     public static void setIncognito(Context context, boolean on) {
-        if (Profiles.isIncognito()) {
-            return; // MEETUBE(profiles): always on there, and the switch is the other profiles'
-        }
-        com.liskovsoft.youtubeapi.app.Incognito.sOn = on;
+        com.liskovsoft.youtubeapi.app.Incognito.sOn = false;
         context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-                .putBoolean(INCOGNITO, on).apply();
+                .remove(INCOGNITO).apply();
     }
 
     public static boolean hidesHistoryShorts(Context context) {

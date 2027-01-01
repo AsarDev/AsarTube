@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="48dp"
+            android:height="48dp"
+            android:viewportWidth="48"
+            android:viewportHeight="48">
+            <path
+                android:pathData="M24,6 A18,18 0 1,1 23.99,6 Z"
+                android:fillColor="#12FFFFFF" />
+            <group android:name="ribbon_a" android:pivotX="24" android:pivotY="24">
+                <path
+                    android:pathData="M11,24 C11,14 20,9 29,12 C34,14 37,19 37,24"
+                    android:strokeWidth="3.0"
+                    android:strokeColor="#CC67E8F9"
+                    android:strokeLineCap="round" />
+                <path
+                    android:pathData="M11,24 C11,14 20,9 29,12 C34,14 37,19 37,24"
+                    android:strokeWidth="6.0"
+                    android:strokeColor="#2267E8F9"
+                    android:strokeLineCap="round" />
+            </group>
+            <group android:name="ribbon_b" android:pivotX="24" android:pivotY="24">
+                <path
+                    android:pathData="M37,24 C37,34 28,39 19,36 C14,34 11,29 11,24"
+                    android:strokeWidth="3.0"
+                    android:strokeColor="#CCF9A8D4"
+                    android:strokeLineCap="round" />
+                <path
+                    android:pathData="M37,24 C37,34 28,39 19,36 C14,34 11,29 11,24"
+                    android:strokeWidth="6.0"
+                    android:strokeColor="#22F9A8D4"
+                    android:strokeLineCap="round" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="ribbon_a">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="rotation"
+                android:valueFrom="0"
+                android:valueTo="360"
+                android:duration="1000"
+                android:repeatCount="infinite"
+                android:interpolator="@android:interpolator/linear" />
+        </aapt:attr>
+    </target>
+    <target android:name="ribbon_b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="rotation"
+                android:valueFrom="0"
+                android:valueTo="360"
+                android:duration="1380"
+                android:repeatCount="infinite"
+                android:interpolator="@android:interpolator/linear" />
+        </aapt:attr>
+    </target>
+</animated-vector>

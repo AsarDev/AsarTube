@@ -137,12 +137,13 @@
 
     </LinearLayout>
 
-    <!-- MEETUBE(shorts): a gradient blur over the short's foot, clear above, frosted at the nav bar. -->
+    <!-- MEETUBE(shorts): gradient blur hidden so no sharp box edge shows above the channel row. -->
     <com.newtube.mobile.ui.common.GlassView
         android:id="@+id/mobile_shorts_foot_blur"
         android:layout_width="match_parent"
         android:layout_height="140dp"
         android:layout_gravity="bottom"
+        android:visibility="gone"
         android:importantForAccessibility="no" />
 
     <View

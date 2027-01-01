@@ -797,6 +797,18 @@
     <style name="ThemeOverlay.MeeTube.Loader.RippleBloom" parent="">
         <item name="meetubeLoader">@drawable/avd_ripple_bloom</item>
     </style>
+    <style name="ThemeOverlay.MeeTube.Loader.MistHalo" parent="">
+        <item name="meetubeLoader">@drawable/avd_mist_halo</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Loader.CrystalDrop" parent="">
+        <item name="meetubeLoader">@drawable/avd_crystal_drop</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Loader.FrostLens" parent="">
+        <item name="meetubeLoader">@drawable/avd_frost_lens</item>
+    </style>
+    <style name="ThemeOverlay.MeeTube.Loader.SilkVortex" parent="">
+        <item name="meetubeLoader">@drawable/avd_silk_vortex</item>
+    </style>
 
     <style name="Widget.MeeTube.Loader" parent="android:Widget.Material.ProgressBar">
         <item name="android:indeterminateDrawable">?attr/meetubeLoader</item>

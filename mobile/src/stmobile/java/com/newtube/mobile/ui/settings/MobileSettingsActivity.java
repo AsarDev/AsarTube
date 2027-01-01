@@ -162,8 +162,12 @@ public class MobileSettingsActivity extends MobileActivity {
             }
         }
         next.setReturnTransition(new FrostTransition(false));
+        next.setAllowEnterTransitionOverlap(true);
+        next.setAllowReturnTransitionOverlap(true);
         if (current != null) {
             current.setReenterTransition(new FrostTransition(false));
+            current.setAllowEnterTransitionOverlap(true);
+            current.setAllowReturnTransitionOverlap(true);
         }
         fragments.beginTransaction()
                 .setReorderingAllowed(true)

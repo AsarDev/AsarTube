@@ -5777,11 +5777,6 @@ public class MobileBrowseActivity extends MobileActivity
         if (mBottomNav == null) return;
         android.view.MenuItem you = mBottomNav.getMenu().findItem(YOU_ITEM_ID);
         if (you == null) return;
-        if (com.liskovsoft.youtubeapi.app.Incognito.sOn) { // seen from every tab
-            mNavAvatarUrl = null;
-            you.setIcon(R.drawable.ic_mobile_incognito);
-            return;
-        }
         mNavAvatarUrl = null;
         you.setIcon(R.drawable.ic_nav_you);
     }
@@ -5821,15 +5816,8 @@ public class MobileBrowseActivity extends MobileActivity
             findViewById(R.id.mobile_you_recap).setVisibility(View.GONE);
             mYouAvatar.setImageResource(R.drawable.ic_you_avatar);
         }
-        if (com.liskovsoft.youtubeapi.app.Incognito.sOn) {
-            mYouAccountText.setText(R.string.mobile_incognito);
-            mYouAccountSub.setText(R.string.mobile_incognito_sub);
-            mYouAccountSub.setVisibility(View.VISIBLE);
-            com.bumptech.glide.Glide.with(this).clear(mYouAvatar); // or the account's photo lands over it
-            mYouAvatar.setImageResource(R.drawable.ic_you_incognito);
-        }
         // MEETUBE(profiles): in an added one the header says who is watching.
-        if (!com.newtube.mobile.Profiles.isMain() && !com.liskovsoft.youtubeapi.app.Incognito.sOn) {
+        if (!com.newtube.mobile.Profiles.isMain()) {
             com.newtube.mobile.Profiles.Profile who = com.newtube.mobile.Profiles.active(this);
             mYouAccountText.setText(com.newtube.mobile.ui.profiles.ProfileAvatar.name(this, who));
             if (account == null) {

@@ -246,7 +246,52 @@ public final class LiquidNav {
         return true;
     }
 
+    /** Per-tab accent colors applied ONLY to the nav bar icons as the pill rests or drags over them. */
+    private static final int[] TAB_ACCENTS = {
+            0xFFFF4D4D, // Home (vivid red)
+            0xFFFF2D78, // Shorts (electric pink)
+            0xFF3DA6FF, // Subs (crisp sky blue)
+            0xFFA78BFA  // You (rich violet)
+    };
+
+    private void updateTabIconAccents() {
+        List<View> list = items();
+        if (list.isEmpty()) {
+            return;
+        }
+        int inactive = mDark ? 0xB8FFFFFF : 0x99111111;
+        for (int i = 0; i < list.size(); i++) {
+            View item = list.get(i);
+            android.widget.ImageView icon = findItemIcon(item);
+            if (icon == null) {
+                continue;
+            }
+            float focus = Math.max(0f, 1f - Math.abs(mMotion.position - i));
+            int accent = TAB_ACCENTS[i % TAB_ACCENTS.length];
+            int color = androidx.core.graphics.ColorUtils.blendARGB(inactive, accent, focus);
+            icon.setImageTintList(android.content.res.ColorStateList.valueOf(color));
+        }
+    }
+
+    @Nullable
+    private static android.widget.ImageView findItemIcon(View view) {
+        if (view instanceof android.widget.ImageView && view.getVisibility() == View.VISIBLE) {
+            return (android.widget.ImageView) view;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) view;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                android.widget.ImageView found = findItemIcon(g.getChildAt(i));
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
+    }
+
     private void invalidate() {
+        updateTabIconAccents();
         mNav.invalidate();
         if (mLens != null) {
             mLens.invalidateSelf();

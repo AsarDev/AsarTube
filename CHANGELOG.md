@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.31** Asar](#3931-asar) | 2027-01-01 | Smooth Shorts scroll without thumbnail peek or bottom blur edge, fixed app icon on all phones (manifest + legacy mipmaps), dedicated `meetube` upstream branch (3.9.8), removed Incognito permanently, per-tab nav bar drag icon accents, 4 new glass/blur spinners, parallel smooth MorphOrigin & Settings transitions |
 | [**3.9.30** Asar](#3930-asar) | 2027-01-01 | Calmer, smoother Shorts scroll curve/speed (fixed overly fast whip swipe), delayed neighbour thumbnail preload (`450ms`) to eliminate opening 1-second video hitch |
 | [**3.9.29** Asar](#3929-asar) | 2027-01-01 | Fixed black screen during Shorts vertical scroll (removed `.withLayer()` on video surface), kept peek cover through handoff, tuned even smoother swipe curve & flick response |
 | [**3.9.28** Asar](#3928-asar) | 2027-01-01 | Shorts zoom locked to Fit either width or height, modern full-size You nav bar icon matching Home/Shorts/Subs, buttery smooth GPU-layered Shorts swipe up/down |
@@ -91,6 +92,24 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.31 Asar
+*2027-01-01*
+
+### ✨ New
+- **Per-tab nav bar icon accent colors:** Each floating nav bar tab now has its own accent color (Home red, Shorts pink, Subs sky blue, You violet), smoothly blending on the icons ONLY as the liquid glass pill glides or is dragged across tabs.
+- **4 new glass & blur loading spinners:** Added **Mist Halo**, **Crystal Drop**, **Frost Lens**, and **Silk Vortex** (`20` spinners total in Settings > Customization).
+- **Dedicated `meetube` upstream branch:** Added and pushed `origin/meetube` tracking `yashoncode/meetube` (`3.9.8 Last Dance`, `c887c0b`) so future upstream updates stay isolated from `main`.
+
+### 🐛 Fixed
+- **Shorts scroll thumbnail peek & sharp blur edge removed:** Disabled `mPeek` thumbnail popping in `ShortsOverlay.showPeek()` and hid `mobile_shorts_foot_blur` so scrolling is clean and free of the marked translucent box edge.
+- **Launcher icon on all phones:** Switched `<application android:icon>` in `AndroidManifest.xml` from `@drawable/ic_meetube_mark_default` to `@mipmap/app_icon` and regenerated crisp legacy `app_icon.png` mipmaps for `mdpi` through `xxxhdpi`.
+- **Incognito permanently removed:** Removed Incognito from `AccountsSheet`, Settings (`AppPages`), `DialogRowAdapter`, You tab header/nav icon (`MobileBrowseActivity`), and disabled it permanently in `PhoneOnlyPrefs`.
+
+### 🛠️ Changed
+- **Parallel smooth MorphOrigin & Settings transitions:** Tuned `MorphOrigin` to symmetric parallel open/close (`380ms`/`360ms`, `0ms` child delay, `PathInterpolator(0.22f, 1f, 0.36f, 1f)`) and enabled overlapping parallel `FrostTransition` enter/exit/return/reenter on every Settings sub-page and Back press.
+
+---
 
 ## 3.9.30 Asar
 *2027-01-01*

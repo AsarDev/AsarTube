@@ -1117,8 +1117,7 @@ final class ShortsOverlay {
         mOverlay.removeCallbacks(mHidePeek);
         float height = mVideo.getHeight();
         mPeek.setTranslationY(dir > 0 ? height : -height);
-        mPeek.setVisibility(View.VISIBLE);
-        showStill(portrait(mPeek.getContext(), mPeekVideo.videoId), mPeek, mHost);
+        mPeek.setVisibility(View.GONE);
         syncPeekFrame();
     }
 

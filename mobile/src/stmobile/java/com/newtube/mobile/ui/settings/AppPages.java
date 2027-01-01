@@ -271,8 +271,13 @@ public final class AppPages {
                 .option("Prism Spin", Loader.drawable(Loader.PRISM_SPIN), Loader.PRISM_SPIN)
                 .option("Comet Trail", Loader.drawable(Loader.COMET_TRAIL), Loader.COMET_TRAIL)
                 .option("Ripple Bloom", Loader.drawable(Loader.RIPPLE_BLOOM), Loader.RIPPLE_BLOOM)
+                .option("Mist Halo", Loader.drawable(Loader.MIST_HALO), Loader.MIST_HALO)
+                .option("Crystal Drop", Loader.drawable(Loader.CRYSTAL_DROP), Loader.CRYSTAL_DROP)
+                .option("Frost Lens", Loader.drawable(Loader.FROST_LENS), Loader.FROST_LENS)
+                .option("Silk Vortex", Loader.drawable(Loader.SILK_VORTEX), Loader.SILK_VORTEX)
                 .bind(() -> Loader.current(context), loader -> Loader.set(context, loader)),
                 80, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER,
+                Tiles.LOADER, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER,
                 Tiles.LOADER, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER,
                 Tiles.LOADER, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER,
                 Tiles.LOADER, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER));
@@ -1387,7 +1392,6 @@ public final class AppPages {
         menuToggle(context, rows, data, MainUIData.MENU_ITEM_PLAY_NEXT, R.string.play_next);
         menuToggle(context, rows, data, MainUIData.MENU_ITEM_ADD_TO_QUEUE, R.string.mobile_settings_menu_queue_add);
         menuToggle(context, rows, data, MainUIData.MENU_ITEM_SHOW_QUEUE, R.string.action_playback_queue);
-        menuToggle(context, rows, data, MainUIData.MENU_ITEM_PLAY_VIDEO_INCOGNITO, R.string.play_video_incognito);
         menuToggle(context, rows, data, MainUIData.MENU_ITEM_PLAY_FROM_START, R.string.play_from_start);
         menuToggle(context, rows, data, MainUIData.MENU_ITEM_PLAY_VIDEO, R.string.play_video);
         menuToggle(context, rows, data, MainUIData.MENU_ITEM_STREAM_REMINDER, R.string.set_stream_reminder);
@@ -1470,11 +1474,6 @@ public final class AppPages {
         SearchData searchData = SearchData.instance(context);
         boolean signedIn = MediaServiceManager.instance().getSelectedAccount() != null;
         boolean ownFeed = com.liskovsoft.youtubeapi.app.ProfileScope.sOwnFeed;
-
-        rows.add(SettingsRow.toggle(context.getString(R.string.mobile_incognito),
-                context.getString(R.string.mobile_incognito_summary),
-                () -> com.liskovsoft.youtubeapi.app.Incognito.sOn,
-                on -> com.newtube.mobile.PhoneOnlyPrefs.setIncognito(context, on)));
 
         rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_watch_history))
                 .option(context.getString(R.string.mobile_settings_watch_history_auto),

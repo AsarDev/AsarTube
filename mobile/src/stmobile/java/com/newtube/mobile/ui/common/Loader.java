@@ -32,6 +32,10 @@ public final class Loader {
     public static final String PRISM_SPIN = "prism_spin";
     public static final String COMET_TRAIL = "comet_trail";
     public static final String RIPPLE_BLOOM = "ripple_bloom";
+    public static final String MIST_HALO = "mist_halo";
+    public static final String CRYSTAL_DROP = "crystal_drop";
+    public static final String FROST_LENS = "frost_lens";
+    public static final String SILK_VORTEX = "silk_vortex";
     private static final String PREFS = "meetube_loader";
     private static final String KEY = "loader";
 
@@ -63,7 +67,11 @@ public final class Loader {
                 : HELIX_WAVE.equals(loader) ? R.drawable.avd_helix_wave
                 : PRISM_SPIN.equals(loader) ? R.drawable.avd_prism_spin
                 : COMET_TRAIL.equals(loader) ? R.drawable.avd_comet_trail
-                : RIPPLE_BLOOM.equals(loader) ? R.drawable.avd_ripple_bloom : R.drawable.avd_neon_ring;
+                : RIPPLE_BLOOM.equals(loader) ? R.drawable.avd_ripple_bloom
+                : MIST_HALO.equals(loader) ? R.drawable.avd_mist_halo
+                : CRYSTAL_DROP.equals(loader) ? R.drawable.avd_crystal_drop
+                : FROST_LENS.equals(loader) ? R.drawable.avd_frost_lens
+                : SILK_VORTEX.equals(loader) ? R.drawable.avd_silk_vortex : R.drawable.avd_neon_ring;
     }
 
     /** Puts the picked loader into {@code theme}; the neon ring is the base theme's own. */
@@ -83,7 +91,11 @@ public final class Loader {
                 : HELIX_WAVE.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_HelixWave
                 : PRISM_SPIN.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_PrismSpin
                 : COMET_TRAIL.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_CometTrail
-                : RIPPLE_BLOOM.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_RippleBloom : 0;
+                : RIPPLE_BLOOM.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_RippleBloom
+                : MIST_HALO.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_MistHalo
+                : CRYSTAL_DROP.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_CrystalDrop
+                : FROST_LENS.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_FrostLens
+                : SILK_VORTEX.equals(loader) ? R.style.ThemeOverlay_MeeTube_Loader_SilkVortex : 0;
         if (overlay != 0) {
             theme.applyStyle(overlay, true);
         }
