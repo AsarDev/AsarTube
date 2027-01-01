@@ -14,7 +14,6 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.newtube.mobile.ProfilePin;
 import com.newtube.mobile.Profiles;
 import com.newtube.mobile.ui.browse.AccountsSheet;
-import com.newtube.mobile.ui.common.FrostTransition;
 import com.newtube.mobile.ui.common.MobileActivity;
 
 /**
@@ -59,9 +58,6 @@ public class MobileSettingsActivity extends MobileActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
-        // Before super: the fragments' own back callback is added there and goes first while there are
-        // pages to go back to, moving them with the swipe (BackPeek's look, FrostTransition).
-        registerBackHandler(this::finish);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mobile_settings);
         com.newtube.mobile.ui.common.MorphOrigin.attach(findViewById(android.R.id.content), getIntent(), savedInstanceState == null);
@@ -173,32 +169,27 @@ public class MobileSettingsActivity extends MobileActivity {
             return;
         }
         int[] rowBounds = animate ? com.newtube.mobile.ui.common.MorphOrigin.consumePendingBounds() : null;
+        if (animate && rowBounds == null) {
+            View container = findViewById(R.id.settings_container);
+            if (container != null && container.getWidth() > 0 && container.getHeight() > 0) {
+                int[] at = new int[2];
+                container.getLocationOnScreen(at);
+                int cx = at[0] + container.getWidth() / 2;
+                int cy = at[1] + container.getHeight() / 2;
+                rowBounds = new int[] {cx - 60, cy - 28, cx + 60, cy + 28};
+            }
+        }
         if (animate) {
             mRowMorphStack.add(rowBounds);
         }
-        if (rowBounds != null) {
-            // Pure ColorOS-style capsule morph owns the transition with zero competing FrostTransition.
-            next.setEnterTransition(null);
-            next.setReturnTransition(null);
-            if (current != null) {
-                current.setExitTransition(null);
-                current.setReenterTransition(null);
-            }
-        } else {
-            if (animate) {
-                next.setEnterTransition(new FrostTransition(false));
-                if (current != null) {
-                    current.setExitTransition(new FrostTransition(false));
-                }
-            }
-            next.setReturnTransition(new FrostTransition(false));
-            if (current != null) {
-                current.setReenterTransition(new FrostTransition(false));
-            }
-        }
+        // Pure MorphOrigin owns every click & back inside Settings — ZERO competing FrostTransition.
+        next.setEnterTransition(null);
+        next.setReturnTransition(null);
         next.setAllowEnterTransitionOverlap(true);
         next.setAllowReturnTransitionOverlap(true);
         if (current != null) {
+            current.setExitTransition(null);
+            current.setReenterTransition(null);
             current.setAllowEnterTransitionOverlap(true);
             current.setAllowReturnTransitionOverlap(true);
         }

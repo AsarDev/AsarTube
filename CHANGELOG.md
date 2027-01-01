@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.34** Asar](#3934-asar) | 2027-01-01 | Removed all old `FrostTransition` & duplicate back handlers inside Settings so pure spring `MorphOrigin` runs with zero collisions on Settings open/close and every option click/back |
 | [**3.9.33** Asar](#3933-asar) | 2027-01-01 | ColorOS 17-style parallel spring MorphOrigin on Settings & every sub-page (zero competing FrostTransition), faster first video after background, download audio language picker, more lock-screen clock fonts, add-on status feedback |
 | [**3.9.32** Asar](#3932-asar) | 2027-01-01 | Distinct Red/Gold/Green/Blue nav icon accents, exact Recap 2026 interruptible MorphOrigin (reverses straight into button mid-open), capsule row-morph inside Settings & Accounts button, ported MeeTube 3.9.8 fixes (#845, #849, #851) |
 | [**3.9.31** Asar](#3931-asar) | 2027-01-01 | Smooth Shorts scroll without thumbnail peek or bottom blur edge, fixed app icon on all phones (manifest + legacy mipmaps), dedicated `meetube` upstream branch (3.9.8), removed Incognito permanently, per-tab nav bar drag icon accents, 4 new glass/blur spinners, parallel smooth MorphOrigin & Settings transitions |
@@ -94,6 +95,15 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.34 Asar
+*2027-01-01*
+
+### 🛠️ Changed
+- **All old Settings animations removed:** Removed `FrostTransition` and the duplicate back handler completely from `MobileSettingsActivity` so nothing ever collides with `MorphOrigin`.
+- **Spring Recap 2026 app open/close feel:** Upgraded `MorphOrigin` with independent `ObjectAnimator` spring scale (`OvershootInterpolator(0.42f)`, `0.90→1.0`) running in parallel with the exact Recap 2026 capsule outline morph and smooth alpha reveal — used for both the Settings button and every option click/back inside Settings.
+
+---
 
 ## 3.9.33 Asar
 *2027-01-01*

@@ -28,10 +28,11 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
  */
 public final class MorphOrigin {
     public static final String EXTRA_FROM = "asartube:morph_from";
-    private static final long OPEN_MS = 460L;
-    private static final long CLOSE_MS = 380L;
-    private static final Interpolator OPEN_CURVE = new PathInterpolator(0.28f, 0f, 0.14f, 1f);
-    private static final Interpolator CLOSE_CURVE = new PathInterpolator(0.32f, 0f, 0.18f, 1f);
+    private static final long OPEN_MS = 440L;
+    private static final long CLOSE_MS = 360L;
+    private static final Interpolator OPEN_CURVE = new PathInterpolator(0.2f, 0f, 0f, 1f);
+    private static final Interpolator CLOSE_CURVE = new PathInterpolator(0.32f, 0f, 0.2f, 1f);
+    private static final Interpolator SPRING_SCALE = new android.view.animation.OvershootInterpolator(0.42f);
     @Nullable private static int[] sPendingBounds;
 
     private final View mRoot;
@@ -156,8 +157,16 @@ public final class MorphOrigin {
                 controller.mFrom.offset(-at[0], -at[1]);
                 root.invalidateOutline();
                 if (child != null) {
-                    child.animate().alpha(1f).scaleX(1f).scaleY(1f)
-                            .setStartDelay(0L).setDuration(OPEN_MS).setInterpolator(OPEN_CURVE).start();
+                    child.setScaleX(0.90f);
+                    child.setScaleY(0.90f);
+                    child.animate().alpha(1f).setStartDelay(0L).setDuration(OPEN_MS - 60L)
+                            .setInterpolator(OPEN_CURVE).start();
+                    android.animation.ObjectAnimator sx = android.animation.ObjectAnimator.ofFloat(child, View.SCALE_X, 0.90f, 1f);
+                    android.animation.ObjectAnimator sy = android.animation.ObjectAnimator.ofFloat(child, View.SCALE_Y, 0.90f, 1f);
+                    sx.setDuration(OPEN_MS).setInterpolator(SPRING_SCALE);
+                    sy.setDuration(OPEN_MS).setInterpolator(SPRING_SCALE);
+                    sx.start();
+                    sy.start();
                 }
                 controller.animateTo(1f, OPEN_MS, OPEN_CURVE, () -> {
                     root.setClipToOutline(false);
@@ -258,8 +267,8 @@ public final class MorphOrigin {
         controller.mMorph = 0f;
         target.setTag(R.id.morph_origin_controller, controller);
         target.setAlpha(0.18f);
-        target.setScaleX(0.94f);
-        target.setScaleY(0.94f);
+        target.setScaleX(0.91f);
+        target.setScaleY(0.91f);
         target.setOutlineProvider(new ViewOutlineProvider() {
             @Override
             public void getOutline(View view, Outline outline) {
@@ -285,8 +294,14 @@ public final class MorphOrigin {
             target.setPivotX(controller.mFrom.centerX());
             target.setPivotY(controller.mFrom.centerY());
             target.invalidateOutline();
-            target.animate().alpha(1f).scaleX(1f).scaleY(1f)
-                    .setStartDelay(0L).setDuration(OPEN_MS).setInterpolator(OPEN_CURVE).start();
+            target.animate().alpha(1f).setStartDelay(0L).setDuration(OPEN_MS - 60L)
+                    .setInterpolator(OPEN_CURVE).start();
+            android.animation.ObjectAnimator sx = android.animation.ObjectAnimator.ofFloat(target, View.SCALE_X, 0.91f, 1f);
+            android.animation.ObjectAnimator sy = android.animation.ObjectAnimator.ofFloat(target, View.SCALE_Y, 0.91f, 1f);
+            sx.setDuration(OPEN_MS).setInterpolator(SPRING_SCALE);
+            sy.setDuration(OPEN_MS).setInterpolator(SPRING_SCALE);
+            sx.start();
+            sy.start();
             controller.animateTo(1f, OPEN_MS, OPEN_CURVE, () -> {
                 target.setClipToOutline(false);
                 target.setAlpha(1f);
