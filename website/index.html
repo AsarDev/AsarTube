@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AsarTube — Liquid Glass YouTube Client for Android</title>
+  <meta name="description" content="Download the latest AsarTube APK for Android. Fast, ad-free video & music experience with Liquid Glass navigation, 144Hz smoothness, SponsorBlock, and instant auto-updates." />
+  <meta name="theme-color" content="#0A0A0C" />
+  <meta property="og:title" content="AsarTube — Liquid Glass YouTube Client for Android" />
+  <meta property="og:description" content="Download the latest AsarTube APK automatically from GitHub Releases." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://asartube.vercel.app" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-pill" id="navPill" aria-label="Primary navigation">
+      <a href="#top" class="brand" id="navBrand">
+        <img src="./favicon.svg" alt="AsarTube logo" class="brand-logo" width="28" height="22" />
+        <span class="brand-name">AsarTube</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#changelog" class="nav-link">Changelog</a>
+        <a href="https://github.com/AsarDev/AsarTube" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <a href="https://github.com/AsarDev/AsarTube/releases/latest" class="nav-cta" id="navDownloadBtn">
+        Download
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-logo-wrap" aria-hidden="true">
+          <img src="./favicon.svg" alt="" class="hero-logo" width="76" height="60" />
+        </div>
+        <h1 class="hero-title">YouTube, reimagined in Liquid Glass.</h1>
+        <p class="hero-subtitle">
+          A fast, ad-free Android client engineered for 144Hz smoothness, floating glass navigation, built-in AsarTune music, and direct GitHub auto-updates.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://github.com/AsarDev/AsarTube/releases/latest" class="btn-primary" id="heroDownloadBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 21h14" />
+            </svg>
+            <span id="heroDownloadText">Download Latest APK</span>
+          </a>
+          <a href="https://github.com/AsarDev/AsarTube/releases" class="btn-secondary" id="allReleasesBtn" target="_blank" rel="noopener noreferrer">
+            All Releases
+          </a>
+        </div>
+
+        <div class="release-meta" id="releaseMeta" aria-live="polite">
+          <span class="meta-item"><span class="meta-label">Version</span> <strong id="metaVersion">Loading…</strong></span>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span class="meta-item"><span class="meta-label">Size</span> <strong id="metaSize">—</strong></span>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span class="meta-item"><span class="meta-label">Updated</span> <strong id="metaDate">—</strong></span>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span class="meta-item"><span class="meta-label">Arch</span> <strong>arm64-v8a</strong></span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="mock-top-bars">
+              <div class="mock-pill mock-brand">
+                <img src="./favicon.svg" alt="" width="16" height="12" />
+                <span>AsarTube</span>
+              </div>
+              <div class="mock-pill mock-icons">
+                <span class="mock-dot-icon"></span>
+                <span class="mock-dot-icon"></span>
+              </div>
+            </div>
+            <div class="mock-chips">
+              <span class="mock-chip active">All</span>
+              <span class="mock-chip">Music</span>
+              <span class="mock-chip">Gaming</span>
+              <span class="mock-chip">Live</span>
+            </div>
+            <div class="mock-card">
+              <div class="mock-thumb thumb-one">
+                <span class="mock-duration">12:48</span>
+              </div>
+              <div class="mock-info">
+                <span class="mock-avatar av-one"></span>
+                <div class="mock-lines">
+                  <span class="mock-line w-85"></span>
+                  <span class="mock-line w-55 muted"></span>
+                </div>
+              </div>
+            </div>
+            <div class="mock-card">
+              <div class="mock-thumb thumb-two">
+                <span class="mock-duration">08:21</span>
+              </div>
+              <div class="mock-info">
+                <span class="mock-avatar av-two"></span>
+                <div class="mock-lines">
+                  <span class="mock-line w-75"></span>
+                  <span class="mock-line w-45 muted"></span>
+                </div>
+              </div>
+            </div>
+            <div class="mock-nav-pill">
+              <span class="mock-nav-item active">Home</span>
+              <span class="mock-nav-item">Shorts</span>
+              <span class="mock-nav-item">Subs</span>
+              <span class="mock-nav-item">You</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head">
+        <h2>Crafted for speed and clarity</h2>
+        <p>Every transition, bar, and control is tuned to feel native and responsive on modern Android displays.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3>Liquid Glass Interface</h3>
+          <p>Floating frosted-glass navigation bars, top pills, capsule transitions modeled after Recap 2026, and smooth scroll-tucking across every screen.</p>
+        </article>
+        <article class="feature-card">
+          <h3>True 144Hz Smoothness</h3>
+          <p>Automatic display mode selection unlocks 90Hz, 120Hz, and 144Hz refresh rates with prefetched feeds and lag-free Settings scrolling.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Ad-Free + SponsorBlock</h3>
+          <p>Watch uninterrupted with built-in ad blocking, automatic sponsor skipping, DeArrow support, and direct 5-mode video zoom cycling.</p>
+        </article>
+        <article class="feature-card">
+          <h3>AsarTune Music Mode</h3>
+          <p>Dedicated music companion with background playback, high-quality downloads saved directly to <code>Download/AsarTube</code>, and synced lyrics.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Custom Icons &amp; Spinners</h3>
+          <p>16 animated loading spinners, 8 adaptive icon backgrounds including iOS Glass &amp; Samsung One UI, and the exact 3-phase AsarTube launch animation.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Always Up To Date</h3>
+          <p>This website pulls releases straight from GitHub automatically. Whenever a new APK tag ships, the download button updates immediately.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="changelog">
+      <div class="section-head">
+        <h2>Latest releases</h2>
+        <p>Live release feed synced directly with <a href="https://github.com/AsarDev/AsarTube/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</p>
+      </div>
+
+      <div class="release-list" id="releaseList">
+        <div class="release-card skeleton-card">
+          <div class="skel skel-title"></div>
+          <div class="skel skel-line"></div>
+          <div class="skel skel-line short"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="./favicon.svg" alt="AsarTube" width="24" height="19" />
+        <span>AsarTube</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/AsarDev/AsarTube" target="_blank" rel="noopener noreferrer">Source Code</a>
+        <a href="https://github.com/AsarDev/AsarTube/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/AsarDev/AsarTube/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a>
+      </div>
+      <p class="footer-note">Open-source Android client · Hosted on Vercel · Auto-synced with GitHub Releases</p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
