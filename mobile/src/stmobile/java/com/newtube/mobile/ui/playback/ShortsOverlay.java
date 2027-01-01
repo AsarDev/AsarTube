@@ -118,9 +118,9 @@ final class ShortsOverlay {
         ImageView avatar;
     }
 
-    private static final long OUT_MS = 200;
+    private static final long OUT_MS = 280;
     /** Issue #612: a flick's slide away takes the finger's speed, up to this long. */
-    private static final long OUT_MAX_MS = 290;
+    private static final long OUT_MAX_MS = 380;
     /** A flick this soon after the last one is rapid swiping: it takes the quick slide, not the finger's. */
     private static final long RAPID_MS = 1000;
     private long mPagedAt = -RAPID_MS;
@@ -129,17 +129,17 @@ final class ShortsOverlay {
      * far at once. The finger's travel until the claim is left out, so the short starts from where it is.
      */
     private float mDragFrom = Float.NaN;
-    private static final long IN_MS = 190;
-    private static final float FLING_PX_PER_S = 800f;
+    private static final long IN_MS = 260;
+    private static final float FLING_PX_PER_S = 1100f;
     private static final android.view.animation.Interpolator SILKY_SWIPE =
-            new android.view.animation.PathInterpolator(0.18f, 0.96f, 0.28f, 1f);
+            new android.view.animation.PathInterpolator(0.32f, 0.72f, 0.25f, 1f);
     /** No neighbour to page to: the drag gives a quarter of the finger's travel. */
     private static final float RUBBER_BAND = 0.25f;
     /**
-     * MEETUBE(shorts): at once - a swipe inside the old 1.2 s found no neighbour warmed. The
-     * thumbnails are small next to the short's first media chunks.
+     * Let the new short's first frames settle before decoding neighbour thumbnails, avoiding a
+     * hitch/stutter during the opening second of playback while still warming fast enough for swipes.
      */
-    private static final long NEIGHBOUR_PRELOAD_DELAY_MS = 0;
+    private static final long NEIGHBOUR_PRELOAD_DELAY_MS = 450;
     /** MEETUBE(shorts-rest): this long in Shorts without a break, and the next swipe gets a nudge. */
     private static final long REST_NUDGE_MS = 30 * 60 * 1000;
     /** The peek stays over a paged-to short until it is bound, or this long at most. */

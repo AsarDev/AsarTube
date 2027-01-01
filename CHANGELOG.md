@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.30** Asar](#3930-asar) | 2027-01-01 | Calmer, smoother Shorts scroll curve/speed (fixed overly fast whip swipe), delayed neighbour thumbnail preload (`450ms`) to eliminate opening 1-second video hitch |
 | [**3.9.29** Asar](#3929-asar) | 2027-01-01 | Fixed black screen during Shorts vertical scroll (removed `.withLayer()` on video surface), kept peek cover through handoff, tuned even smoother swipe curve & flick response |
 | [**3.9.28** Asar](#3928-asar) | 2027-01-01 | Shorts zoom locked to Fit either width or height, modern full-size You nav bar icon matching Home/Shorts/Subs, buttery smooth GPU-layered Shorts swipe up/down |
 | [**3.9.27** Asar](#3927-asar) | 2027-01-01 | 100% transparent AsarTube vector logo (`ic_asartube_logo_transparent`), exact 3-phase YouTube launch animation (**AsarTube Launch** default), updated adaptive launcher & Android 12+ splash icon, removed Soundwave Pop |
@@ -90,6 +91,15 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.30 Asar
+*2027-01-01*
+
+### 🐛 Fixed
+- **Opening 1-second video hitch on Shorts scroll:** Delayed `preloadNeighbours()` from `0ms` to `450ms` so Glide isn't decoding four `720×1280` thumbnails during the exact first frames of every scrolled Short.
+- **Calm, natural Shorts scroll speed:** Replaced the overly aggressive `PathInterpolator(0.18f, 0.96f, 0.28f, 1f)` whip curve with a smooth `PathInterpolator(0.32f, 0.72f, 0.25f, 1f)` glide and balanced timings (`OUT_MS = 280`, `OUT_MAX_MS = 380`, `IN_MS = 260`, `FLING_PX_PER_S = 1100f`).
+
+---
 
 ## 3.9.29 Asar
 *2027-01-01*
