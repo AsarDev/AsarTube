@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="48dp"
+            android:height="48dp"
+            android:viewportWidth="48"
+            android:viewportHeight="48">
+            <group android:name="pulse" android:pivotX="24" android:pivotY="24">
+                <path
+                    android:pathData="M24,5 A19,19 0 1,1 23.99,5 Z"
+                    android:fillColor="#18FFFFFF"
+                    android:strokeWidth="1.2"
+                    android:strokeColor="#38FFFFFF" />
+                <path
+                    android:pathData="M24,11 A13,13 0 1,1 23.99,11 Z"
+                    android:fillColor="#22FFFFFF"
+                    android:strokeWidth="1.4"
+                    android:strokeColor="#66FFFFFF" />
+            </group>
+            <group android:name="sweep" android:pivotX="24" android:pivotY="24">
+                <path
+                    android:pathData="M24,8 A16,16 0 0,1 38,16"
+                    android:strokeWidth="3.2"
+                    android:strokeColor="#E6FFFFFF"
+                    android:strokeLineCap="round" />
+                <path
+                    android:pathData="M24,40 A16,16 0 0,1 10,32"
+                    android:strokeWidth="2.4"
+                    android:strokeColor="#66C4B5FD"
+                    android:strokeLineCap="round" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="pulse">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.92"
+                    android:valueTo="1.06"
+                    android:duration="850"
+                    android:repeatMode="reverse"
+                    android:repeatCount="infinite"
+                    android:interpolator="@android:interpolator/fast_out_slow_in" />
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:valueFrom="0.92"
+                    android:valueTo="1.06"
+                    android:duration="850"
+                    android:repeatMode="reverse"
+                    android:repeatCount="infinite"
+                    android:interpolator="@android:interpolator/fast_out_slow_in" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="sweep">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="rotation"
+                android:valueFrom="0"
+                android:valueTo="360"
+                android:duration="980"
+                android:repeatCount="infinite"
+                android:interpolator="@android:interpolator/linear" />
+        </aapt:attr>
+    </target>
+</animated-vector>

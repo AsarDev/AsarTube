@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="48dp"
+            android:height="48dp"
+            android:viewportWidth="48"
+            android:viewportHeight="48">
+            <path
+                android:pathData="M24,7 A17,17 0 1,1 23.99,7"
+                android:strokeWidth="2.4"
+                android:strokeColor="#22FFFFFF" />
+            <group
+                android:name="comet"
+                android:pivotX="24"
+                android:pivotY="24">
+                <path
+                    android:pathData="M24,7 A17,17 0 0,1 40.5,20"
+                    android:strokeWidth="3.6"
+                    android:strokeColor="#FFFFFF"
+                    android:strokeLineCap="round" />
+                <path
+                    android:pathData="M14,10.2 A17,17 0 0,1 24,7"
+                    android:strokeWidth="3.0"
+                    android:strokeColor="#8069F0AE"
+                    android:strokeLineCap="round" />
+                <path
+                    android:pathData="M8.5,16.8 A17,17 0 0,1 14,10.2"
+                    android:strokeWidth="2.2"
+                    android:strokeColor="#4069F0AE"
+                    android:strokeLineCap="round" />
+                <path
+                    android:pathData="M40.5,20 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0"
+                    android:fillColor="#FFFFFF" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="comet">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="rotation"
+                android:valueFrom="0"
+                android:valueTo="360"
+                android:duration="820"
+                android:repeatCount="infinite"
+                android:interpolator="@android:interpolator/linear" />
+        </aapt:attr>
+    </target>
+</animated-vector>

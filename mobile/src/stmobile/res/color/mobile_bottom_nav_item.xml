@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Bottom-nav icon/label tint matching shteeeb/NewTube_Plus: white in BOTH states.
+     The active tab is signaled by the outline->filled icon swap + LiquidNav white pill,
+     not by red tinting or dimming inactive items.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/mobile_color_on_surface" />
+</selector>

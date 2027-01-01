@@ -1,0 +1,182 @@
+package com.newtube.mobile.ui.settings;
+
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+
+import com.liskovsoft.smartyoutubetv2.tv.R;
+import com.newtube.mobile.ProfilePin;
+import com.newtube.mobile.Profiles;
+import com.newtube.mobile.ui.browse.AccountsSheet;
+import com.newtube.mobile.ui.common.MobileActivity;
+
+/**
+ * Phone Settings (issue #2: "way too convoluted - lots of options per section"). Until 1.14 the
+ * Settings were SmartTube's TV categories drawn by the AppDialog renderer: every radio option
+ * inline (Player alone ran to ~120 rows), TV-only knobs next to real ones, no current values.
+ *
+ * <p>Now a short tree in the shape of YouTube's and LibreTube's settings, defined in
+ * {@link SettingsPages}: a top level with icons and a line about each section, pages of a dozen
+ * rows at most, every choice one row showing its current value and opening a dialog, and the
+ * power-user knobs under Advanced. The rows read and write the same prefs classes the TV
+ * presenters did, so nothing a user set is lost.</p>
+ *
+ * <p>One page at a time, as a fragment; pages frost in and out like Home's tabs. The
+ * fragment back stack is the page stack, so a theme switch (which recreates this screen) comes
+ * back on the same page with the same pages behind it.</p>
+ */
+public class MobileSettingsActivity extends MobileActivity {
+    /** Open straight on this page (e.g. Captions from the player), with the top level behind it. */
+    public static final String EXTRA_PAGE = "newtube:settings_page";
+
+    /** For the Settings that are open: a theme change recreates them. */
+    private static boolean sKidsPinTyped;
+
+    public static Intent intent(@NonNull Context context, @Nullable String pageId) {
+        Intent intent = new Intent(context, MobileSettingsActivity.class);
+        if (pageId != null) {
+            intent.putExtra(EXTRA_PAGE, pageId);
+        }
+        return intent;
+    }
+
+    /**
+     * MEETUBE(status bar): the pages draw under the status bar, so their frosted top bar blends up
+     * through it instead of starting below a black strip; each page pads for the inset itself.
+     */
+    @Override
+    protected androidx.core.graphics.Insets contentInsets(androidx.core.view.WindowInsetsCompat windowInsets) {
+        androidx.core.graphics.Insets bars = super.contentInsets(windowInsets);
+        return androidx.core.graphics.Insets.of(bars.left, 0, bars.right, 0); // under the gesture bar too
+    }
+
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_mobile_settings);
+        com.newtube.mobile.ui.common.MorphOrigin.attach(findViewById(android.R.id.content), getIntent(), savedInstanceState == null);
+
+        registerBackHandler(() -> {
+            FragmentManager fm = getSupportFragmentManager();
+            if (fm.getBackStackEntryCount() > 0 && !fm.isStateSaved()) {
+                fm.popBackStack();
+                return;
+            }
+            finish();
+        });
+
+        if (savedInstanceState == null) {
+            String page = getIntent().getStringExtra(EXTRA_PAGE);
+            String initialPage = (page != null && !page.isEmpty()) ? page : SettingsPages.ROOT;
+            getSupportFragmentManager().beginTransaction()
+                    .setReorderingAllowed(true)
+                    .add(R.id.settings_container, SettingsPageFragment.newInstance(initialPage))
+                    .commitNow();
+        }
+        askKidsPin(savedInstanceState != null && sKidsPinTyped);
+    }
+
+    @Override
+    public void finish() {
+        View content = findViewById(android.R.id.content);
+        if (content != null && com.newtube.mobile.ui.common.MorphOrigin.close(content, () -> {
+            MobileSettingsActivity.super.finish();
+            overridePendingTransition(0, 0);
+        })) {
+            return;
+        }
+        super.finish();
+        overridePendingTransition(0, 0);
+    }
+
+    /** MEETUBE(profiles): here and not at each way in: Settings open from a dozen places. */
+    private void askKidsPin(boolean typed) {
+        String profile = Profiles.active(this).id;
+        if (typed || !Profiles.isKids() || !ProfilePin.isSet(this, profile)) {
+            return;
+        }
+        sKidsPinTyped = false;
+        View content = findViewById(android.R.id.content);
+        content.setVisibility(View.INVISIBLE);
+        content.post(() -> {
+            if (!isFinishing() && !isDestroyed()) {
+                ProfilePin.ask(this, profile, () -> {
+                    sKidsPinTyped = true;
+                    content.setVisibility(View.VISIBLE);
+                }, this::finish);
+            }
+        });
+    }
+
+    /**
+     * Opens a page of the tree using the EXACT same translucent MorphOrigin Activity animation
+     * as {@code MobileNotificationsActivity} — growing smoothly out of the tapped Settings row
+     * and shrinking right back into it on Back.
+     */
+    public void openPage(@NonNull Fragment from, @NonNull String pageId) {
+        com.newtube.mobile.ui.common.MorphOrigin.start(this, intent(this, pageId), null);
+    }
+
+    /** The search page, on top of the top level like any other page. */
+    void openSearch(@NonNull Fragment from) {
+        push(from, new SettingsSearchFragment(), "search", true);
+    }
+
+    /**
+     * A search result: the page it opens, or the page it is on with the row lit up. Either way it
+     * goes on top of the search page, so Back comes back to the results.
+     */
+    void openResult(@NonNull Fragment from, @NonNull SettingsSearch.Entry entry) {
+        if (entry.account) {
+            AccountsSheet.open(this, () -> { }); // the account row's "page"
+        } else if (entry.opens != null) {
+            openPage(from, entry.opens, true, null);
+        } else {
+            openPage(from, entry.pageId, true, entry);
+        }
+    }
+
+    private void openPage(@Nullable Fragment from, @NonNull String pageId, boolean animate,
+                          @Nullable SettingsSearch.Entry highlight) {
+        push(from, SettingsPageFragment.newInstance(pageId, highlight), pageId, animate);
+    }
+
+    /**
+     * {@code from}: the page asking, or null. A second tap that lands before the first one's page
+     * replaced it, or while that page frosts in over it, finds {@code from} no longer on top and is
+     * dropped: a double tap opens one page, not two.
+     */
+    private void push(@Nullable Fragment from, @NonNull Fragment next, @NonNull String name, boolean animate) {
+        FragmentManager fragments = getSupportFragmentManager();
+        if (fragments.isStateSaved()) {
+            return;
+        }
+        fragments.executePendingTransactions();
+        Fragment current = fragments.findFragmentById(R.id.settings_container);
+        if (from != null && current != from) {
+            return;
+        }
+        com.newtube.mobile.ui.common.MorphOrigin.consumePendingBounds();
+        androidx.fragment.app.FragmentTransaction tx = fragments.beginTransaction()
+                .setReorderingAllowed(true);
+        if (animate) {
+            tx.setCustomAnimations(
+                    R.anim.settings_enter,
+                    R.anim.settings_exit,
+                    R.anim.settings_pop_enter,
+                    R.anim.settings_pop_exit);
+        }
+        if (current != null) {
+            tx.hide(current);
+        }
+        tx.add(R.id.settings_container, next)
+                .addToBackStack(name)
+                .commit();
+    }
+}

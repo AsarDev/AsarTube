@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="48dp"
+            android:height="48dp"
+            android:viewportWidth="48"
+            android:viewportHeight="48">
+            <path
+                android:pathData="M24,7 A17,17 0 1,1 23.99,7 Z"
+                android:fillColor="#1AFFFFFF"
+                android:strokeWidth="1.4"
+                android:strokeColor="#40FFFFFF" />
+            <group android:name="drop" android:pivotX="24" android:pivotY="24">
+                <path
+                    android:pathData="M24,10 C28,15 31,18 31,22 C31,26 27.9,29 24,29 C20.1,29 17,26 17,22 C17,18 20,15 24,10 Z"
+                    android:fillColor="#38A5F3FC"
+                    android:strokeWidth="1.8"
+                    android:strokeColor="#CCFFFFFF" />
+                <path
+                    android:pathData="M24,13.5 C26.4,16.8 27.5,19 27.5,21.5"
+                    android:strokeWidth="1.6"
+                    android:strokeColor="#B3FFFFFF"
+                    android:strokeLineCap="round" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="drop">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="rotation"
+                android:valueFrom="0"
+                android:valueTo="360"
+                android:duration="1200"
+                android:repeatCount="infinite"
+                android:interpolator="@android:interpolator/fast_out_slow_in" />
+        </aapt:attr>
+    </target>
+</animated-vector>

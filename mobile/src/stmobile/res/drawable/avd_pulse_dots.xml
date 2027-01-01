@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="48dp"
+            android:height="48dp"
+            android:viewportWidth="48"
+            android:viewportHeight="48">
+            <group android:name="d1" android:pivotX="12" android:pivotY="24">
+                <path android:fillColor="?attr/colorPrimary"
+                    android:pathData="M12,20a4,4 0,1 1,0 8a4,4 0,1 1,0 -8z" />
+            </group>
+            <group android:name="d2" android:pivotX="24" android:pivotY="24">
+                <path android:fillColor="?attr/colorPrimary"
+                    android:pathData="M24,20a4,4 0,1 1,0 8a4,4 0,1 1,0 -8z" />
+            </group>
+            <group android:name="d3" android:pivotX="36" android:pivotY="24">
+                <path android:fillColor="?attr/colorPrimary"
+                    android:pathData="M36,20a4,4 0,1 1,0 8a4,4 0,1 1,0 -8z" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="d1">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="scaleX" android:duration="600" android:repeatCount="infinite" android:repeatMode="reverse" android:valueFrom="0.55" android:valueTo="1.25" android:valueType="floatType" />
+                <objectAnimator android:propertyName="scaleY" android:duration="600" android:repeatCount="infinite" android:repeatMode="reverse" android:valueFrom="0.55" android:valueTo="1.25" android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="d2">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="scaleX" android:startOffset="160" android:duration="600" android:repeatCount="infinite" android:repeatMode="reverse" android:valueFrom="0.55" android:valueTo="1.25" android:valueType="floatType" />
+                <objectAnimator android:propertyName="scaleY" android:startOffset="160" android:duration="600" android:repeatCount="infinite" android:repeatMode="reverse" android:valueFrom="0.55" android:valueTo="1.25" android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="d3">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="scaleX" android:startOffset="320" android:duration="600" android:repeatCount="infinite" android:repeatMode="reverse" android:valueFrom="0.55" android:valueTo="1.25" android:valueType="floatType" />
+                <objectAnimator android:propertyName="scaleY" android:startOffset="320" android:duration="600" android:repeatCount="infinite" android:repeatMode="reverse" android:valueFrom="0.55" android:valueTo="1.25" android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

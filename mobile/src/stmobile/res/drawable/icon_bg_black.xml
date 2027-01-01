@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEETUBE(app icon): the Black icon background, the default. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#0F0F0F" />
+</shape>

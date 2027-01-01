@@ -1,0 +1,513 @@
+:root {
+  --bg: #070709;
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-nav: rgba(22, 22, 28, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --glass-highlight: rgba(255, 255, 255, 0.18);
+  --text: #f6f6f9;
+  --muted: rgba(245, 245, 249, 0.62);
+  --red: #ff1e32;
+  --red-hover: #ff394b;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Soft ambient atmospheric blurs for authentic frosted glass depth */
+.ambient {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(130px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-one {
+  width: 540px;
+  height: 540px;
+  top: -190px;
+  left: -140px;
+  background: radial-gradient(circle, rgba(255, 30, 50, 0.34), transparent 70%);
+}
+
+.ambient-two {
+  width: 500px;
+  height: 500px;
+  bottom: -160px;
+  right: -140px;
+  background: radial-gradient(circle, rgba(255, 48, 86, 0.22), transparent 70%);
+}
+
+.ambient-three {
+  width: 420px;
+  height: 420px;
+  top: 28%;
+  left: 48%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 72%);
+}
+
+.glass-surface {
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48), inset 0 1px 0 var(--glass-highlight);
+}
+
+/* Top soft-glass pill header */
+.top-bar {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.top-pill {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 8px 16px;
+  border-radius: 999px;
+  background: var(--glass-nav);
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 var(--glass-highlight);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: -0.02em;
+}
+
+.top-dl {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0b0b0d;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: transform 180ms var(--ease), opacity 180ms ease;
+}
+
+.top-dl:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+/* Main layout */
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 96px 20px 128px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
+  align-items: center;
+  min-height: calc(100vh - 230px);
+}
+
+/* Meedot animated header */
+.meedot-showcase {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.meedot-ring-wrap {
+  width: 82px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.meedot-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.meedot-spin {
+  transform-origin: 60px 60px;
+  animation: spinRing 4.5s linear infinite;
+}
+
+.meedot-pulse {
+  transform-origin: 60px 60px;
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+
+.meedot-char {
+  transform-origin: 60px 62px;
+  animation: floatDot 3.2s ease-in-out infinite;
+}
+
+.meedot-eye {
+  transform-origin: center;
+  animation: blinkEye 4.2s infinite;
+}
+
+@keyframes spinRing {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(0.95); opacity: 0.7; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes floatDot {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-2.5px) rotate(1.5deg); }
+}
+
+@keyframes blinkEye {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.15); }
+}
+
+.meedot-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meedot-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.meedot-sub {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.hero-title {
+  font-size: clamp(2.25rem, 4.8vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.04em;
+  margin-bottom: 16px;
+}
+
+.hero-subtitle {
+  font-size: 1.02rem;
+  color: var(--muted);
+  max-width: 46ch;
+  margin-bottom: 28px;
+}
+
+/* Single Latest APK Soft-Glass Card */
+.latest-card {
+  border-radius: 26px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 440px;
+}
+
+.latest-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.latest-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.latest-row strong {
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.latest-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.dot {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  display: inline-block;
+}
+
+.latest-highlights {
+  list-style: none;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: rgba(245, 245, 249, 0.72);
+}
+
+.latest-highlights li {
+  padding-left: 14px;
+  position: relative;
+}
+
+.latest-highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.btn-download {
+  height: 52px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.96rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 12px 30px rgba(255, 30, 50, 0.34);
+  transition: transform 200ms var(--ease), background 200ms ease, box-shadow 200ms ease;
+}
+
+.btn-download:hover {
+  background: var(--red-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(255, 30, 50, 0.45);
+}
+
+/* Phone Showcase with cropped real tab screenshots */
+.hero-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.phone-shell {
+  width: 288px;
+  padding: 10px;
+  border-radius: 40px;
+  position: relative;
+}
+
+.phone-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 483 / 923;
+  border-radius: 31px;
+  overflow: hidden;
+  background: #0d0d0f;
+}
+
+.tab-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 320ms var(--ease), transform 360ms var(--ease);
+  pointer-events: none;
+}
+
+.tab-shot.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.preview-caption {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+.footer-note-wrap {
+  margin-top: 44px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.footer-note-wrap p {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-note-wrap a:hover {
+  color: var(--text);
+}
+
+/* Floating Bottom Liquid Glass Nav Pill (exact match to AsarTube mobile app!) */
+.app-nav-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  padding: 0 14px;
+  pointer-events: none;
+}
+
+.app-nav-pill {
+  pointer-events: auto;
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  height: 60px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--glass-nav);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+}
+
+.app-nav-lens {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 4);
+  height: calc(100% - 8px);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.09));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.app-nav-btn {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: color 200ms ease, transform 160ms var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-nav-btn:active {
+  transform: scale(0.93);
+}
+
+.app-nav-btn.active {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Mobile Responsive */
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    text-align: center;
+    min-height: auto;
+  }
+
+  .meedot-showcase {
+    justify-content: center;
+  }
+
+  .meedot-meta {
+    text-align: left;
+  }
+
+  .hero-subtitle,
+  .latest-card {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .latest-stats {
+    justify-content: center;
+  }
+
+  .latest-highlights {
+    text-align: left;
+  }
+
+  .phone-shell {
+    width: 268px;
+  }
+}
