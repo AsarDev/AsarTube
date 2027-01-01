@@ -72,14 +72,12 @@ public class MobileSettingsActivity extends MobileActivity {
         });
 
         if (savedInstanceState == null) {
+            String page = getIntent().getStringExtra(EXTRA_PAGE);
+            String initialPage = (page != null && !page.isEmpty()) ? page : SettingsPages.ROOT;
             getSupportFragmentManager().beginTransaction()
                     .setReorderingAllowed(true)
-                    .add(R.id.settings_container, SettingsPageFragment.newInstance(SettingsPages.ROOT))
+                    .add(R.id.settings_container, SettingsPageFragment.newInstance(initialPage))
                     .commitNow();
-            String page = getIntent().getStringExtra(EXTRA_PAGE);
-            if (page != null && !SettingsPages.ROOT.equals(page)) {
-                openPage(null, page, false, null);
-            }
         }
         askKidsPin(savedInstanceState != null && sKidsPinTyped);
     }
@@ -116,9 +114,13 @@ public class MobileSettingsActivity extends MobileActivity {
         });
     }
 
-    /** Opens a page of the tree on top of {@code from}, the page whose row was tapped. */
+    /**
+     * Opens a page of the tree using the EXACT same translucent MorphOrigin Activity animation
+     * as {@code MobileNotificationsActivity} — growing smoothly out of the tapped Settings row
+     * and shrinking right back into it on Back.
+     */
     public void openPage(@NonNull Fragment from, @NonNull String pageId) {
-        openPage(from, pageId, true, null);
+        com.newtube.mobile.ui.common.MorphOrigin.start(this, intent(this, pageId), null);
     }
 
     /** The search page, on top of the top level like any other page. */

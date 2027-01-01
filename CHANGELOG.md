@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.37** Asar](#3937-asar) | 2027-01-01 | Compact Greeting/Today overlay that fits every phone without scrolling, exact Notifications `MorphOrigin` Activity animation on every Settings option click & back |
 | [**3.9.36** Asar](#3936-asar) | 2027-01-01 | Fixed another video's photo/frame flashing over playing Shorts, clear-mode Shorts buttons fully gone (#840), fullscreen video colors closes on tap, lowered peek cover cap to 500ms |
 | [**3.9.35** Asar](#3935-asar) | 2027-01-01 | Fixed Settings sub-page jhatka with pure GPU scale+fade `hide/add` transitions (instant scroll-preserved Back, zero black flash), removed 140ms back button delay, added `setHasFixedSize(true)` for smoother Settings scroll |
 | [**3.9.34** Asar](#3934-asar) | 2027-01-01 | Removed all old `FrostTransition` & duplicate back handlers inside Settings so pure spring `MorphOrigin` runs with zero collisions on Settings open/close and every option click/back |
@@ -97,6 +98,15 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.37 Asar
+*2027-01-01*
+
+### 🛠️ Changed
+- **Compact Greeting / Today overlay:** Tightened spacing on `mobile_greet_overlay.xml`, `item_mobile_greet_stats.xml`, `item_mobile_greet_option.xml`, and `item_mobile_greet_focus.xml` with single-line auto-sizing greeting text so the entire card and all 4 buttons (`Timer`, `Settings`, `Customization`, `Check for updates`) fit cleanly on every phone without scrolling.
+- **Exact Notifications animation on every Settings option:** Switched `MobileSettingsActivity` to `launchMode="standard"` and launched every Settings sub-page via `MorphOrigin.start()` over the visible Settings screen behind it — identical open & close animation to `MobileNotificationsActivity`.
+
+---
 
 ## 3.9.36 Asar
 *2027-01-01*

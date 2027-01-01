@@ -1396,7 +1396,7 @@
         <activity
             android:name="com.newtube.mobile.ui.settings.MobileSettingsActivity"
             android:exported="false"
-            android:launchMode="singleTop"
+            android:launchMode="standard"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustResize"

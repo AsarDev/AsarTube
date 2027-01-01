@@ -29,16 +29,21 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="vertical"
-            android:paddingHorizontal="40dp">
+            android:paddingHorizontal="24dp">
 
             <TextView
                 android:id="@+id/mobile_greet_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:autoSizeMaxTextSize="34sp"
+                android:autoSizeMinTextSize="22sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
                 android:fontFamily="cursive"
                 android:gravity="center"
+                android:maxLines="1"
                 android:textColor="@color/mobile_color_on_surface"
-                android:textSize="44sp"
+                android:textSize="34sp"
                 android:textStyle="bold"
                 tools:text="Good evening" />
 
@@ -46,11 +51,12 @@
                 android:id="@+id/mobile_greet_line"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:layout_marginBottom="16dp"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="10dp"
                 android:gravity="center"
+                android:maxLines="2"
                 android:textColor="@color/mobile_color_on_surface_secondary"
-                android:textSize="16sp"
+                android:textSize="13sp"
                 tools:text="Wind down with something good" />
 
         </LinearLayout>
