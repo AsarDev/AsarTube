@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.32** Asar](#3932-asar) | 2027-01-01 | Distinct Red/Gold/Green/Blue nav icon accents, exact Recap 2026 interruptible MorphOrigin (reverses straight into button mid-open), capsule row-morph inside Settings & Accounts button, ported MeeTube 3.9.8 fixes (#845, #849, #851) |
 | [**3.9.31** Asar](#3931-asar) | 2027-01-01 | Smooth Shorts scroll without thumbnail peek or bottom blur edge, fixed app icon on all phones (manifest + legacy mipmaps), dedicated `meetube` upstream branch (3.9.8), removed Incognito permanently, per-tab nav bar drag icon accents, 4 new glass/blur spinners, parallel smooth MorphOrigin & Settings transitions |
 | [**3.9.30** Asar](#3930-asar) | 2027-01-01 | Calmer, smoother Shorts scroll curve/speed (fixed overly fast whip swipe), delayed neighbour thumbnail preload (`450ms`) to eliminate opening 1-second video hitch |
 | [**3.9.29** Asar](#3929-asar) | 2027-01-01 | Fixed black screen during Shorts vertical scroll (removed `.withLayer()` on video surface), kept peek cover through handoff, tuned even smoother swipe curve & flick response |
@@ -92,6 +93,22 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.32 Asar
+*2027-01-01*
+
+### ✨ New
+- **MeeTube 3.9.8 updates ported cleanly (without affecting AsarTube customizations):**
+  - Buffering videos fetch fresh links on a new connection (`#845`).
+  - Smooth lock-screen-quality lyrics animation in MeeTune player (`#849`).
+  - Landscape MeeTune player layout fix with zero overlaps (`#851`).
+
+### 🛠️ Changed
+- **Completely distinct per-tab nav bar icon accent colors:** Home Red (`#FF3B30`), Shorts Gold (`#FFC400`), Subs Emerald Green (`#00E676`), You Sky Blue (`#40C4FF`) — no two tabs look similar.
+- **Exact Recap 2026 interruptible MorphOrigin:** Switched back to the exact `PathInterpolator(0.2f, 0f, 0f, 1f)` curve (`480ms`/`420ms`) with 100% parallel inner fade/scale; pressing Back *before* the animation finishes now immediately reverses smoothly straight back into the originating button from its current position.
+- **Capsule morph inside Settings & Accounts button:** Tapping any Settings option row now morphs the sub-page straight out of that row (and shrinks back into that exact row on Back, even mid-open!), and `AccountsSheet` uses the exact same capsule outline morph from the You tab Accounts button.
+
+---
 
 ## 3.9.31 Asar
 *2027-01-01*
