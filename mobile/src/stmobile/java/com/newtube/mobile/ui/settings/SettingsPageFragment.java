@@ -88,18 +88,18 @@ public final class SettingsPageFragment extends Fragment implements SettingsAdap
         View view = inflater.inflate(R.layout.fragment_mobile_settings_page, container, false);
         mTitle = view.findViewById(R.id.settings_title);
         mList = view.findViewById(R.id.settings_list);
-        // MEETUBE(settings back): a beat for the button's press (animator/press_3d) to show before the page goes.
-        view.findViewById(R.id.settings_back).setOnClickListener(v -> v.postDelayed(() -> {
+        view.findViewById(R.id.settings_back).setOnClickListener(v -> {
             if (isResumed()) {
                 requireActivity().getOnBackPressedDispatcher().onBackPressed();
             }
-        }, 140));
+        });
 
         mAdapter = new SettingsAdapter(this);
         LinearLayoutManager lm = new LinearLayoutManager(requireContext());
         lm.setItemPrefetchEnabled(true);
         lm.setInitialPrefetchItemCount(8);
         mList.setLayoutManager(lm);
+        mList.setHasFixedSize(true);
         mList.setItemViewCacheSize(24);
         mList.addItemDecoration(new SettingsCards(requireContext())); // MEETUBE(settings cards)
         mList.setAdapter(mAdapter);

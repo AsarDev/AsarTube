@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.35** Asar](#3935-asar) | 2027-01-01 | Fixed Settings sub-page jhatka with pure GPU scale+fade `hide/add` transitions (instant scroll-preserved Back, zero black flash), removed 140ms back button delay, added `setHasFixedSize(true)` for smoother Settings scroll |
 | [**3.9.34** Asar](#3934-asar) | 2027-01-01 | Removed all old `FrostTransition` & duplicate back handlers inside Settings so pure spring `MorphOrigin` runs with zero collisions on Settings open/close and every option click/back |
 | [**3.9.33** Asar](#3933-asar) | 2027-01-01 | ColorOS 17-style parallel spring MorphOrigin on Settings & every sub-page (zero competing FrostTransition), faster first video after background, download audio language picker, more lock-screen clock fonts, add-on status feedback |
 | [**3.9.32** Asar](#3932-asar) | 2027-01-01 | Distinct Red/Gold/Green/Blue nav icon accents, exact Recap 2026 interruptible MorphOrigin (reverses straight into button mid-open), capsule row-morph inside Settings & Accounts button, ported MeeTube 3.9.8 fixes (#845, #849, #851) |
@@ -95,6 +96,19 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.35 Asar
+*2027-01-01*
+
+### 🐛 Fixed
+- **Settings sub-page jhatka & black flash fixed:** Replaced heavy container-wide `ViewOutlineProvider` clipping and `.replace()` teardown inside `MobileSettingsActivity` with pure GPU-accelerated scale+fade `hide/add` animations (`settings_enter`, `settings_exit`, `settings_pop_enter`, `settings_pop_exit`). Previous pages stay warm in memory with their exact scroll position preserved on Back.
+- **Instant Settings Back arrow:** Removed the artificial `140ms` `postDelayed` lag on the Settings Back button.
+
+### 🛠️ Changed
+- **Smoother Settings scroll:** Added `setHasFixedSize(true)` alongside `setItemViewCacheSize(24)` and prefetching on `SettingsPageFragment`'s `RecyclerView`.
+- **Window-level Recap 2026 MorphOrigin kept:** Opening and closing Settings from the Settings button still uses the translucent spring capsule `MorphOrigin`.
+
+---
 
 ## 3.9.34 Asar
 *2027-01-01*

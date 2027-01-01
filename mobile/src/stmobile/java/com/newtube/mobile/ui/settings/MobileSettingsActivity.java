@@ -65,12 +65,6 @@ public class MobileSettingsActivity extends MobileActivity {
         registerBackHandler(() -> {
             FragmentManager fm = getSupportFragmentManager();
             if (fm.getBackStackEntryCount() > 0 && !fm.isStateSaved()) {
-                int[] bounds = mRowMorphStack.isEmpty() ? null : mRowMorphStack.remove(mRowMorphStack.size() - 1);
-                View container = findViewById(R.id.settings_container);
-                if (container != null && bounds != null
-                        && com.newtube.mobile.ui.common.MorphOrigin.unmorphView(container, bounds, fm::popBackStack)) {
-                    return;
-                }
                 fm.popBackStack();
                 return;
             }
@@ -89,8 +83,6 @@ public class MobileSettingsActivity extends MobileActivity {
         }
         askKidsPin(savedInstanceState != null && sKidsPinTyped);
     }
-
-    private final java.util.ArrayList<int[]> mRowMorphStack = new java.util.ArrayList<>();
 
     @Override
     public void finish() {
@@ -168,38 +160,21 @@ public class MobileSettingsActivity extends MobileActivity {
         if (from != null && current != from) {
             return;
         }
-        int[] rowBounds = animate ? com.newtube.mobile.ui.common.MorphOrigin.consumePendingBounds() : null;
-        if (animate && rowBounds == null) {
-            View container = findViewById(R.id.settings_container);
-            if (container != null && container.getWidth() > 0 && container.getHeight() > 0) {
-                int[] at = new int[2];
-                container.getLocationOnScreen(at);
-                int cx = at[0] + container.getWidth() / 2;
-                int cy = at[1] + container.getHeight() / 2;
-                rowBounds = new int[] {cx - 60, cy - 28, cx + 60, cy + 28};
-            }
-        }
+        com.newtube.mobile.ui.common.MorphOrigin.consumePendingBounds();
+        androidx.fragment.app.FragmentTransaction tx = fragments.beginTransaction()
+                .setReorderingAllowed(true);
         if (animate) {
-            mRowMorphStack.add(rowBounds);
+            tx.setCustomAnimations(
+                    R.anim.settings_enter,
+                    R.anim.settings_exit,
+                    R.anim.settings_pop_enter,
+                    R.anim.settings_pop_exit);
         }
-        // Pure MorphOrigin owns every click & back inside Settings — ZERO competing FrostTransition.
-        next.setEnterTransition(null);
-        next.setReturnTransition(null);
-        next.setAllowEnterTransitionOverlap(true);
-        next.setAllowReturnTransitionOverlap(true);
         if (current != null) {
-            current.setExitTransition(null);
-            current.setReenterTransition(null);
-            current.setAllowEnterTransitionOverlap(true);
-            current.setAllowReturnTransitionOverlap(true);
+            tx.hide(current);
         }
-        fragments.beginTransaction()
-                .setReorderingAllowed(true)
-                .replace(R.id.settings_container, next)
+        tx.add(R.id.settings_container, next)
                 .addToBackStack(name)
                 .commit();
-        if (animate && rowBounds != null) {
-            com.newtube.mobile.ui.common.MorphOrigin.morphView(findViewById(R.id.settings_container), rowBounds);
-        }
     }
 }
