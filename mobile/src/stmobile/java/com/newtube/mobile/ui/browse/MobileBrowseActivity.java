@@ -2314,6 +2314,12 @@ public class MobileBrowseActivity extends MobileActivity
             launchShort(mLastShortVideo);
             return;
         }
+        Video cachedShort = findCachedFirstShort();
+        if (cachedShort != null) {
+            mLastShortVideo = cachedShort;
+            launchShort(cachedShort);
+            return;
+        }
         if (!hasValidatedNetwork()) {
             launchSavedShorts();
             return;
@@ -2392,6 +2398,39 @@ public class MobileBrowseActivity extends MobileActivity
     @Nullable
     private Video mLastShortVideo;
     private boolean mShortsGlideDone;
+
+    @Nullable
+    private Video findCachedFirstShort() {
+        List<Video> cached = FeedCache.getOrRestore(MediaGroup.TYPE_SHORTS);
+        if (cached == null || cached.isEmpty()) {
+            return null;
+        }
+        Video fallback = null;
+        for (Video video : cached) {
+            if (video == null || !video.hasVideo() || !video.belongsToShorts()) {
+                continue;
+            }
+            if (isFreshShort(video)) {
+                return video;
+            }
+            if (fallback == null) {
+                fallback = video;
+            }
+        }
+        return fallback;
+    }
+
+    /** Preloads the first cached Short right after Home paints so first tap opens on the exact same frame as the nav bar lens. */
+    private void warmFirstShort() {
+        if (mLastShortVideo != null || isFinishing() || isDestroyed()) {
+            return;
+        }
+        Video first = findCachedFirstShort();
+        if (first != null) {
+            mLastShortVideo = first;
+            com.newtube.mobile.ui.playback.MobilePlaybackActivity.preloadShort(this, first);
+        }
+    }
 
     private final Runnable mLeaveShortsTab = () -> {
         if (mBottomNav.getMenu().findItem(mLastNonShortsNavItem) == null) {
@@ -3623,7 +3662,10 @@ public class MobileBrowseActivity extends MobileActivity
                 mScrollToRestore = null;
             }
             com.newtube.mobile.LaunchMilestones.onFeedSnapshotPainted(sectionId, mCurrentVideos.size());
-            mContentGrid.post(com.newtube.mobile.ui.common.LaunchSplash::markContentReady);
+            mContentGrid.post(() -> {
+                com.newtube.mobile.ui.common.LaunchSplash.markContentReady();
+                warmFirstShort();
+            });
         } else if (mLastSessionFallback != null) {
             setSkeletonVisible(true);
         }

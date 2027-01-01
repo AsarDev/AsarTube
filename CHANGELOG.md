@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.23** Asar](#3923-asar) | 2027-01-01 | Zero-delay first-time Home→Shorts launch synced with nav bar animation via background Shorts preload |
 | [**3.9.22** Asar](#3922-asar) | 2027-01-01 | 2 new AsarTube logo launch animations (Asar Beat & YouTube Flow), fixed narrow Settings tile layout everywhere, permanently removed Disable transparency |
 | [**3.9.21** Asar](#3921-asar) | 2027-01-01 | Fixed skeleton overlay over live cards, 4 new icon backgrounds (iOS Glass, Samsung One UI, Prism Blur, Obsidian Glass), 4 new animated spinners, all 5 player Zoom modes on Zoom button, faster Home↔Shorts, YouTube-style launch preload |
 | [**3.9.20** Asar](#3920-asar) | 2026-12-31 | Slightly higher floating nav bar gap (12dp) for cleaner spacing on both gesture and 3-button nav |
@@ -83,6 +84,14 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.23 Asar
+*2027-01-01*
+
+### 🛠️ Changed
+- **Zero-delay first-time Home → Shorts launch:** Preloads the first cached Short (`FeedCache.getOrRestore(TYPE_SHORTS)`) in the background right after Home paints and uses it immediately inside `maybeLaunchShorts()`, so even on the very first tap after cold start the Shorts player and nav bar animation happen smoothly together with no delay.
+
+---
 
 ## 3.9.22 Asar
 *2027-01-01*
