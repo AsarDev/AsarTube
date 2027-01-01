@@ -282,7 +282,10 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             itemView.setEnabled(enabled);
             itemView.setAlpha(enabled ? 1f : 0.38f);
             toggle.setEnabled(enabled);
-            itemView.setOnClickListener(enabled ? v -> listener.onRowClicked(row) : null);
+            itemView.setOnClickListener(enabled ? v -> {
+                com.newtube.mobile.ui.common.MorphOrigin.setPendingBounds(v);
+                listener.onRowClicked(row);
+            } : null);
             itemView.setOnLongClickListener(enabled && row.longPress != null ? v -> {
                 com.newtube.mobile.ui.common.Haptics.longPress(v);
                 listener.onRowClicked(row.longPress);

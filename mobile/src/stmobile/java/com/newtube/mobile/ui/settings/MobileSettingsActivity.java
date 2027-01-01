@@ -66,6 +66,21 @@ public class MobileSettingsActivity extends MobileActivity {
         setContentView(R.layout.activity_mobile_settings);
         com.newtube.mobile.ui.common.MorphOrigin.attach(findViewById(android.R.id.content), getIntent(), savedInstanceState == null);
 
+        registerBackHandler(() -> {
+            FragmentManager fm = getSupportFragmentManager();
+            if (fm.getBackStackEntryCount() > 0 && !fm.isStateSaved()) {
+                int[] bounds = mRowMorphStack.isEmpty() ? null : mRowMorphStack.remove(mRowMorphStack.size() - 1);
+                View container = findViewById(R.id.settings_container);
+                if (container != null && bounds != null
+                        && com.newtube.mobile.ui.common.MorphOrigin.unmorphView(container, bounds, fm::popBackStack)) {
+                    return;
+                }
+                fm.popBackStack();
+                return;
+            }
+            finish();
+        });
+
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction()
                     .setReorderingAllowed(true)
@@ -78,6 +93,8 @@ public class MobileSettingsActivity extends MobileActivity {
         }
         askKidsPin(savedInstanceState != null && sKidsPinTyped);
     }
+
+    private final java.util.ArrayList<int[]> mRowMorphStack = new java.util.ArrayList<>();
 
     @Override
     public void finish() {
@@ -155,7 +172,9 @@ public class MobileSettingsActivity extends MobileActivity {
         if (from != null && current != from) {
             return;
         }
+        int[] rowBounds = animate ? com.newtube.mobile.ui.common.MorphOrigin.consumePendingBounds() : null;
         if (animate) {
+            mRowMorphStack.add(rowBounds);
             next.setEnterTransition(new FrostTransition(false));
             if (current != null) {
                 current.setExitTransition(new FrostTransition(false));
@@ -174,5 +193,8 @@ public class MobileSettingsActivity extends MobileActivity {
                 .replace(R.id.settings_container, next)
                 .addToBackStack(name)
                 .commit();
+        if (animate && rowBounds != null) {
+            com.newtube.mobile.ui.common.MorphOrigin.morphView(findViewById(R.id.settings_container), rowBounds);
+        }
     }
 }

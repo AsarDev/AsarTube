@@ -28,10 +28,10 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
  */
 public final class MorphOrigin {
     public static final String EXTRA_FROM = "asartube:morph_from";
-    private static final long OPEN_MS = 380L;
-    private static final long CLOSE_MS = 360L;
-    private static final Interpolator OPEN_CURVE = new PathInterpolator(0.22f, 1f, 0.36f, 1f);
-    private static final Interpolator CLOSE_CURVE = new PathInterpolator(0.22f, 1f, 0.36f, 1f);
+    private static final long OPEN_MS = 480L;
+    private static final long CLOSE_MS = 420L;
+    private static final Interpolator OPEN_CURVE = new PathInterpolator(0.2f, 0f, 0f, 1f);
+    private static final Interpolator CLOSE_CURVE = new PathInterpolator(0.2f, 0f, 0f, 1f);
     @Nullable private static int[] sPendingBounds;
 
     private final View mRoot;
@@ -59,6 +59,14 @@ public final class MorphOrigin {
      */
     public static void setPendingBounds(@Nullable View from) {
         sPendingBounds = captureBounds(from);
+    }
+
+    /** Returns and clears pending tapped-view bounds (used by Settings sub-page morphs). */
+    @Nullable
+    public static int[] consumePendingBounds() {
+        int[] bounds = sPendingBounds;
+        sPendingBounds = null;
+        return bounds;
     }
 
     @Nullable
@@ -198,14 +206,16 @@ public final class MorphOrigin {
         root.setBackground(new android.graphics.drawable.ColorDrawable(bgColor));
         root.setAlpha(1f);
         root.setClipToOutline(true);
+        // Cancel open mid-flight and reverse smoothly from current mMorph right back into the button!
+        long dur = Math.max(140L, Math.round(CLOSE_MS * Math.max(0.25f, controller.mMorph)));
         if (root instanceof android.view.ViewGroup && ((android.view.ViewGroup) root).getChildCount() > 0) {
             View child = ((android.view.ViewGroup) root).getChildAt(0);
             child.animate().cancel();
             child.animate().alpha(0f).scaleX(0.96f).scaleY(0.96f)
-                    .setDuration(CLOSE_MS).setInterpolator(CLOSE_CURVE).start();
+                    .setStartDelay(0L).setDuration(dur).setInterpolator(CLOSE_CURVE).start();
         }
-        root.postDelayed(finishOnce, CLOSE_MS + 100L);
-        controller.animateTo(0f, CLOSE_MS, CLOSE_CURVE, finishOnce);
+        root.postDelayed(finishOnce, dur + 80L);
+        controller.animateTo(0f, dur, CLOSE_CURVE, finishOnce);
         return true;
     }
 
@@ -230,5 +240,96 @@ public final class MorphOrigin {
             }
         });
         mAnimator.start();
+    }
+
+    /**
+     * Reusable in-activity capsule morph (used for every Settings sub-page opening from a row).
+     * Grows {@code target} smoothly out of {@code rawBounds} with the exact Recap 2026 curve.
+     */
+    public static void morphView(@Nullable View target, @Nullable int[] rawBounds) {
+        if (target == null || rawBounds == null || rawBounds.length != 4) {
+            return;
+        }
+        Object prevTag = target.getTag(R.id.morph_origin_controller);
+        if (prevTag instanceof MorphOrigin && ((MorphOrigin) prevTag).mAnimator != null) {
+            ((MorphOrigin) prevTag).mAnimator.cancel();
+        }
+        final MorphOrigin controller = new MorphOrigin(target, rawBounds);
+        controller.mMorph = 0f;
+        target.setTag(R.id.morph_origin_controller, controller);
+        target.setAlpha(0.2f);
+        target.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View view, Outline outline) {
+                int w = view.getWidth();
+                int h = view.getHeight();
+                if (w <= 0 || h <= 0) return;
+                float m = controller.mMorph;
+                int left = Math.round(controller.mFrom.left * (1f - m));
+                int top = Math.round(controller.mFrom.top * (1f - m));
+                int right = Math.round(controller.mFrom.right + (w - controller.mFrom.right) * m);
+                int bottom = Math.round(controller.mFrom.bottom + (h - controller.mFrom.bottom) * m);
+                float square = Math.max(0f, (m - 0.72f) / 0.28f);
+                square = square * square * (3f - 2f * square);
+                float round = Math.min(Math.max(1, right - left), Math.max(1, bottom - top)) * 0.5f;
+                outline.setRoundRect(left, top, right, bottom, round * (1f - square));
+            }
+        });
+        target.setClipToOutline(true);
+        target.post(() -> {
+            int[] at = new int[2];
+            target.getLocationOnScreen(at);
+            controller.mFrom.offset(-at[0], -at[1]);
+            target.invalidateOutline();
+            target.animate().alpha(1f).setStartDelay(0L).setDuration(OPEN_MS).setInterpolator(OPEN_CURVE).start();
+            controller.animateTo(1f, OPEN_MS, OPEN_CURVE, () -> {
+                target.setClipToOutline(false);
+                target.setAlpha(1f);
+            });
+        });
+    }
+
+    /**
+     * Smoothly shrinks {@code target} back into {@code rawBounds} (even mid-open!) and runs {@code onDone}.
+     */
+    public static boolean unmorphView(@Nullable View target, @Nullable int[] rawBounds, @NonNull Runnable onDone) {
+        if (target == null || !target.isAttachedToWindow()) {
+            return false;
+        }
+        Object tag = target.getTag(R.id.morph_origin_controller);
+        final MorphOrigin controller;
+        if (tag instanceof MorphOrigin) {
+            controller = (MorphOrigin) tag;
+            if (controller.mClosing) {
+                return false;
+            }
+        } else if (rawBounds != null && rawBounds.length == 4) {
+            controller = new MorphOrigin(target, rawBounds);
+            int[] at = new int[2];
+            target.getLocationOnScreen(at);
+            controller.mFrom.offset(-at[0], -at[1]);
+            controller.mMorph = 1f;
+            target.setTag(R.id.morph_origin_controller, controller);
+        } else {
+            return false;
+        }
+        controller.mClosing = true;
+        final boolean[] ran = {false};
+        Runnable finishOnce = () -> {
+            if (!ran[0]) {
+                ran[0] = true;
+                target.setClipToOutline(false);
+                target.setAlpha(1f);
+                target.setTag(R.id.morph_origin_controller, null);
+                onDone.run();
+            }
+        };
+        long dur = Math.max(140L, Math.round(CLOSE_MS * Math.max(0.25f, controller.mMorph)));
+        target.animate().cancel();
+        target.setClipToOutline(true);
+        target.animate().alpha(0f).setStartDelay(0L).setDuration(dur).setInterpolator(CLOSE_CURVE).start();
+        target.postDelayed(finishOnce, dur + 80L);
+        controller.animateTo(0f, dur, CLOSE_CURVE, finishOnce);
+        return true;
     }
 }

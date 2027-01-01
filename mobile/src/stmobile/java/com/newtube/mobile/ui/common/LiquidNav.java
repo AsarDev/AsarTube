@@ -248,10 +248,10 @@ public final class LiquidNav {
 
     /** Per-tab accent colors applied ONLY to the nav bar icons as the pill rests or drags over them. */
     private static final int[] TAB_ACCENTS = {
-            0xFFFF4D4D, // Home (vivid red)
-            0xFFFF2D78, // Shorts (electric pink)
-            0xFF3DA6FF, // Subs (crisp sky blue)
-            0xFFA78BFA  // You (rich violet)
+            0xFFFF3B30, // Home (vivid red)
+            0xFFFFC400, // Shorts (bright gold)
+            0xFF00E676, // Subs (emerald green)
+            0xFF40C4FF  // You (sky blue)
     };
 
     private void updateTabIconAccents() {

@@ -55,13 +55,13 @@ public final class AccountsSheet {
         showFrom(activity, null, onAccountsChanged);
     }
 
-    /** Opens Accounts with a smooth Recap-style morph growing from {@code from}. */
+    /** Opens Accounts with an exact Recap 2026 capsule morph growing from {@code from}. */
     public static void showFrom(Activity activity, @androidx.annotation.Nullable View from, Runnable onAccountsChanged) {
         int[] origin = null;
         if (from != null && from.getWidth() > 0 && from.getHeight() > 0) {
             int[] at = new int[2];
             from.getLocationOnScreen(at);
-            origin = new int[] {at[0] + from.getWidth() / 2, at[1] + from.getHeight() / 2};
+            origin = new int[] {at[0], at[1], at[0] + from.getWidth(), at[1] + from.getHeight()};
         }
         final int[] savedOrigin = origin;
         Profiles.guard(activity, () -> openWithOrigin(activity, savedOrigin, onAccountsChanged));
@@ -88,19 +88,47 @@ public final class AccountsSheet {
                                      @androidx.annotation.Nullable int[] origin, Runnable onAccountsChanged) {
         BottomSheetDialog sheet = Haptics.watch(new BottomSheetDialog(activity));
         View content = LayoutInflater.from(activity).inflate(R.layout.sheet_mobile_accounts, null);
-        if (origin != null) {
-            content.setAlpha(0f);
-            content.setScaleX(0.86f);
-            content.setScaleY(0.86f);
+        if (origin != null && origin.length == 4) {
+            final float[] morph = {0f};
+            final android.graphics.Rect fromRect = new android.graphics.Rect();
+            content.setAlpha(0.15f);
+            content.setOutlineProvider(new android.view.ViewOutlineProvider() {
+                @Override
+                public void getOutline(View view, android.graphics.Outline outline) {
+                    int w = view.getWidth();
+                    int h = view.getHeight();
+                    if (w <= 0 || h <= 0) return;
+                    float m = morph[0];
+                    int left = Math.round(fromRect.left * (1f - m));
+                    int top = Math.round(fromRect.top * (1f - m));
+                    int right = Math.round(fromRect.right + (w - fromRect.right) * m);
+                    int bottom = Math.round(fromRect.bottom + (h - fromRect.bottom) * m);
+                    float square = Math.max(0f, (m - 0.72f) / 0.28f);
+                    square = square * square * (3f - 2f * square);
+                    float round = Math.min(Math.max(1, right - left), Math.max(1, bottom - top)) * 0.5f;
+                    outline.setRoundRect(left, top, right, bottom, round * (1f - square));
+                }
+            });
+            content.setClipToOutline(true);
             content.post(() -> {
                 int[] at = new int[2];
                 content.getLocationOnScreen(at);
-                content.setPivotX(Math.max(0f, Math.min(content.getWidth(), origin[0] - at[0])));
-                content.setPivotY(Math.max(0f, Math.min(content.getHeight(), origin[1] - at[1])));
-                content.animate().alpha(1f).scaleX(1f).scaleY(1f)
-                        .setDuration(420L)
-                        .setInterpolator(new android.view.animation.PathInterpolator(0.2f, 0f, 0f, 1f))
-                        .start();
+                fromRect.set(origin[0] - at[0], origin[1] - at[1], origin[2] - at[0], origin[3] - at[1]);
+                android.animation.ValueAnimator anim = android.animation.ValueAnimator.ofFloat(0f, 1f);
+                anim.setDuration(460L);
+                anim.setInterpolator(new android.view.animation.PathInterpolator(0.2f, 0f, 0f, 1f));
+                anim.addUpdateListener(a -> {
+                    morph[0] = (float) a.getAnimatedValue();
+                    content.setAlpha(0.15f + 0.85f * morph[0]);
+                    content.invalidateOutline();
+                });
+                anim.addListener(new android.animation.AnimatorListenerAdapter() {
+                    @Override public void onAnimationEnd(android.animation.Animator animation) {
+                        content.setClipToOutline(false);
+                        content.setAlpha(1f);
+                    }
+                });
+                anim.start();
             });
         }
         LinearLayout list = content.findViewById(R.id.accounts_sheet_list);
