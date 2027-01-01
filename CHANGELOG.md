@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.33** Asar](#3933-asar) | 2027-01-01 | ColorOS 17-style parallel spring MorphOrigin on Settings & every sub-page (zero competing FrostTransition), faster first video after background, download audio language picker, more lock-screen clock fonts, add-on status feedback |
 | [**3.9.32** Asar](#3932-asar) | 2027-01-01 | Distinct Red/Gold/Green/Blue nav icon accents, exact Recap 2026 interruptible MorphOrigin (reverses straight into button mid-open), capsule row-morph inside Settings & Accounts button, ported MeeTube 3.9.8 fixes (#845, #849, #851) |
 | [**3.9.31** Asar](#3931-asar) | 2027-01-01 | Smooth Shorts scroll without thumbnail peek or bottom blur edge, fixed app icon on all phones (manifest + legacy mipmaps), dedicated `meetube` upstream branch (3.9.8), removed Incognito permanently, per-tab nav bar drag icon accents, 4 new glass/blur spinners, parallel smooth MorphOrigin & Settings transitions |
 | [**3.9.30** Asar](#3930-asar) | 2027-01-01 | Calmer, smoother Shorts scroll curve/speed (fixed overly fast whip swipe), delayed neighbour thumbnail preload (`450ms`) to eliminate opening 1-second video hitch |
@@ -93,6 +94,21 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.33 Asar
+*2027-01-01*
+
+### ✨ New
+- **Download audio language picker:** Choose which audio language track to save when downloading multi-language videos.
+- **More lock-screen clock fonts:** Added distinct clock font styles for the lock-screen music player.
+- **Faster first video after background:** Opening the first video after returning from background starts noticeably faster.
+- **Add-on status feedback:** Unresponsive add-ons now clearly show their status on their settings row.
+
+### 🛠️ Changed
+- **ColorOS 17-style parallel app & Settings animation:** Upgraded `MorphOrigin` to silky parallel spring curves (`460ms` open / `380ms` close, anchored pivot scale `0.94→1.0` + capsule outline morph, fully interruptible straight back into the button mid-open).
+- **Removed competing transition in Settings sub-pages:** Disabled `FrostTransition` whenever `MorphOrigin` runs from a tapped row so every Settings option opens and closes cleanly with a single smooth parallel morph.
+
+---
 
 ## 3.9.32 Asar
 *2027-01-01*
