@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AsarTube — Liquid Glass YouTube Client for Android</title>
-  <meta name="description" content="Download the latest AsarTube APK for Android. Fast, ad-free video & music experience with Liquid Glass navigation, 144Hz smoothness, SponsorBlock, and instant auto-updates." />
-  <meta name="theme-color" content="#0A0A0C" />
-  <meta property="og:title" content="AsarTube — Liquid Glass YouTube Client for Android" />
-  <meta property="og:description" content="Download the latest AsarTube APK automatically from GitHub Releases." />
+  <title>AsarTube — Soft Glass YouTube Client for Android</title>
+  <meta name="description" content="Download the latest AsarTube APK for Android. Clean Liquid Glass design, 144Hz smoothness, smooth Shorts, and instant auto-updates." />
+  <meta name="theme-color" content="#08080a" />
+  <meta property="og:title" content="AsarTube — Soft Glass YouTube Client for Android" />
+  <meta property="og:description" content="Always download the latest AsarTube APK straight from GitHub Releases." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://asartube.vercel.app" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -19,37 +19,88 @@
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
   <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="ambient ambient-three" aria-hidden="true"></div>
 
-  <header class="site-header" id="siteHeader">
-    <nav class="nav-pill" id="navPill" aria-label="Primary navigation">
-      <a href="#top" class="brand" id="navBrand">
-        <img src="./favicon.svg" alt="AsarTube logo" class="brand-logo" width="28" height="22" />
-        <span class="brand-name">AsarTube</span>
+  <!-- Minimal top soft-glass header -->
+  <header class="top-bar">
+    <div class="top-pill">
+      <a href="#top" class="brand">
+        <img src="./favicon.svg" alt="AsarTube" width="28" height="22" />
+        <span>AsarTube</span>
       </a>
-      <div class="nav-links">
-        <a href="#features" class="nav-link">Features</a>
-        <a href="#changelog" class="nav-link">Changelog</a>
-        <a href="https://github.com/AsarDev/AsarTube" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-      <a href="https://github.com/AsarDev/AsarTube/releases/latest" class="nav-cta" id="navDownloadBtn">
+      <a href="https://github.com/AsarDev/AsarTube/releases/latest" class="top-dl" id="topDownloadBtn">
         Download
       </a>
-    </nav>
+    </div>
   </header>
 
   <main id="top">
     <section class="hero">
       <div class="hero-copy">
-        <div class="hero-logo-wrap" aria-hidden="true">
-          <img src="./favicon.svg" alt="" class="hero-logo" width="76" height="60" />
+        <!-- Animated Meedot with circular Soundwave ring -->
+        <div class="meedot-showcase" aria-hidden="true">
+          <div class="meedot-ring-wrap">
+            <svg class="meedot-svg" viewBox="0 0 120 120" width="92" height="92">
+              <defs>
+                <radialGradient id="meedotGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ff1e3a" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#ff1e3a" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="ringSweep" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ff1e3a" />
+                  <stop offset="50%" stop-color="#ff6b81" />
+                  <stop offset="100%" stop-color="#ff1e3a" stop-opacity="0.25" />
+                </linearGradient>
+                <radialGradient id="bodyGrad" cx="38%" cy="32%" r="65%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="70%" stop-color="#e9edf5" />
+                  <stop offset="100%" stop-color="#b8c0d4" />
+                </radialGradient>
+              </defs>
+              <circle cx="60" cy="60" r="56" fill="url(#meedotGlow)" class="meedot-pulse" />
+              <g class="meedot-bars" id="meedotBars"></g>
+              <circle cx="60" cy="60" r="46" fill="none" stroke="url(#ringSweep)" stroke-width="3" stroke-linecap="round" class="meedot-spin" />
+              <g class="meedot-char">
+                <!-- Red headphones band -->
+                <path d="M35 60 C35 42 85 42 85 60" fill="none" stroke="#ff2640" stroke-width="5" stroke-linecap="round" />
+                <!-- White 3D body -->
+                <circle cx="60" cy="62" r="21" fill="url(#bodyGrad)" />
+                <!-- Ear cups -->
+                <rect x="33" y="54" width="7" height="16" rx="3.5" fill="#ff2640" />
+                <rect x="80" y="54" width="7" height="16" rx="3.5" fill="#ff2640" />
+                <!-- Eyes -->
+                <rect x="53" y="57" width="4" height="9" rx="2" fill="#18181b" class="meedot-eye" />
+                <rect x="63" y="57" width="4" height="9" rx="2" fill="#18181b" class="meedot-eye" />
+              </g>
+            </svg>
+          </div>
+          <div class="meedot-meta">
+            <span class="meedot-title">AsarTube</span>
+            <span class="meedot-sub" id="heroVersionTag">Fetching latest APK…</span>
+          </div>
         </div>
-        <h1 class="hero-title">YouTube, reimagined in Liquid Glass.</h1>
+
+        <h1 class="hero-title">Clean, soft glass.<br />Pure speed.</h1>
         <p class="hero-subtitle">
-          A fast, ad-free Android client engineered for 144Hz smoothness, floating glass navigation, built-in AsarTune music, and direct GitHub auto-updates.
+          Ad-free YouTube experience for Android with frosted Liquid Glass navigation, true 144Hz smoothness, smooth Shorts, and instant auto-updates.
         </p>
 
-        <div class="hero-actions">
-          <a href="https://github.com/AsarDev/AsarTube/releases/latest" class="btn-primary" id="heroDownloadBtn">
+        <div class="latest-card glass-surface">
+          <div class="latest-info">
+            <div class="latest-row">
+              <span class="latest-label">Latest Release</span>
+              <strong id="latestVersion">Loading…</strong>
+            </div>
+            <div class="latest-stats">
+              <span id="latestSize">—</span>
+              <span class="dot" aria-hidden="true"></span>
+              <span id="latestDate">—</span>
+              <span class="dot" aria-hidden="true"></span>
+              <span>arm64-v8a</span>
+            </div>
+            <ul class="latest-highlights" id="latestHighlights"></ul>
+          </div>
+          <a href="https://github.com/AsarDev/AsarTube/releases/latest" class="btn-download" id="heroDownloadBtn">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v12" />
               <path d="m7 10 5 5 5-5" />
@@ -57,141 +108,68 @@
             </svg>
             <span id="heroDownloadText">Download Latest APK</span>
           </a>
-          <a href="https://github.com/AsarDev/AsarTube/releases" class="btn-secondary" id="allReleasesBtn" target="_blank" rel="noopener noreferrer">
-            All Releases
-          </a>
-        </div>
-
-        <div class="release-meta" id="releaseMeta" aria-live="polite">
-          <span class="meta-item"><span class="meta-label">Version</span> <strong id="metaVersion">Loading…</strong></span>
-          <span class="meta-dot" aria-hidden="true"></span>
-          <span class="meta-item"><span class="meta-label">Size</span> <strong id="metaSize">—</strong></span>
-          <span class="meta-dot" aria-hidden="true"></span>
-          <span class="meta-item"><span class="meta-label">Updated</span> <strong id="metaDate">—</strong></span>
-          <span class="meta-dot" aria-hidden="true"></span>
-          <span class="meta-item"><span class="meta-label">Arch</span> <strong>arm64-v8a</strong></span>
         </div>
       </div>
 
-      <div class="hero-visual" aria-hidden="true">
-        <div class="phone-frame">
-          <div class="phone-notch"></div>
+      <!-- Interactive Phone Showcase with the 4 real screenshots (nav bar cropped out!) -->
+      <div class="hero-visual">
+        <div class="phone-shell glass-surface">
           <div class="phone-screen">
-            <div class="mock-top-bars">
-              <div class="mock-pill mock-brand">
-                <img src="./favicon.svg" alt="" width="16" height="12" />
-                <span>AsarTube</span>
-              </div>
-              <div class="mock-pill mock-icons">
-                <span class="mock-dot-icon"></span>
-                <span class="mock-dot-icon"></span>
-              </div>
-            </div>
-            <div class="mock-chips">
-              <span class="mock-chip active">All</span>
-              <span class="mock-chip">Music</span>
-              <span class="mock-chip">Gaming</span>
-              <span class="mock-chip">Live</span>
-            </div>
-            <div class="mock-card">
-              <div class="mock-thumb thumb-one">
-                <span class="mock-duration">12:48</span>
-              </div>
-              <div class="mock-info">
-                <span class="mock-avatar av-one"></span>
-                <div class="mock-lines">
-                  <span class="mock-line w-85"></span>
-                  <span class="mock-line w-55 muted"></span>
-                </div>
-              </div>
-            </div>
-            <div class="mock-card">
-              <div class="mock-thumb thumb-two">
-                <span class="mock-duration">08:21</span>
-              </div>
-              <div class="mock-info">
-                <span class="mock-avatar av-two"></span>
-                <div class="mock-lines">
-                  <span class="mock-line w-75"></span>
-                  <span class="mock-line w-45 muted"></span>
-                </div>
-              </div>
-            </div>
-            <div class="mock-nav-pill">
-              <span class="mock-nav-item active">Home</span>
-              <span class="mock-nav-item">Shorts</span>
-              <span class="mock-nav-item">Subs</span>
-              <span class="mock-nav-item">You</span>
-            </div>
+            <img src="./assets/home.jpg" alt="AsarTube Home tab" class="tab-shot active" data-tab="home" />
+            <img src="./assets/shorts.jpg" alt="AsarTube Shorts tab" class="tab-shot" data-tab="shorts" />
+            <img src="./assets/subs.jpg" alt="AsarTube Subscriptions tab" class="tab-shot" data-tab="subs" />
+            <img src="./assets/you.jpg" alt="AsarTube You tab" class="tab-shot" data-tab="you" />
           </div>
         </div>
+        <p class="preview-caption" id="previewCaption">Home Feed</p>
       </div>
     </section>
 
-    <section class="section" id="features">
-      <div class="section-head">
-        <h2>Crafted for speed and clarity</h2>
-        <p>Every transition, bar, and control is tuned to feel native and responsive on modern Android displays.</p>
-      </div>
-
-      <div class="feature-grid">
-        <article class="feature-card">
-          <h3>Liquid Glass Interface</h3>
-          <p>Floating frosted-glass navigation bars, top pills, capsule transitions modeled after Recap 2026, and smooth scroll-tucking across every screen.</p>
-        </article>
-        <article class="feature-card">
-          <h3>True 144Hz Smoothness</h3>
-          <p>Automatic display mode selection unlocks 90Hz, 120Hz, and 144Hz refresh rates with prefetched feeds and lag-free Settings scrolling.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Ad-Free + SponsorBlock</h3>
-          <p>Watch uninterrupted with built-in ad blocking, automatic sponsor skipping, DeArrow support, and direct 5-mode video zoom cycling.</p>
-        </article>
-        <article class="feature-card">
-          <h3>AsarTune Music Mode</h3>
-          <p>Dedicated music companion with background playback, high-quality downloads saved directly to <code>Download/AsarTube</code>, and synced lyrics.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Custom Icons &amp; Spinners</h3>
-          <p>16 animated loading spinners, 8 adaptive icon backgrounds including iOS Glass &amp; Samsung One UI, and the exact 3-phase AsarTube launch animation.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Always Up To Date</h3>
-          <p>This website pulls releases straight from GitHub automatically. Whenever a new APK tag ships, the download button updates immediately.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="changelog">
-      <div class="section-head">
-        <h2>Latest releases</h2>
-        <p>Live release feed synced directly with <a href="https://github.com/AsarDev/AsarTube/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</p>
-      </div>
-
-      <div class="release-list" id="releaseList">
-        <div class="release-card skeleton-card">
-          <div class="skel skel-title"></div>
-          <div class="skel skel-line"></div>
-          <div class="skel skel-line short"></div>
-        </div>
-      </div>
+    <section class="footer-note-wrap">
+      <p>
+        <a href="https://github.com/AsarDev/AsarTube" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="dot" aria-hidden="true"></span>
+        <a href="https://github.com/AsarDev/AsarTube/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a>
+        <span class="dot" aria-hidden="true"></span>
+        <span>Auto-synced latest APK</span>
+      </p>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <img src="./favicon.svg" alt="AsarTube" width="24" height="19" />
-        <span>AsarTube</span>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/AsarDev/AsarTube" target="_blank" rel="noopener noreferrer">Source Code</a>
-        <a href="https://github.com/AsarDev/AsarTube/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-        <a href="https://github.com/AsarDev/AsarTube/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a>
-      </div>
-      <p class="footer-note">Open-source Android client · Hosted on Vercel · Auto-synced with GitHub Releases</p>
+  <!-- Floating bottom Liquid Glass nav bar matching the AsarTube mobile app identically -->
+  <nav class="app-nav-wrap" aria-label="App tab preview navigation">
+    <div class="app-nav-pill" id="appNavPill">
+      <div class="app-nav-lens" id="appNavLens" aria-hidden="true"></div>
+      <button type="button" class="app-nav-btn active" data-tab="home" data-caption="Home Feed" aria-pressed="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+          <path d="M12 3.2 4 9.8v10.2h5.5v-6.2h5V20H20V9.8L12 3.2z"/>
+        </svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="app-nav-btn" data-tab="shorts" data-caption="Smooth Shorts" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17.2 8.2a3.3 3.3 0 0 0-4.5-1.2L7.4 10a3.3 3.3 0 0 0 0 5.7l1 .6-.9.5a3.3 3.3 0 0 0 3.3 5.7l5.8-3.3a3.3 3.3 0 0 0 0-5.7l-1-.6 1-.5a3.3 3.3 0 0 0 .6-4.2z"/>
+          <path d="m10.8 10.6 3.5 2-3.5 2v-4z" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>Shorts</span>
+      </button>
+      <button type="button" class="app-nav-btn" data-tab="subs" data-caption="Subscriptions" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <rect x="4" y="8" width="16" height="12" rx="2.5"/>
+          <path d="M7 5h10M9 2.5h6" stroke-linecap="round"/>
+          <path d="m10.5 11.5 4.2 2.5-4.2 2.5v-5z" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>Subs</span>
+      </button>
+      <button type="button" class="app-nav-btn" data-tab="you" data-caption="You · Meedot" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="8.2" r="4"/>
+          <path d="M4.5 19.8c0-3.7 3.4-6.2 7.5-6.2s7.5 2.5 7.5 6.2"/>
+        </svg>
+        <span>You</span>
+      </button>
     </div>
-  </footer>
+  </nav>
 
   <script src="./app.js"></script>
 </body>

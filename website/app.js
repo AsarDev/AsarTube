@@ -1,26 +1,86 @@
 (() => {
   const REPO = "AsarDev/AsarTube";
-  const API_RELEASES = `https://api.github.com/repos/${REPO}/releases?per_page=6`;
-  const CACHE_KEY = "asartube_releases_cache_v1";
+  const API_LATEST = `https://api.github.com/repos/${REPO}/releases/latest`;
+  const CACHE_KEY = "asartube_latest_apk_v2";
   const CACHE_TTL_MS = 5 * 60 * 1000;
 
-  const navPill = document.getElementById("navPill");
-  const navDownloadBtn = document.getElementById("navDownloadBtn");
+  const topDownloadBtn = document.getElementById("topDownloadBtn");
   const heroDownloadBtn = document.getElementById("heroDownloadBtn");
   const heroDownloadText = document.getElementById("heroDownloadText");
-  const metaVersion = document.getElementById("metaVersion");
-  const metaSize = document.getElementById("metaSize");
-  const metaDate = document.getElementById("metaDate");
-  const releaseList = document.getElementById("releaseList");
+  const heroVersionTag = document.getElementById("heroVersionTag");
+  const latestVersion = document.getElementById("latestVersion");
+  const latestSize = document.getElementById("latestSize");
+  const latestDate = document.getElementById("latestDate");
+  const latestHighlights = document.getElementById("latestHighlights");
 
-  // Subtle floating nav pill compaction on scroll, matching the Android app.
-  const onScroll = () => {
-    if (!navPill) return;
-    navPill.classList.toggle("compact", window.scrollY > 36);
-  };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  // 1. Build 24 animated radial Soundwave bars around Meedot (matching Meedot.java)
+  const barsGroup = document.getElementById("meedotBars");
+  if (barsGroup) {
+    const NS = "http://www.w3.org/2000/svg";
+    const count = 24;
+    const bars = [];
+    for (let i = 0; i < count; i++) {
+      const line = document.createElementNS(NS, "line");
+      line.setAttribute("stroke", "#ff2e4d");
+      line.setAttribute("stroke-width", "2.2");
+      line.setAttribute("stroke-linecap", "round");
+      barsGroup.appendChild(line);
+      bars.push(line);
+    }
+    const animateBars = (now) => {
+      const t = now * 0.001;
+      for (let i = 0; i < count; i++) {
+        const angle = (i * Math.PI * 2) / count + t * 0.45;
+        const w1 = 0.5 + 0.5 * Math.sin(t * 5.2 + i * 0.78);
+        const w2 = 0.5 + 0.5 * Math.cos(t * 3.1 - i * 0.52);
+        const len = 3 + 7.5 * w1 * w2;
+        const r0 = 42 - len * 0.35;
+        const r1 = 42 + len * 0.65;
+        const cos = Math.cos(angle);
+        const sin = Math.sin(angle);
+        const el = bars[i];
+        el.setAttribute("x1", (60 + cos * r0).toFixed(2));
+        el.setAttribute("y1", (60 + sin * r0).toFixed(2));
+        el.setAttribute("x2", (60 + cos * r1).toFixed(2));
+        el.setAttribute("y2", (60 + sin * r1).toFixed(2));
+        el.setAttribute("stroke-opacity", (0.5 + 0.48 * w1).toFixed(2));
+      }
+      requestAnimationFrame(animateBars);
+    };
+    requestAnimationFrame(animateBars);
+  }
 
+  // 2. Interactive floating mobile-app nav pill + smooth tab screenshot switcher
+  const navBtns = Array.from(document.querySelectorAll(".app-nav-btn"));
+  const navLens = document.getElementById("appNavLens");
+  const tabShots = Array.from(document.querySelectorAll(".tab-shot"));
+  const previewCaption = document.getElementById("previewCaption");
+
+  function selectTab(index) {
+    const btn = navBtns[index];
+    if (!btn) return;
+    const target = btn.dataset.tab;
+    navBtns.forEach((b, i) => {
+      const active = i === index;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    if (navLens) {
+      navLens.style.transform = `translateX(${index * 100}%)`;
+    }
+    tabShots.forEach((img) => {
+      img.classList.toggle("active", img.dataset.tab === target);
+    });
+    if (previewCaption && btn.dataset.caption) {
+      previewCaption.textContent = btn.dataset.caption;
+    }
+  }
+
+  navBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => selectTab(idx));
+  });
+
+  // 3. Auto-fetch ONLY the latest APK release from GitHub
   function formatBytes(bytes) {
     if (!bytes || Number.isNaN(bytes)) return "—";
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
@@ -39,97 +99,46 @@
     }
   }
 
-  function findApkAsset(release) {
-    const assets = Array.isArray(release.assets) ? release.assets : [];
-    return assets.find((a) => a.name && a.name.toLowerCase().endsWith(".apk")) || null;
-  }
-
-  function parseBulletLines(markdown) {
-    if (!markdown) return [];
-    const lines = markdown.split(/\r?\n/);
+  function parseHighlights(body) {
+    if (!body) return [];
+    const lines = body.split(/\r?\n/);
     const out = [];
     for (const raw of lines) {
-      const trimmed = raw.trim();
-      if (!trimmed.startsWith("- ") && !trimmed.startsWith("* ")) continue;
-      const clean = trimmed
+      const t = raw.trim();
+      if (!t.startsWith("- ") && !t.startsWith("* ")) continue;
+      const clean = t
         .slice(2)
         .replace(/\*\*(.*?)\*\*/g, "$1")
         .replace(/`(.*?)`/g, "$1")
         .trim();
       if (clean) out.push(clean);
-      if (out.length >= 6) break;
+      if (out.length >= 3) break;
     }
     return out;
   }
 
-  function renderReleases(releases) {
-    const valid = releases.filter((r) => !r.draft && !r.prerelease);
-    if (!valid.length) return;
+  function renderLatest(release) {
+    if (!release) return;
+    const assets = Array.isArray(release.assets) ? release.assets : [];
+    const apk = assets.find((a) => a.name && a.name.toLowerCase().endsWith(".apk")) || null;
+    const tag = release.tag_name || release.name || "Latest";
+    const url = apk ? apk.browser_download_url : release.html_url;
 
-    const latest = valid[0];
-    const latestApk = findApkAsset(latest);
-    const versionText = latest.tag_name || latest.name || "Latest";
+    heroVersionTag.textContent = `${tag} · Ready to download`;
+    latestVersion.textContent = release.name || tag;
+    latestSize.textContent = apk ? formatBytes(apk.size) : "APK";
+    latestDate.textContent = formatDate(release.published_at);
 
-    metaVersion.textContent = versionText;
-    metaSize.textContent = latestApk ? formatBytes(latestApk.size) : "APK";
-    metaDate.textContent = formatDate(latest.published_at);
+    heroDownloadBtn.href = url;
+    topDownloadBtn.href = url;
+    heroDownloadText.textContent = `Download ${tag} APK`;
 
-    const downloadUrl = latestApk ? latestApk.browser_download_url : latest.html_url;
-    heroDownloadBtn.href = downloadUrl;
-    navDownloadBtn.href = downloadUrl;
-    heroDownloadText.textContent = `Download ${versionText} APK`;
-
-    releaseList.textContent = "";
-    valid.forEach((rel, index) => {
-      const apk = findApkAsset(rel);
-      const card = document.createElement("article");
-      card.className = "release-card";
-
-      const top = document.createElement("div");
-      top.className = "release-top";
-
-      const titleGroup = document.createElement("div");
-      titleGroup.className = "release-title-group";
-
-      const title = document.createElement("h3");
-      title.className = "release-title";
-      title.textContent = rel.name || rel.tag_name;
-      titleGroup.appendChild(title);
-
-      if (index === 0) {
-        const latestBadge = document.createElement("span");
-        latestBadge.className = "release-latest-label";
-        latestBadge.textContent = "Latest";
-        titleGroup.appendChild(latestBadge);
-      }
-
-      const date = document.createElement("span");
-      date.className = "release-date";
-      date.textContent = `${formatDate(rel.published_at)}${apk ? ` · ${formatBytes(apk.size)}` : ""}`;
-      titleGroup.appendChild(date);
-
-      const dlLink = document.createElement("a");
-      dlLink.className = "release-dl";
-      dlLink.href = apk ? apk.browser_download_url : rel.html_url;
-      dlLink.textContent = apk ? "Download APK" : "View Release";
-
-      top.appendChild(titleGroup);
-      top.appendChild(dlLink);
-      card.appendChild(top);
-
-      const bullets = parseBulletLines(rel.body);
-      if (bullets.length) {
-        const ul = document.createElement("ul");
-        ul.className = "release-notes";
-        bullets.forEach((line) => {
-          const li = document.createElement("li");
-          li.textContent = line;
-          ul.appendChild(li);
-        });
-        card.appendChild(ul);
-      }
-
-      releaseList.appendChild(card);
+    latestHighlights.textContent = "";
+    const bullets = parseHighlights(release.body);
+    bullets.forEach((line) => {
+      const li = document.createElement("li");
+      li.textContent = line;
+      latestHighlights.appendChild(li);
     });
   }
 
@@ -138,11 +147,11 @@
       const raw = localStorage.getItem(CACHE_KEY);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
-      if (Date.now() - parsed.ts < CACHE_TTL_MS && Array.isArray(parsed.data)) {
+      if (Date.now() - parsed.ts < CACHE_TTL_MS && parsed.data) {
         return parsed.data;
       }
     } catch {
-      // Ignore storage errors
+      // ignore
     }
     return null;
   }
@@ -151,36 +160,27 @@
     try {
       localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
     } catch {
-      // Ignore quota errors
+      // ignore
     }
   }
 
   async function init() {
     const cached = loadCache();
-    if (cached) {
-      renderReleases(cached);
-    }
+    if (cached) renderLatest(cached);
     try {
-      const res = await fetch(API_RELEASES, {
+      const res = await fetch(API_LATEST, {
         headers: { Accept: "application/vnd.github+json" },
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      if (Array.isArray(data) && data.length) {
+      if (data && data.tag_name) {
         saveCache(data);
-        renderReleases(data);
+        renderLatest(data);
       }
     } catch {
       if (!cached) {
-        metaVersion.textContent = "Latest";
-        releaseList.textContent = "";
-        const fallback = document.createElement("article");
-        fallback.className = "release-card";
-        const msg = document.createElement("p");
-        msg.style.color = "var(--text-muted)";
-        msg.textContent = "Check GitHub Releases for the latest AsarTube APK and full changelog.";
-        fallback.appendChild(msg);
-        releaseList.appendChild(fallback);
+        heroVersionTag.textContent = "Latest APK available on GitHub";
+        latestVersion.textContent = "Latest Release";
       }
     }
   }
