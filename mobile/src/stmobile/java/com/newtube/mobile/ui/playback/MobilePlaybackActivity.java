@@ -719,6 +719,29 @@ public class MobilePlaybackActivity extends MobileActivity
     static final String EXTRA_AUDIO_TOGGLE = "toggle";
     /** MEETUBE(shorts): onStop paused the short (no background play); onStart plays it again. */
     private boolean mShortPausedByLeave;
+    /** Resume position for the last watched Short when switching away and back to the Shorts tab. */
+    public static volatile String sLastShortVideoId;
+    public static volatile long sLastShortPositionMs;
+    public static volatile String sPendingShortResumeVideoId;
+    public static volatile long sPendingShortResumeMs;
+
+    private void saveShortResumePosition() {
+        if (!isShortsMode()) {
+            return;
+        }
+        Video v = getVideo();
+        if (v == null || v.videoId == null) {
+            return;
+        }
+        long posMs = Math.max(0L, getPositionMs());
+        long durMs = mPlayer != null ? Math.max(0L, mPlayer.getDuration()) : 0L;
+        sLastShortVideoId = v.videoId;
+        if (posMs >= 500L && (durMs <= 0L || posMs < durMs - 1_000L)) {
+            sLastShortPositionMs = posMs;
+        } else {
+            sLastShortPositionMs = 0L;
+        }
+    }
     /** MEETUBE(issue #438): the headphones were on when Shorts took over; the next long video gets them back. */
     private boolean mAudioOnlyBeforeShorts;
     /** The PiP headphones closed the window: its exit is not a dismiss, the audio plays on. */
@@ -3498,6 +3521,8 @@ public class MobilePlaybackActivity extends MobileActivity
             if (com.newtube.mobile.ui.meetune.MeeTune.isMusic(currentVideo)) {
                 com.newtube.mobile.ui.meetune.MeeTune.saveResume(
                         this, currentVideo, posMs, durMs, false);
+            } else if (isShortsMode()) {
+                saveShortResumePosition();
             } else if (!currentVideo.belongsToShorts() && (mPresenter == null || !mPresenter.isIncognito(currentVideo))) {
                 com.newtube.mobile.ui.common.LastSession.saveVideo(
                         this, currentVideo.videoId, currentVideo.title, currentVideo.author, posMs, true);
@@ -8345,6 +8370,17 @@ public class MobilePlaybackActivity extends MobileActivity
                         }
                         mPlayer.setPlayWhenReady(false);
                     }
+                    if (isShortsMode() && sPendingShortResumeMs > 0L && mPlayer != null) {
+                        Video readyVideo = getVideo();
+                        long resumeMs = sPendingShortResumeMs;
+                        String resumeId = sPendingShortResumeVideoId;
+                        sPendingShortResumeMs = 0L;
+                        sPendingShortResumeVideoId = null;
+                        if (readyVideo != null && readyVideo.videoId != null
+                                && readyVideo.videoId.equals(resumeId)) {
+                            mPlayer.seekTo(resumeMs);
+                        }
+                    }
                     // A stream reached READY = the one-time session setup is complete (whether the
                     // background warmup or this very load did the work). Persists; kills the
                     // first-run hint for good.
@@ -10070,6 +10106,7 @@ public class MobilePlaybackActivity extends MobileActivity
             com.liskovsoft.smartyoutubetv2.common.app.presenters.SearchPresenter.instance(this).startSearch(null); // a button, as on Browse
             return;
         }
+        saveShortResumePosition();
         com.newtube.mobile.ui.browse.MobileBrowseActivity.sShortsLeaveTo = itemId;
         getOnBackPressedDispatcher().onBackPressed(); // the short's own close, onto that tab
     }

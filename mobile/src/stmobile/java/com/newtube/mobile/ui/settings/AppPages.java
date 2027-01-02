@@ -976,12 +976,7 @@ public final class AppPages {
     static SettingsPages.Page customizeBars(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
 
-        // MEETUBE(home bar): the topic chips under Home's top bar. Its Cast and Notifications
-        // buttons are in Tabs' top bar section (BarEditor, issue #326).
-        rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_home_chips),
-                context.getString(R.string.mobile_settings_home_chips_summary),
-                () -> com.newtube.mobile.ui.common.HomeBar.chipsShown(context),
-                on -> com.newtube.mobile.ui.common.HomeBar.setChipsShown(context, on)), Tiles.FX_TOP_BAR));
+        // MEETUBE(home bar): Subscriptions strip/posts toggles (topic chips under Home's top bar removed permanently).
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_subs_strip),
                 context.getString(R.string.mobile_settings_subs_strip_summary),
                 () -> com.newtube.mobile.ui.common.HomeBar.subsStripShown(context),

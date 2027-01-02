@@ -10,6 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
+| [**3.9.39** Asar](#3939-asar) | 2027-01-02 | Fixed oversized/cropped adaptive app icon (`0.74` safe-zone fit), Shorts resume from exact position on tab switch, consistent Settings padding & alignment, larger readable Greeting overlay, permanently removed top-bar topic chips |
 | [**3.9.38** Asar](#3938-asar) | 2027-01-01 | Locked all Shorts formats to native `RESIZE_MODE_FIT` (zero side-cropping), removed Zoom option from Shorts 3-dot menu, disabled pinch-to-zoom on Shorts, set transparent shutter background alongside persistent `TextureView`, `versionCode 30938` for seamless in-app updates |
 | [**3.8.99** Asar](#3899-asar) | 2027-01-01 | Clean AsarTube `3.8.99 Asar` release with 18 new themes, optional offline voice search, faster startup baseline profile, compact Greeting overlay, Notifications-style MorphOrigin on every Settings option, clean repo history |
 | [**3.9.37** Asar](#3937-asar) | 2027-01-01 | Compact Greeting/Today overlay that fits every phone without scrolling, exact Notifications `MorphOrigin` Activity animation on every Settings option click & back |
@@ -100,6 +101,20 @@ Every AsarTube release, newest first.<br>
 | [**1.5.0**](#150) | 2026-10-07 | Shorts |
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
+
+## 3.9.39 Asar
+*2027-01-02*
+
+### 🛠️ Changed
+- **Fixed oversized/cropped app icon:** Scaled `ic_asartube_logo_transparent` cleanly to `0.74` centered at `(54, 54)` so the AsarTube logo sits inside the Android adaptive icon `66dp` safe zone without cropping on any launcher or splash screen.
+- **Settings UI padding & alignment unified:** Aligned group headers and notes to `30dp` (matching card margin + row inset), unified header top spacing (`12dp` first / `20dp` subsequent), normalized row and search result icons to `36dp`, matched search result height to standard row height, and aligned the bottom search pill with Settings cards (`14dp`).
+- **Larger, balanced Greeting overlay:** Enlarged greeting title (`44sp`), subtitle (`15sp`), option and focus pills (`280dp × 54dp`, `16sp`), and stats card typography/chart height (`20dp` padding, `40sp` hero, `72dp` bars).
+- **Top-bar topic chips permanently removed:** Disabled and collapsed `mobile_chip_row` and `mobile_chip_track`, stopped populating `FeedStrip.MODE_CHIPS` on Home and Trending tabs, permanently returned `false` from `HomeBar.chipsShown()`, and removed the Home chips toggle from Settings.
+
+### 🐛 Fixed
+- **Shorts resume on tab switch:** Saved the active Short's `videoId` and playback position when leaving or switching tabs (`onPause()` / `onShortsNavTab()`) and sought back to the exact position on `STATE_READY` when returning to the Shorts tab instead of restarting from `0:00`.
+
+---
 
 ## 3.9.38 Asar
 *2027-01-01*

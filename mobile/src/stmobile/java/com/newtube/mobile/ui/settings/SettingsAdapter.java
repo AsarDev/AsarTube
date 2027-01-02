@@ -158,8 +158,9 @@ final class SettingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         } else if (holder instanceof TextHolder) {
             TextView text = ((TextHolder) holder).text;
             text.setText(row.title);
-            // The gap sets it off the group above; right under the top bar there is none.
-            int gap = position == 0 ? 0 : Math.round(24 * text.getResources().getDisplayMetrics().density);
+            // Consistent spacing above every group header so top and lower sections feel balanced.
+            float density = text.getResources().getDisplayMetrics().density;
+            int gap = Math.round((position == 0 ? 12 : 20) * density);
             text.setPaddingRelative(text.getPaddingStart(), gap, text.getPaddingEnd(), text.getPaddingBottom());
         } else if (holder instanceof RowHolder) {
             ((RowHolder) holder).bind(row, mListener);

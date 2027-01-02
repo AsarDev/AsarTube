@@ -649,18 +649,9 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /** MEETUBE(glass): everything on the page starts below the frosted top bar but scrolls under it. */
-    /** MEETUBE(feed-strip): the top pills' row, plus Home's floating chip row when it shows. */
     private void refreshTopPadding() {
         View topGlass = findViewById(R.id.mobile_top_glass);
         int bar = topGlass != null ? topGlass.getHeight() : 0;
-        if (mChipBar != null && mChipBar.isActive()) {
-            // hidden chips keep their room: the feed never jumps. Less the headroom over the top row.
-            if (mChipBar == mChipBarTrack) {
-                bar += mChipTrack.getHeight() + Math.round(8 * getResources().getDisplayMetrics().density);
-            } else {
-                bar += mChipRow.getHeight() - mChipRow.getPaddingTop();
-            }
-        }
         padUnderTopBar(bar);
     }
 
@@ -674,27 +665,27 @@ public class MobileBrowseActivity extends MobileActivity
         }
     }
 
-    /** Home's chips float only over Home and its topics, never over the You panel. */
     private ChipBar chipBarForStyle() {
         return com.newtube.mobile.ui.common.Glass.chipStyle(this) == com.newtube.mobile.ui.common.Glass.CHIPS_SEGMENT
                 ? mChipBarTrack : mChipBarRow;
     }
 
     private void updateChipRow() {
-        if (mChipRow == null || mStrip == null) {
-            return;
+        if (mChipBarRow != null) {
+            mChipBarRow.setActive(false);
         }
-        boolean active = mStrip.mode() == FeedStrip.MODE_CHIPS && !mYouShowing;
-        if (active != mChipBar.isActive()) {
-        ChipBar style = chipBarForStyle();
-        if (style != mChipBar) { // Settings > Customization > Chips style changed
-            mChipBar.setActive(false);
-            mChipBar = style;
+        if (mChipBarTrack != null) {
+            mChipBarTrack.setActive(false);
         }
-            mChipBar.setActive(active);
-            refreshTopPadding();
-        } else if (active && !mContentGrid.canScrollVertically(-1)) {
-            mChipBar.show(); // a chip picked further down: the new feed starts at the top, chips out
+        if (mChipRow != null) {
+            mChipRow.setVisibility(View.GONE);
+        }
+        if (mChipTrack != null) {
+            mChipTrack.setVisibility(View.GONE);
+        }
+        View expand = findViewById(R.id.mobile_chip_expand);
+        if (expand != null) {
+            expand.setVisibility(View.GONE);
         }
     }
 
@@ -2390,6 +2381,16 @@ public class MobileBrowseActivity extends MobileActivity
         }
         com.newtube.mobile.ui.playback.MobilePlaybackActivity.sShortsNavLit =
                 mCurrentSectionId == MediaGroup.TYPE_SHORTS ? shortsNavItemId() : mBottomNav.getSelectedItemId();
+        if (video != null && video.videoId != null
+                && video.videoId.equals(com.newtube.mobile.ui.playback.MobilePlaybackActivity.sLastShortVideoId)
+                && com.newtube.mobile.ui.playback.MobilePlaybackActivity.sLastShortPositionMs >= 500L) {
+            com.newtube.mobile.ui.playback.MobilePlaybackActivity.sPendingShortResumeVideoId = video.videoId;
+            com.newtube.mobile.ui.playback.MobilePlaybackActivity.sPendingShortResumeMs =
+                    com.newtube.mobile.ui.playback.MobilePlaybackActivity.sLastShortPositionMs;
+        } else {
+            com.newtube.mobile.ui.playback.MobilePlaybackActivity.sPendingShortResumeVideoId = null;
+            com.newtube.mobile.ui.playback.MobilePlaybackActivity.sPendingShortResumeMs = 0L;
+        }
         mLastShortVideo = video;
         onVideoClicked(video);
         overridePendingTransition(0, R.anim.mobile_stay);
@@ -4232,21 +4233,10 @@ public class MobileBrowseActivity extends MobileActivity
                     }
                 }
             }
-            mStrip.show(chips.size() > 1 && com.newtube.mobile.ui.common.HomeBar.chipsShown(this) ? FeedStrip.MODE_CHIPS : FeedStrip.MODE_NONE, chips, selected);
+            mStrip.show(FeedStrip.MODE_NONE, null, 0);
             updateChipRow();
         } else if (mCurrentSectionId == MediaGroup.TYPE_TRENDING && mHypedGroups.size() > 1) {
-            // MEETUBE(hyped): the chart's categories, as on YouTube's Charts: All (Top 100), Gaming...
-            List<FeedStrip.Item> chips = new ArrayList<>();
-            long selected = HYPED_CHIP_ID;
-            int i = 0;
-            for (String title : mHypedGroups.keySet()) {
-                chips.add(new FeedStrip.Item(HYPED_CHIP_ID + i, i == 0 ? getString(R.string.mobile_feed_all) : title, null, null));
-                if (title.equals(hypedShown())) {
-                    selected = HYPED_CHIP_ID + i;
-                }
-                i++;
-            }
-            mStrip.show(FeedStrip.MODE_CHIPS, chips, selected);
+            mStrip.show(FeedStrip.MODE_NONE, null, 0);
             updateChipRow();
         } else if (mCurrentSectionId == MediaGroup.TYPE_SUBSCRIPTIONS) {
             if (mSubsChannels == null) {

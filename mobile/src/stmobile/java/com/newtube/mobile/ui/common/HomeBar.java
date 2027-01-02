@@ -35,11 +35,11 @@ public final class HomeBar {
     }
 
     public static boolean chipsShown(Context context) {
-        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_CHIPS, true);
+        return false;
     }
 
     public static void setChipsShown(Context context, boolean shown) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_CHIPS, shown).apply();
+        // Permanently disabled: topic chips under the top bar are removed.
     }
 
     /** Issue #708: the channel pictures on top of Subscriptions. On by default. */
