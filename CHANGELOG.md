@@ -116,8 +116,11 @@ Every AsarTube release, newest first.<br>
 - **Manual pinch-to-zoom disabled in Shorts:** `onPinchZoom()` returns `false` immediately when `isShortsMode()` is active.
 - **Zero black flash on Shorts transitions:** Set transparent shutter background (`setShutterBackgroundColor(Color.TRANSPARENT)`) on `mPlayerView` alongside the persistent `TextureView`.
 - **Permanent signing key:** Configured permanent release signing key (`asardevasartube`) in GitHub Actions secrets for `com.asartube.app`.
+- **100% AsarTube branding:** Renamed remaining user-visible `MeeTube` labels (Dark/Light theme names in `Look.java`, `TvInstall` clipboard/User-Agent, and localized coffee notes) to `AsarTube`.
 
 ### 🐛 Fixed
+- **Shorts bottom white shadow line removed:** Permanently disabled `mobile_shorts_foot_blur` (and stopped attaching its 28dp live `Glass.blur` pass) so the sharp horizontal translucent edge above the channel/title row is completely gone, and softened `mobile_player_bottom_scrim` alpha (`0.40`).
+- **Smoother YouTube-like Shorts swiping & zero loading flash:** Removed the expensive per-frame bottom blur pass, tuned swipe physics (`OUT_MS 220`, `IN_MS 200`, `FLING 850px/s`), preloaded neighbour thumbnails sooner (`120ms`), held peek cover until first frame (`1200ms`), and showed the neighbour portrait thumbnail immediately when the peek decoder isn't ready yet.
 - **Shorts resume on tab switch:** Saved the active Short's `videoId` and playback position when leaving or switching tabs (`onPause()` / `onShortsNavTab()`) and sought back to the exact position on `STATE_READY` when returning to the Shorts tab instead of restarting from `0:00`.
 
 ---

@@ -150,7 +150,7 @@
         android:layout_width="match_parent"
         android:layout_height="200dp"
         android:layout_gravity="bottom"
-        android:alpha="0.55"
+        android:alpha="0.40"
         android:forceHasOverlappingRendering="false"
         android:background="@drawable/mobile_player_bottom_scrim"
         android:importantForAccessibility="no" />

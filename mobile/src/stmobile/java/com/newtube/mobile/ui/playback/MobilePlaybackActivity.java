@@ -1659,11 +1659,7 @@ public class MobilePlaybackActivity extends MobileActivity
         mWatchCommentsEntry = findViewById(R.id.mobile_watch_comments_entry);
         View shortsOverlay = findViewById(R.id.mobile_shorts_overlay);
         com.newtube.mobile.ui.common.GlassView footBlur = findViewById(R.id.mobile_shorts_foot_blur);
-        footBlur.setPlain();
-        footBlur.setFadeUp();
-        footBlur.setBlur(28); // wide, so the short's foot bleeds on down under the bar
-        footBlur.setDownscale(16); // 28dp of blur hides it; at 4x the blur was 14 passes a frame (#766)
-        com.newtube.mobile.ui.common.Glass.blur(footBlur, findViewById(R.id.mobile_player_glass));
+        footBlur.setVisibility(View.GONE);
         ViewCompat.setOnApplyWindowInsetsListener(shortsOverlay, (v, insets) -> {
             // MEETUBE(shorts): the content is edge to edge only while a short fills the screen.
             Insets bars = isShortsMode() ? insets.getInsets(WindowInsetsCompat.Type.systemBars()
@@ -1687,15 +1683,10 @@ public class MobilePlaybackActivity extends MobileActivity
             // The seek line and the title sit just over the bar (the line's 24dp touch strip
             // overlaps the pill's top edge; the 3dp line itself stays clear of it).
             insetShortsOverlay(v.findViewById(R.id.mobile_shorts_chrome), bars.top, bars.bottom, mShortsNav, Math.max(0, navSpace - dp(8)), docked);
-            // MEETUBE(shorts): the gradient blur runs from over the short's foot down behind the bar
-            // to the screen's edge, the short's colours bleeding on under it (no black block there).
+            // Keep foot blur permanently hidden so no sharp horizontal edge renders over Shorts.
             View foot = v.findViewById(R.id.mobile_shorts_foot_blur);
-            foot.setVisibility(nav ? View.VISIBLE : View.GONE);
-            ViewGroup.LayoutParams footLp = foot.getLayoutParams();
-            int footH = dp(150) + navSpace + bars.bottom;
-            if (footLp.height != footH) {
-                footLp.height = footH;
-                foot.setLayoutParams(footLp);
+            if (foot != null) {
+                foot.setVisibility(View.GONE);
             }
             pinShortTop();
             // The short fills the screen between the bars (cropped, as before); the ambient fill
