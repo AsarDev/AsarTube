@@ -10,8 +10,7 @@ Every AsarTube release, newest first.<br>
 
 | Version | Released | Highlights |
 | :-- | :-- | :-- |
-| [**3.9.39** Asar](#3939-asar) | 2027-01-02 | Fixed oversized/cropped adaptive app icon (`0.74` safe-zone fit), Shorts resume from exact position on tab switch, consistent Settings padding & alignment, larger readable Greeting overlay, permanently removed top-bar topic chips |
-| [**3.9.38** Asar](#3938-asar) | 2027-01-01 | Locked all Shorts formats to native `RESIZE_MODE_FIT` (zero side-cropping), removed Zoom option from Shorts 3-dot menu, disabled pinch-to-zoom on Shorts, set transparent shutter background alongside persistent `TextureView`, `versionCode 30938` for seamless in-app updates |
+| [**3.9.38** Asar](#3938-asar) | 2027-01-02 | Fixed oversized/cropped adaptive app icon (`0.74` safe-zone fit), Shorts resume from exact position on tab switch, consistent Settings padding & alignment, larger readable Greeting overlay, permanently removed top-bar topic chips, locked Shorts to `RESIZE_MODE_FIT` |
 | [**3.8.99** Asar](#3899-asar) | 2027-01-01 | Clean AsarTube `3.8.99 Asar` release with 18 new themes, optional offline voice search, faster startup baseline profile, compact Greeting overlay, Notifications-style MorphOrigin on every Settings option, clean repo history |
 | [**3.9.37** Asar](#3937-asar) | 2027-01-01 | Compact Greeting/Today overlay that fits every phone without scrolling, exact Notifications `MorphOrigin` Activity animation on every Settings option click & back |
 | [**3.9.36** Asar](#3936-asar) | 2027-01-01 | Fixed another video's photo/frame flashing over playing Shorts, clear-mode Shorts buttons fully gone (#840), fullscreen video colors closes on tap, lowered peek cover cap to 500ms |
@@ -102,7 +101,7 @@ Every AsarTube release, newest first.<br>
 | [**1.0.0**](#100) | 2026-10-07 | Floating Glass |
 
 
-## 3.9.39 Asar
+## 3.9.38 Asar
 *2027-01-02*
 
 ### 🛠️ Changed
@@ -110,23 +109,16 @@ Every AsarTube release, newest first.<br>
 - **Settings UI padding & alignment unified:** Aligned group headers and notes to `30dp` (matching card margin + row inset), unified header top spacing (`12dp` first / `20dp` subsequent), normalized row and search result icons to `36dp`, matched search result height to standard row height, and aligned the bottom search pill with Settings cards (`14dp`).
 - **Larger, balanced Greeting overlay:** Enlarged greeting title (`44sp`), subtitle (`15sp`), option and focus pills (`280dp × 54dp`, `16sp`), and stats card typography/chart height (`20dp` padding, `40sp` hero, `72dp` bars).
 - **Top-bar topic chips permanently removed:** Disabled and collapsed `mobile_chip_row` and `mobile_chip_track`, stopped populating `FeedStrip.MODE_CHIPS` on Home and Trending tabs, permanently returned `false` from `HomeBar.chipsShown()`, and removed the Home chips toggle from Settings.
-
-### 🐛 Fixed
-- **Shorts resume on tab switch:** Saved the active Short's `videoId` and playback position when leaving or switching tabs (`onPause()` / `onShortsNavTab()`) and sought back to the exact position on `STATE_READY` when returning to the Shorts tab instead of restarting from `0:00`.
-
----
-
-## 3.9.38 Asar
-*2027-01-01*
-
-### 🛠️ Changed
 - **All Shorts formats locked to native aspect ratio (zero side-cropping):**
   - `MobilePlaybackActivity.shortResizeMode()` now unconditionally returns `AspectRatioFrameLayout.RESIZE_MODE_FIT` so 9:16, 4:5, 1:1, 16:9, 21:9, and custom Shorts display completely in their true proportions over `#000000`.
   - Default `ShortsPeekPlayer` crop changed from `true` to `false`, and `mobile_shorts_peek` `scaleType` updated from `centerCrop` to `fitCenter`.
 - **Zoom/Resize removed from Shorts 3-dot menu only:** Wrapped the `mobile_menu_zoom` row in `if (!isShortsMode())` inside `openPlayerMenu()`, leaving regular long-form video player controls untouched.
 - **Manual pinch-to-zoom disabled in Shorts:** `onPinchZoom()` returns `false` immediately when `isShortsMode()` is active.
 - **Zero black flash on Shorts transitions:** Set transparent shutter background (`setShutterBackgroundColor(Color.TRANSPARENT)`) on `mPlayerView` alongside the persistent `TextureView`.
-- **Seamless in-app updater:** Bumped `versionCode` to `30938` (`3.9.38 Asar`) so existing `3.9.37` installs receive this update automatically.
+- **Permanent signing key:** Configured permanent release signing key (`asardevasartube`) in GitHub Actions secrets for `com.asartube.app`.
+
+### 🐛 Fixed
+- **Shorts resume on tab switch:** Saved the active Short's `videoId` and playback position when leaving or switching tabs (`onPause()` / `onShortsNavTab()`) and sought back to the exact position on `STATE_READY` when returning to the Shorts tab instead of restarting from `0:00`.
 
 ---
 
